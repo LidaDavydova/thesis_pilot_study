@@ -24,6 +24,7 @@ DEFAULT_GRID = [40, 60, 80, 100, 120]
 
 
 def _t_crit(n: int, alpha: float = 0.05) -> float:
+    """One-sided critical value; alpha=0.05 gives a one-sided 95% bound."""
     return float(t_dist.ppf(1 - alpha, max(n - 1, 1)))
 
 

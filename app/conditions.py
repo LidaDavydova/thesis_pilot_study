@@ -16,7 +16,8 @@ def assign_sequence(session_count: int) -> dict[str, Any]:
     """Return the next rotation group and condition order.
 
     The six sequences are the three rotations crossed with the two orderings
-    ABC and CBA. They are assigned round-robin and repeat every six sessions.
+    ABC and CBA. They are assigned systematically in a fixed cycle and repeat
+    every six sessions.
     """
     rotation = session_count % 3
     order_code = "ABC" if (session_count // 3) % 2 == 0 else "CBA"

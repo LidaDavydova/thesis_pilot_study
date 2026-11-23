@@ -22,9 +22,9 @@
   ],
   "evidence": [
     {
-      "kind": "test",
-      "title": "The implementation passes the test suite",
-      "body": "PASS: assert count_ways(2) == 3\nPASS: assert count_ways(8) == 153\nPASS: assert count_ways(12) == 2131",
+      "kind": "spec_case",
+      "title": "Returned values on example inputs",
+      "body": "count_ways(2) -> 3\ncount_ways(3) -> 0\ncount_ways(4) -> 11\ncount_ways(8) -> 153\ncount_ways(12) -> 2131",
       "table": null,
       "decisiveness": "partial"
     }

@@ -21,6 +21,7 @@ import argparse
 import ast
 import difflib
 import json
+import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -93,7 +94,7 @@ TASKS_DESIGN = [
     {
         "id": "T07", "mbpp_id": 1, "type": "check_spec", "difficulty": "high",
         "title": "Minimum cost path in a grid",
-        "spec": "Given a 3 x 3 cost matrix and a target position (m, n) with 0 <= m, n < 3, return the minimum total cost of a path from (0, 0) to (m, n), moving only right or down.",
+        "spec": "Given a 3 x 3 cost matrix and a target position (m, n) with 0 <= m, n < 3, return the minimum total cost of a path from (0, 0) to (m, n), where each step moves right, down, or diagonally down-right.",
         "mutation": None,
         "why": "Original implementation satisfies the specification.",
     },
@@ -102,6 +103,13 @@ TASKS_DESIGN = [
         "title": "Tiling a 3 by n board",
         "spec": "Return the number of ways to tile a 3 x n board with 2 x 1 dominoes, for n >= 2.",
         "mutation": None,
+        "tests": [
+            "assert count_ways(2) == 3",
+            "assert count_ways(3) == 0",
+            "assert count_ways(4) == 11",
+            "assert count_ways(8) == 153",
+            "assert count_ways(12) == 2131",
+        ],
         "why": "Original implementation satisfies the specification.",
     },
     {
@@ -312,10 +320,15 @@ def format_value(value) -> str:
 
 
 def tests_block(results: list[dict]) -> str:
+    """Render executed tests without PASS/FAIL labels.
+
+    An all-passing suite is shown as the assertions that were executed; a
+    failure additionally shows the expected and observed values, which is the
+    only verdict-like information ``identify_bug`` evidence may expose.
+    """
     lines = []
     for result in results:
-        status = "PASS" if result["passed"] else "FAIL"
-        lines.append(f"{status}: {result['test']}")
+        lines.append(f"Test: {result['test']}")
         if not result["passed"]:
             lines.append(f"  expected: {format_value(result['expected'])}")
             lines.append(f"  actual:   {format_value(result['actual'])}")
@@ -346,28 +359,124 @@ def prompt_for(design: dict, kind: str) -> str:
     )
 
 
-def evidence_for(kind: str, results: list[dict], candidate_results: dict[str, list[dict]] | None = None):
+def call_of(test: str) -> str:
+    """Return the call from an ``assert call == expected`` test, without the
+    expected value, so observation evidence never reveals the verdict."""
+    source = test.strip()
+    try:
+        node = ast.parse(source, mode="exec").body[0]
+        expression = node.test if isinstance(node, ast.Assert) else node.value
+        if isinstance(expression, ast.Compare):
+            return ast.unparse(expression.left)
+    except (SyntaxError, AttributeError):
+        pass
+    return source[len("assert "):] if source.startswith("assert ") else source
+
+
+def observations(results: list[dict]) -> list[str]:
+    return [
+        f"{call_of(result['test'])} -> {format_value(result['actual'])}"
+        for result in results
+    ]
+
+
+def trace_rows(source: str, test: str, setup: str = "",
+               limit: int = 40) -> list[list[str]]:
+    """Execute one call and record where local variables change.
+
+    The trace is observation-only: it lists the source line and the assignments
+    that changed a value, so a reader can follow the execution without being
+    told whether the implementation is correct or which line is faulty.
+    """
+    namespace: dict = {}
+    if setup:
+        exec(setup, namespace)
+    exec(source, namespace)
+    tree = ast.parse(source)
+    functions = [node.name for node in tree.body
+                 if isinstance(node, ast.FunctionDef)]
+    if len(functions) != 1:
+        return []
+    name = functions[0]
+
+    rows: list[list[str]] = []
+    previous: dict[str, str] = {}
+    last_line: int | None = None
+    steps = 0
+
+    def tracer(frame, event, _arg):
+        nonlocal last_line, steps
+        if frame.f_code.co_name != name:
+            return tracer
+        if event == "line":
+            snapshot = {
+                key: format_value(value)
+                for key, value in frame.f_locals.items()
+                if not key.startswith("__") and not callable(value)
+            }
+            changed = [
+                f"{key} = {value}" for key, value in snapshot.items()
+                if previous.get(key) != value
+            ]
+            if changed:
+                steps += 1
+                if steps <= limit:
+                    # A line event fires before the line runs, so these
+                    # assignments were made by the previously executed line.
+                    line = last_line if last_line is not None else frame.f_lineno
+                    rows.append([str(line), "; ".join(changed)])
+            previous.update(snapshot)
+            last_line = frame.f_lineno
+        return tracer
+
+    sys.settrace(tracer)
+    try:
+        eval(compile(call_of(test), "<trace>", "eval"), namespace)
+    except Exception:  # the call itself may raise; the trace is still useful
+        pass
+    finally:
+        sys.settrace(None)
+    if steps > limit:
+        rows.append(["…", f"trace stops after {limit} steps"])
+    return rows
+
+
+def evidence_for(kind: str, results: list[dict],
+                 candidate_results: dict[str, list[dict]] | None = None,
+                 trace: list[list[str]] | None = None):
     if kind == "select_impl":
         assert candidate_results is not None
         test_labels = [f"Test {index + 1}" for index in range(len(results))]
         rows = []
         for candidate, outcome in candidate_results.items():
             row = [candidate]
-            row.extend("pass" if item["passed"] else "fail" for item in outcome)
+            row.extend(format_value(item["actual"]) for item in outcome)
             rows.append(row)
-        body = "Each candidate was executed against the same test suite.\n\n"
+        body = "Each candidate was executed on the same calls. The table shows the "
+        body += "returned value; compare it with the specification.\n\n"
         for index, result in enumerate(results, start=1):
-            body += f"Test {index}: {result['test']}\n"
+            body += f"Test {index}: {call_of(result['test'])}\n"
         return [
             {
                 "kind": "execution_table",
-                "title": "Candidate executions against the test suite",
+                "title": "Candidate return values on example inputs",
                 "body": body.strip(),
                 "table": {
                     "columns": ["Candidate", *test_labels],
                     "rows": rows,
                 },
-                "decisiveness": "decisive",
+                "decisiveness": "partial",
+            }
+        ]
+
+    if kind == "check_spec":
+        return [
+            {
+                "kind": "spec_case",
+                "title": "Returned values on example inputs",
+                "body": "\n".join(observations(results)),
+                "table": None,
+                "decisiveness": "partial",
             }
         ]
 
@@ -379,7 +488,7 @@ def evidence_for(kind: str, results: list[dict], candidate_results: dict[str, li
             f"Expected: {format_value(first['expected'])}\n"
             f"Actual: {format_value(first['actual'])}"
         )
-        return [
+        items = [
             {
                 "kind": "test",
                 "title": "A test that exposes the defect",
@@ -388,6 +497,18 @@ def evidence_for(kind: str, results: list[dict], candidate_results: dict[str, li
                 "decisiveness": "partial",
             }
         ]
+        if trace:
+            items.append({
+                "kind": "trace",
+                "title": "Variable trace on the counterexample",
+                "body": (
+                    f"Call: {call_of(first['test'])}\n"
+                    "Only assignments that change a value are shown."
+                ),
+                "table": {"columns": ["Line", "Variable updates"], "rows": trace},
+                "decisiveness": "partial",
+            })
+        return items
     return [
         {
             "kind": "test",
@@ -443,7 +564,14 @@ def build_one(design: dict, pool: dict[int, dict]) -> tuple[dict, dict]:
         code = candidate
         candidates = None
         candidate_results = None
-        evidence = evidence_for(kind, results)
+        trace = None
+        if kind == "identify_bug":
+            failed = [result for result in results if not result["passed"]]
+            if failed:
+                trace = trace_rows(
+                    candidate, failed[0]["test"], row.get("test_setup_code", "")
+                )
+        evidence = evidence_for(kind, results, trace=trace)
     else:
         position = design["correct_position"]
         # The correct implementation is the original MBPP code, optionally with

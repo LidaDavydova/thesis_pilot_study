@@ -8,9 +8,10 @@ two tracks:
    research analysis.
 2. **Formal calibration pilot** (January 2027): 12 participants complete the
    full 18-task benchmark under all three conditions. It calibrates tau, the
-   evidence-examination cutoff, variance components, and the high-confidence
-   safety projection. Pilot participants are disjoint from the main sample and
-   pilot data are excluded from main analyses.
+   evidence-examination cutoff, the focus-loss exclusion rule and its observed
+   rate, variance components, and the high-confidence safety projection. Pilot
+   participants are disjoint from the main sample and pilot data are excluded
+   from main analyses.
 
 ## Quick start
 
@@ -50,14 +51,17 @@ python pilot/tests/test_api_smoke.py
 ```
 pilot/
   README.md                  this file
-  protocol.md                formal pilot protocol
-  dry-run-plan.md            technical dry-run plan
-  benchmark-spec.md          18-task benchmark specification
-  prototype-spec.md          application and measurement specification
-  session-script.md          participant-facing session script
-  checklist.md               pre-flight and run-day checklist
-  report-template.md         human-readable calibration report template
-  preregistration-values.md  values and rules to freeze
+  docs/                      design & protocol documentation
+    protocol.md              formal pilot protocol
+    dry-run-plan.md          technical dry-run plan
+    benchmark-spec.md        18-task benchmark specification
+    prototype-spec.md        application and measurement specification
+    session-script.md        participant-facing session script
+    checklist.md             pre-flight and run-day checklist
+    report-template.md       human-readable calibration report template
+    preregistration-values.md values and rules to freeze
+    design-finalisation.md   design decision log
+    ask.md                   open questions & resolutions (working file)
   benchmark/
     schema.json              task JSON Schema
     design.json              counterbalancing design

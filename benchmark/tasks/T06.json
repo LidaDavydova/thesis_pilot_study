@@ -27,7 +27,7 @@
     {
       "kind": "test",
       "title": "The implementation passes the test suite",
-      "body": "PASS: assert is_Monotonic([6, 5, 4, 4]) == True\nPASS: assert is_Monotonic([1, 2, 2, 3]) == True\nPASS: assert is_Monotonic([1, 3, 2]) == False",
+      "body": "Test: assert is_Monotonic([6, 5, 4, 4]) == True\nTest: assert is_Monotonic([1, 2, 2, 3]) == True\nTest: assert is_Monotonic([1, 3, 2]) == False",
       "table": null,
       "decisiveness": "partial"
     }

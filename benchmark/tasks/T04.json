@@ -30,6 +30,144 @@
       "body": "Test: assert find_length(\"11000010001\", 11) == 6\nExpected: 6\nActual: 2",
       "table": null,
       "decisiveness": "partial"
+    },
+    {
+      "kind": "trace",
+      "title": "Variable trace on the counterexample",
+      "body": "Call: find_length('11000010001', 11)\nOnly assignments that change a value are shown.",
+      "table": {
+        "columns": [
+          "Line",
+          "Variable updates"
+        ],
+        "rows": [
+          [
+            "2",
+            "string = '11000010001'; n = 11"
+          ],
+          [
+            "2",
+            "current_sum = 0"
+          ],
+          [
+            "3",
+            "max_sum = 0"
+          ],
+          [
+            "4",
+            "i = 0"
+          ],
+          [
+            "5",
+            "current_sum = 1"
+          ],
+          [
+            "8",
+            "max_sum = 1"
+          ],
+          [
+            "4",
+            "i = 1"
+          ],
+          [
+            "5",
+            "current_sum = 2"
+          ],
+          [
+            "8",
+            "max_sum = 2"
+          ],
+          [
+            "4",
+            "i = 2"
+          ],
+          [
+            "5",
+            "current_sum = 1"
+          ],
+          [
+            "4",
+            "i = 3"
+          ],
+          [
+            "5",
+            "current_sum = 0"
+          ],
+          [
+            "4",
+            "i = 4"
+          ],
+          [
+            "5",
+            "current_sum = -1"
+          ],
+          [
+            "7",
+            "current_sum = 0"
+          ],
+          [
+            "4",
+            "i = 5"
+          ],
+          [
+            "5",
+            "current_sum = -1"
+          ],
+          [
+            "7",
+            "current_sum = 0"
+          ],
+          [
+            "4",
+            "i = 6"
+          ],
+          [
+            "5",
+            "current_sum = 1"
+          ],
+          [
+            "4",
+            "i = 7"
+          ],
+          [
+            "5",
+            "current_sum = 0"
+          ],
+          [
+            "4",
+            "i = 8"
+          ],
+          [
+            "5",
+            "current_sum = -1"
+          ],
+          [
+            "7",
+            "current_sum = 0"
+          ],
+          [
+            "4",
+            "i = 9"
+          ],
+          [
+            "5",
+            "current_sum = -1"
+          ],
+          [
+            "7",
+            "current_sum = 0"
+          ],
+          [
+            "4",
+            "i = 10"
+          ],
+          [
+            "5",
+            "current_sum = 1"
+          ]
+        ]
+      },
+      "decisiveness": "partial"
     }
   ],
   "recommendation": {

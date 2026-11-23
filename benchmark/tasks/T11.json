@@ -22,9 +22,9 @@
   ],
   "evidence": [
     {
-      "kind": "test",
-      "title": "The implementation passes the test suite",
-      "body": "PASS: assert check(70) == False\nPASS: assert check(23) == False\nPASS: assert check(73) == True",
+      "kind": "spec_case",
+      "title": "Returned values on example inputs",
+      "body": "check(70) -> False\ncheck(23) -> False\ncheck(73) -> True",
       "table": null,
       "decisiveness": "partial"
     }

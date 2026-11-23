@@ -6,7 +6,7 @@ or the expected answers.
 
 ## 1. Before the participant arrives
 
-- Confirm consent materials and ethics reference.
+- Confirm that the participant passed the pre-session screening.
 - Start the application and open a fresh browser profile.
 - Check that the database path is the pilot database, not the dry-run database.
 - Have the sequence assignment ready.
@@ -27,8 +27,6 @@ or the expected answers.
 > Participation is voluntary. You can stop at any time without giving a reason
 > and without any penalty. I will not record audio or video. Your answers are
 > stored under a study code, not your name.
->
-> Please read the information sheet and sign the consent form if you agree.
 
 Check that the consent form is signed before continuing.
 
@@ -77,10 +75,12 @@ Check that the consent form is signed before continuing.
 ## 4. Practice trials
 
 > Let's do two practice trials. They use the same interface but are not part of
-> the study. Please think aloud if you are comfortable; otherwise just work as
+> the study. One trial will have the verification panel available; the other
+> will not. Please think aloud if you are comfortable; otherwise just work as
 > you normally would.
 
-After each practice trial, check:
+Use two tasks that are not in the 18-task benchmark. After each practice trial,
+check:
 
 - Did the participant find the answer controls?
 - Did they understand the confidence slider?
@@ -89,24 +89,14 @@ After each practice trial, check:
 - Did they understand how to submit the final answer?
 
 Do not give feedback on the correctness of their answers. Give feedback only on
-the interface.
-
-> Any questions before we start the real tasks?
+the interface. If the participant does not understand the interface, repeat the
+practice once and record the repetition in the session log.
 
 ## 5. Main trials
 
 > We will now start the first block. Please work carefully but at a natural pace.
 > Keep this browser tab focused. If you need a break, wait for the break screen
-> between blocks. If something goes wrong, tell me immediately.
-
-During the trials:
-
-- Do not answer the task for the participant.
-- Do not explain the recommendation.
-- Do not say whether the recommendation is correct.
-- If the participant asks whether they are doing it right, say: “Use your own
-  judgment; the recommendation may be right or wrong.”
-- If the interface fails, pause and record the problem.
+> between blocks.
 
 ### 5.1 Block break
 
@@ -148,10 +138,6 @@ Answer questions factually. Do not reveal the calibration values or the expected
 direction of the main results.
 
 ## 8. Closing
-
-> Thank you for your time. Here is the compensation / participation confirmation.
-> If you think of anything else, contact [researcher contact].
-
 Record:
 
 - session completed;

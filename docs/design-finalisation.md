@@ -1,8 +1,8 @@
 # Finalisation of the experimental design
 
 **Status:** working document for the 1–15 November 2026 milestone  
-**Companion documents:** `../proposal-v4.tex` §4–§6, `protocol.md`,
-`preregistration-values.md`, `benchmark/task-audit.md`  
+**Companion documents:** `../../proposal-v4.tex` §4–§6, `protocol.md`,
+`preregistration-values.md`, `../benchmark/task-audit.md`  
 **Rule:** everything marked **fixed** is frozen before main data collection;
 everything marked **pilot-calibrated** is estimated once, from pilot data only.
 
@@ -112,7 +112,7 @@ H0: Δ ≤ −δ_Q          H1: Δ > −δ_Q
 ```
 
 - `δ_Q = 0.10` (10 percentage points), fixed a priori as a substantive margin.
-- One-sided `α = 0.025`.
+- One-sided `α = 0.05` (one-sided 95% bound).
 - Non-inferiority is concluded iff the lower one-sided 95 % bound on `Δ`
   exceeds `−0.10`.
 - A non-significant difference is **not** evidence of equivalence; only the
@@ -126,7 +126,7 @@ Let `ρ = μ_adaptive / μ_static`, the ratio of expected total decision times.
 H0: ρ ≥ 1             H1: ρ < 1
 ```
 
-- One-sided `α = 0.025`.
+- One-sided `α = 0.05` (one-sided 95% bound).
 - Superiority is concluded iff the upper one-sided 95 % bound on `ρ` is below
   `1.0`.
 - The smallest effect of interest (SEI) is a 25 % reduction in mean decision
@@ -185,7 +185,7 @@ No aggregate "effort score" is formed. The measures are reported separately.
 - 18 tasks: six per type (`identify_bug`, `check_spec`, `select_impl`).
 - Nine correct and nine incorrect recommendations; three of each per type.
 - Six task families × three types; each family appears once in each condition
-  (see `benchmark/task-audit.md` §5).
+  (see `../benchmark/task-audit.md` §5).
 - Difficulty: six low, six medium, six high; descriptive only, never a policy
   input.
 - Two practice trials, not analysed.
@@ -193,7 +193,7 @@ No aggregate "effort score" is formed. The measures are reported separately.
 ### 5.2 Assignment
 
 Each participant completes all 18 tasks, six per condition. The family ×
-condition assignment is the Latin square in `benchmark/task-audit.md` §5. Across
+condition assignment is the Latin square in `../benchmark/task-audit.md` §5. Across
 three rotations, every task appears exactly once in every condition. Condition
 order is counterbalanced with six sequences (three rotations × two orderings);
 task order within a block is randomised per participant from the session ID.
@@ -218,7 +218,7 @@ self-administered, 60–75 minutes. The trial sequence is: task → `A` → `c` 
 `L` → evidence (never / always / iff `c < τ`) → `F`.
 
 ---
-
+<!--
 ## 6. Statistical analysis plan
 
 ### 6.1 Analysis populations
@@ -280,7 +280,7 @@ equivalence.
 
 ### 6.5 Multiplicity
 
-The two primary tests are each one-sided at `α = 0.025`. No alpha is spent on
+The two primary tests are each one-sided at `α = 0.05` (one-sided 95% bounds). No alpha is spent on
 secondary, safety, or exploratory analyses; those are reported with unadjusted
 95 % CIs and interpreted descriptively. The safety analysis has its own
 pre-specified margin, not a confirmatory alpha.
@@ -329,7 +329,7 @@ result.
 - The analysis code is frozen before main data are opened; the commit hash and
   package versions are archived with the dataset.
 - The analysis dataset is derived from the raw export by a script, never edited
-  by hand.
+  by hand. -->
 
 ---
 
@@ -503,7 +503,7 @@ The simulation is a planning approximation, not the main analysis.
 ## 9. Open decisions
 
 1. **T09 ambiguity:** accept line 5 as correct (and replace the incorrect
-   recommendation) or rewrite the task. See `benchmark/task-audit.md` §2.
+   recommendation) or rewrite the task. See `../benchmark/task-audit.md` §2.
 2. **Natural incorrect recommendations:** collect more Qwen3-8B samples for the
    `select_impl` slots, or accept four perturbations with a sensitivity
    analysis. The first is stronger; the second is feasible.

@@ -87,8 +87,25 @@ Decision:
 
 - Cumulative focus-loss exclusion rate: [%].
 - Single-interval exclusion rate: [%].
+- Overall exclusion rate: [%].
 - Target < 5%: [met/not met].
 - Distribution notes: [notes].
+
+By condition:
+
+| Condition | Trials | Excluded | Rate |
+| --- | --- | --- | --- |
+| none | | | |
+| static | | | |
+| adaptive | | | |
+
+By reason:
+
+| Reason | Trials |
+| --- | --- |
+| single_focus_loss | |
+| cumulative_focus_loss | |
+| included | |
 
 Decision:
 

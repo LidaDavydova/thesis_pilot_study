@@ -30,6 +30,40 @@
       "body": "Test: assert find_Rotations(\"aaaa\") == 1\nExpected: 1\nActual: 4",
       "table": null,
       "decisiveness": "partial"
+    },
+    {
+      "kind": "trace",
+      "title": "Variable trace on the counterexample",
+      "body": "Call: find_Rotations('aaaa')\nOnly assignments that change a value are shown.",
+      "table": {
+        "columns": [
+          "Line",
+          "Variable updates"
+        ],
+        "rows": [
+          [
+            "2",
+            "str = 'aaaa'"
+          ],
+          [
+            "2",
+            "tmp = 'aaaaaaaa'"
+          ],
+          [
+            "3",
+            "n = 4"
+          ],
+          [
+            "4",
+            "i = 1"
+          ],
+          [
+            "5",
+            "substring = 'aaaa'"
+          ]
+        ]
+      },
+      "decisiveness": "partial"
     }
   ],
   "recommendation": {

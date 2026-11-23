@@ -23,8 +23,8 @@
   "evidence": [
     {
       "kind": "execution_table",
-      "title": "Candidate executions against the test suite",
-      "body": "Each candidate was executed against the same test suite.\n\nTest 1: assert multiply_int(10,20)==200\nTest 2: assert multiply_int(5,10)==50\nTest 3: assert multiply_int(4,8)==32",
+      "title": "Candidate return values on example inputs",
+      "body": "Each candidate was executed on the same calls. The table shows the returned value; compare it with the specification.\n\nTest 1: multiply_int(10, 20)\nTest 2: multiply_int(5, 10)\nTest 3: multiply_int(4, 8)",
       "table": {
         "columns": [
           "Candidate",
@@ -35,31 +35,31 @@
         "rows": [
           [
             "A",
-            "fail",
-            "fail",
-            "fail"
+            "100",
+            "25",
+            "16"
           ],
           [
             "B",
-            "fail",
-            "fail",
-            "fail"
+            "219",
+            "59",
+            "39"
           ],
           [
             "C",
-            "fail",
-            "fail",
-            "fail"
+            "29",
+            "14",
+            "11"
           ],
           [
             "D",
-            "pass",
-            "pass",
-            "pass"
+            "200",
+            "50",
+            "32"
           ]
         ]
       },
-      "decisiveness": "decisive"
+      "decisiveness": "partial"
     }
   ],
   "recommendation": {

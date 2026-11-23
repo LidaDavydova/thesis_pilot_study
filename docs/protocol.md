@@ -28,7 +28,7 @@ are excluded from the main analyses.
 | Focus-loss exclusion | Cumulative page-hidden time > 10 s or a single hidden interval > 30 s; target exclusion < 5% | Rule plus observed rate |
 | High-confidence safety | At least 40 high-confidence, incorrect-recommendation, `A != L` trials per adaptive/static arm at N=60 | `p_hat`, lower bound, `N_main` |
 | Variance components | Participant and task variance for accuracy and decision time | Planning values for precision simulation |
-| Precision | One-sided 95% precision for accuracy non-inferiority (margin 10 pp) and timing superiority | Precision table and `N_main` |
+| Precision | One-sided 95% precision (one-sided alpha 0.05) for accuracy non-inferiority (margin 10 pp) and timing superiority | Precision table and `N_main` |
 
 `A != L` means the participant's initial answer differs from the recommendation.
 
@@ -42,7 +42,8 @@ are excluded from the main analyses.
 - Three correct and three incorrect recommendations per condition.
 - One correct and one incorrect recommendation per type per condition.
 - Nine correct and nine incorrect recommendations overall.
-- Two practice trials, not analysed.
+- Two practice trials, not analysed: one with the evidence panel available and
+  one with it disabled; no correctness feedback.
 
 Each participant sees all 18 tasks exactly once. Tasks are rotated across
 conditions between participants, so a task is not nested in a condition.
@@ -76,10 +77,12 @@ Six sequences are used:
 | R1-CBA | none → adaptive → static |
 | R2-CBA | static → none → adaptive |
 
-Sequence assignment is round-robin over the six sequences, stratified by mode
-where applicable. The realised condition is `(base_condition + rotation) % 3`.
-Within a condition block, task order is shuffled deterministically from the
-session identifier.
+Sequence assignment is systematic and cyclic within each mode: the six
+sequences are used in a fixed repeating order, so every block of six pilot
+sessions contains each sequence exactly once. Dry-run and demo sessions are
+counted separately and do not consume pilot sequence slots. The realised
+condition is `(base_condition + rotation) % 3`. Within a condition block, task
+order is shuffled deterministically from the session identifier.
 
 ### 3.4 Trial sequence
 
@@ -116,39 +119,50 @@ for a treatment effect. Twelve participants provide:
 
 The pilot sample is disjoint from the main sample.
 
-### 4.2 Inclusion criteria
+### 4.2 Screening
+
+Before the session, volunteers complete a short screening form: six
+multiple-choice items on basic Python (variables, lists, loops, and functions).
+The pass mark is 4 of 6. Screening is administered during recruitment, not
+during the pilot session, and uses no benchmark tasks. It is applied identically
+in the pilot and the main experiment so that the calibrated values transfer.
+Screened-out volunteers are recorded in the recruitment log; no trial data are
+collected from them. The screening items and pass mark are frozen before
+recruitment.
+
+### 4.3 Inclusion criteria
 
 - Age 18 or older.
-- Comfortable reading and writing basic Python.
+- Pass the pre-session screening in Section 4.2.
+- Comfortable reading and writing basic Python (self-report).
 - Able to give informed consent.
 - No prior participation in this study.
 - Able to complete a 60–75 minute session in one sitting.
 
-### 4.3 Exclusion criteria
+### 4.4 Exclusion criteria
 
 - Incomplete session with fewer than 80% of trials completed.
 - Technical failure that prevents the participant from seeing the task,
   recommendation, or evidence as intended.
-- Evidence of deliberate random responding (e.g., all confidence ratings
-  identical and all answers submitted in under 2 seconds), documented before
-  analysis.
+- Evidence of deliberate random responding. A session is flagged when at least
+  two of the following are present:
+  - the 18-trial main block is completed in under 20 minutes;
+  - the median decision time is under 5 seconds;
+  - all confidence ratings are identical;
+  - the same answer option is selected on every trial.
+  Flagged sessions are reviewed before analysis; exclusion requires a documented
+  reason.
 - Withdrawal of consent.
 
 Exclusions are recorded with a reason; the analysis reports the flow of
 participants.
 
-### 4.4 Recruitment and compensation
-
-Recruitment method and compensation are decided before recruitment and recorded
-in the ethics application. Participants may withdraw at any time without
-penalty.
-
 ## 5. Procedure
 
 ### 5.1 Before the session
 
-- Confirm ethics approval and consent materials.
-- Assign the next sequence in the round-robin order.
+- Confirm that the participant passed the pre-session screening (Section 4.2).
+- Assign the next sequence in the fixed cyclic order (Section 3.3).
 - Check the database, browser, network, and screen sharing setup.
 - Open a fresh browser profile or clear local storage to avoid resuming another
   session.
@@ -159,12 +173,19 @@ penalty.
 | --- | --- | --- |
 | Welcome and consent | 5 min | Study information, voluntary participation, data handling |
 | Interface introduction | 3 min | Task types, confidence slider, recommendation, evidence panel |
-| Practice | 5 min | Two practice trials with feedback on the interface only |
+| Practice | 5 min | Two non-benchmark practice trials; interface feedback only |
 | Main trials | 45–55 min | 18 trials in three condition blocks, breaks between blocks |
 | Questionnaire | 5 min | Clarity, perceived usefulness, strategy, technical issues |
 | Debrief | 5 min | Explanation of conditions, incorrect recommendations, questions |
 
 Total: approximately 60–75 minutes.
+
+Practice uses two tasks that are not in the 18-task benchmark. One trial has the
+evidence panel available; the other has it disabled with the standard message.
+Feedback covers only the interface: answer controls, confidence slider,
+recommendation, evidence panel, and final submission. Correctness feedback is
+never given. If the participant does not understand the interface, practice may
+be repeated once and the repetition is logged.
 
 ### 5.3 Instructions
 
@@ -278,7 +299,7 @@ implies fewer, keep N=60.
 ### 7.6 Precision check
 
 Simulate participant and task random effects using the pilot variance
-components. Report one-sided 95% precision and power for:
+components. Report one-sided 95% precision and power (one-sided alpha 0.05) for:
 
 - accuracy non-inferiority, margin 10 percentage points;
 - decision-time superiority, target ratio 0.75.
@@ -293,59 +314,7 @@ pre-specified mixed-effects model with a participant bootstrap.
 - No re-estimation of tau or the cutoff from main data.
 - No pooling of pilot and main data.
 
-## 8. Ethics and data management
-
-### 8.1 Ethics status
-
-**Formal pilot:** written ethics approval must be confirmed before recruitment.
-The proposal states that approval is required before any pilot or main data
-collection. Record the approval reference, date, and any amendments in the study
-file.
-
-**Technical dry run:** the dry run is designed to produce bug reports only, with
-no consent, recording, trial data, or research analysis. It does not replace the
-ethics decision for the formal pilot. If the dry run is changed in a way that
-collects research data, it becomes a pilot and requires approval.
-
-### 8.2 Consent
-
-Participants receive a plain-language information sheet and consent form. Consent
-covers:
-
-- purpose and procedure;
-- voluntary participation and withdrawal;
-- data collected and how they are stored;
-- anonymised participant codes;
-- use of data in the thesis and publications;
-- contact details for questions and complaints.
-
-### 8.3 Confidentiality
-
-- Participants are identified by a study code, not by name, in the database.
-- The linking key, if any, is stored separately from the trial data.
-- No audio or video is recorded.
-- Free-text questionnaire comments are reviewed for identifying information
-  before quotation.
-- Exports are stored on the researcher's encrypted device.
-
-### 8.4 Data storage and retention
-
-- SQLite database: local encrypted disk.
-- Exports and reports: local encrypted disk; no cloud sync unless approved.
-- Retention: until thesis examination and any required publication period, then
-  deleted according to institutional policy.
-- Access: researcher and supervisor only, unless ethics approval says otherwise.
-
-### 8.5 Risks and mitigations
-
-| Risk | Mitigation |
-| --- | --- |
-| Frustration or fatigue | Breaks between blocks; option to stop |
-| Concern about incorrect recommendations | Debrief explains the design; recommendations are decision support |
-| Privacy | Study codes; no recording; minimal demographic data |
-| Power imbalance | Participation is voluntary; no effect on course grades |
-
-## 9. Deviations and stopping rules
+## 8. Deviations and stopping rules
 
 - Stop the session if the participant withdraws or is distressed.
 - Stop if the interface fails in a way that prevents valid task presentation.
@@ -354,16 +323,15 @@ covers:
 - Do not change the benchmark, tau, cutoff, or exclusion rules mid-pilot without
   recording the change and its reason.
 
-## 10. Analysis software and reproducibility
+## 9. Analysis software and reproducibility
 
 - Python analysis pipeline in `pilot/analysis/`.
 - SQLite database and CSV export in `pilot/data/`.
 - Random seed for any simulation recorded in the report.
 - The report builder writes `pilot-report.md` and `artifacts.json`.
-- Code and configuration are versioned locally; the project directory is not a
-  git repository at the time of writing.
+- Code and configuration are versioned in git.
 
-## 11. Timeline
+## 10. Timeline
 
 | Period | Milestone |
 | --- | --- |
@@ -378,7 +346,7 @@ covers:
 ## Appendix A. Task composition
 
 The full composition and balance table is in
-`benchmark/benchmark-18-plan.md`. In summary:
+`../benchmark/benchmark-18-plan.md`. In summary:
 
 - 9 correct and 9 incorrect recommendations;
 - 3 correct and 3 incorrect per task type;
@@ -387,6 +355,6 @@ The full composition and balance table is in
 
 ## Appendix B. Sequence assignment
 
-Sequences are assigned round-robin in the order listed in Section 3.3. The
+Sequences are assigned systematically in the cyclic order listed in Section 3.3. The
 session record stores `sequence_id`, `rotation`, and `condition_order` so the
 realised design can be checked after data collection.

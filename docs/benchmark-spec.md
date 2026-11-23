@@ -143,10 +143,19 @@ Evidence is shown in a panel when verification is available. Supported kinds:
 
 | Kind | Content |
 | --- | --- |
-| `test` | A small test case, expected output, and observed output |
-| `trace` | A step-by-step trace of selected variables |
-| `spec_case` | A concrete input that violates or satisfies the specification |
-| `execution_table` | A table of inputs, outputs, and pass/fail for candidates |
+| `test` | `identify_bug` only: a small test case, expected output, and observed output |
+| `trace` | `identify_bug` only: per-line variable updates for the counterexample call |
+| `spec_case` | `check_spec`: example calls and the values the implementation returned, without a verdict |
+| `execution_table` | `select_impl`: candidate-by-call return values, without a pass/fail column |
+
+Evidence for `check_spec` and `select_impl` reports observations, not verdicts.
+Do not show `PASS`/`FAIL`, `expected`, or `actual` for these types: the
+participant must compare the returned values with the specification. Only
+`identify_bug` may show an expected/actual mismatch, because a failing assertion
+exposes the defect but does not localise the faulty line. Passing tests are
+listed as the executed assertions, without `PASS`/`FAIL` labels. A buggy
+`identify_bug` task carries both the counterexample and a variable trace of that
+call, which shows the execution path without naming the faulty line.
 
 Each evidence item has:
 
@@ -156,7 +165,10 @@ Each evidence item has:
 - `decisiveness`: `partial` or `decisive`.
 
 `decisiveness` is stripped from the participant view. It is used for analysis
-and task review only.
+and task review only. `decisive` means the artifact alone determines the full
+canonical response without inference; `partial` means the participant must
+compare, trace, or reason. Observation evidence for `check_spec` and
+`select_impl` is therefore `partial` by construction.
 
 Evidence must be sufficient for a careful participant to verify the
 recommendation, but it need not be a complete proof. Evidence should not reveal
@@ -210,7 +222,7 @@ Every task file has:
 }
 ```
 
-The JSON Schema is `benchmark/schema.json`.
+The JSON Schema is `../benchmark/schema.json`.
 
 ## 9. Quality checks before the pilot
 

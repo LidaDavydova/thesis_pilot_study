@@ -30,6 +30,40 @@
       "body": "Test: assert remove_Occ(\"abcda\",\"a\") == \"bcd\"\nExpected: 'bcd'\nActual: 'cd'",
       "table": null,
       "decisiveness": "partial"
+    },
+    {
+      "kind": "trace",
+      "title": "Variable trace on the counterexample",
+      "body": "Call: remove_Occ('abcda', 'a')\nOnly assignments that change a value are shown.",
+      "table": {
+        "columns": [
+          "Line",
+          "Variable updates"
+        ],
+        "rows": [
+          [
+            "2",
+            "s = 'abcda'; ch = 'a'"
+          ],
+          [
+            "2",
+            "i = 0"
+          ],
+          [
+            "4",
+            "s = 'cda'"
+          ],
+          [
+            "6",
+            "i = 2"
+          ],
+          [
+            "8",
+            "s = 'cd'"
+          ]
+        ]
+      },
+      "decisiveness": "partial"
     }
   ],
   "recommendation": {

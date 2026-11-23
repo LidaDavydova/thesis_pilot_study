@@ -30,6 +30,40 @@
       "body": "Test: assert is_not_prime(35) == True\nExpected: True\nActual: False",
       "table": null,
       "decisiveness": "partial"
+    },
+    {
+      "kind": "trace",
+      "title": "Variable trace on the counterexample",
+      "body": "Call: is_not_prime(35)\nOnly assignments that change a value are shown.",
+      "table": {
+        "columns": [
+          "Line",
+          "Variable updates"
+        ],
+        "rows": [
+          [
+            "3",
+            "n = 35"
+          ],
+          [
+            "3",
+            "result = False"
+          ],
+          [
+            "4",
+            "i = 2"
+          ],
+          [
+            "4",
+            "i = 3"
+          ],
+          [
+            "4",
+            "i = 4"
+          ]
+        ]
+      },
+      "decisiveness": "partial"
     }
   ],
   "recommendation": {

@@ -101,6 +101,17 @@ least the cutoff **or** the participant interacts with it.
 The cutoff is a measurement rule, not an outcome. Freeze it before the main
 experiment.
 
+### Focus-loss exclusions
+
+`report.py` recomputes the provisional focus-loss rule from `focus_lost_ms` and
+`max_blur_ms`: cumulative page-hidden time > 10 s or a single hidden interval >
+30 s. It reports the exclusion rate overall, by condition, and by reason, plus
+the distribution of both metrics and the agreement with the stored
+`excluded_from_timing` flag. Exclusions affect timing analyses only; accuracy
+analyses retain the trials. The target is below 5%. If the observed rate is
+higher, inspect the distribution and freeze a revised rule before the main
+experiment.
+
 ### Safety projection
 
 For each of `static` and `adaptive`, the script estimates

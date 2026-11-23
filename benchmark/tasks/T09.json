@@ -22,9 +22,9 @@
   ],
   "evidence": [
     {
-      "kind": "test",
-      "title": "The implementation passes the test suite",
-      "body": "PASS: assert differ_At_One_Bit_Pos(13,9) == True\nPASS: assert differ_At_One_Bit_Pos(15,8) == False\nPASS: assert differ_At_One_Bit_Pos(2,4) == False",
+      "kind": "spec_case",
+      "title": "Returned values on example inputs",
+      "body": "differ_At_One_Bit_Pos(13, 9) -> True\ndiffer_At_One_Bit_Pos(15, 8) -> False\ndiffer_At_One_Bit_Pos(2, 4) -> False",
       "table": null,
       "decisiveness": "partial"
     }

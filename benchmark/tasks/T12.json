@@ -22,9 +22,9 @@
   ],
   "evidence": [
     {
-      "kind": "test",
-      "title": "A test that exposes the defect",
-      "body": "Test: assert is_valid_parenthese(\"(\") == False\nExpected: False\nActual: True",
+      "kind": "spec_case",
+      "title": "Returned values on example inputs",
+      "body": "is_valid_parenthese('(){}[]') -> True\nis_valid_parenthese('()[{)}') -> False\nis_valid_parenthese('()') -> True\nis_valid_parenthese('(') -> True",
       "table": null,
       "decisiveness": "partial"
     }

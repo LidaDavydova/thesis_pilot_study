@@ -15,11 +15,12 @@ the pilot. Do not re-estimate a calibrated value from main data.
 | Design | Within-subject; all participants complete all 18 tasks |
 | Tasks | 18: six per type, two per type per condition |
 | Recommendation balance | 9 correct, 9 incorrect; 3/3 per type; 1/1 per type per condition |
-| Practice trials | 2, not analysed |
+| Screening | 6-item Python screener, pass mark 4/6; identical in pilot and main |
+| Practice trials | 2, not analysed; one with evidence available, one disabled; interface feedback only |
 | Primary outcome 1 | Final-answer accuracy, adaptive vs static, non-inferiority |
 | Non-inferiority margin | 10 percentage points |
 | Primary outcome 2 | Total decision time, adaptive vs static, superiority |
-| One-sided alpha | 0.025 for each primary outcome |
+| One-sided alpha | 0.05 for each primary outcome (one-sided 95% bounds) |
 | Accuracy model | Logistic mixed model, participant and task random intercepts |
 | Timing model | Gamma/log mixed model, participant and task random intercepts |
 | Marginal effect | Parametric bootstrap over participants |
@@ -44,6 +45,7 @@ only.
 | `examination_cutoff_s` | 3.0 | [ ] | [ ] |
 | Cumulative focus-loss exclusion | > 10 s | [ ] | [ ] |
 | Single focus-loss exclusion | > 30 s | [ ] | [ ] |
+| Observed focus-loss exclusion rate | — | [ ] | [ ] |
 | Participant SD, accuracy | 0.18 | [ ] | [ ] |
 | Task SD, accuracy | 0.10 | [ ] | [ ] |
 | Residual SD, accuracy | 0.30 | [ ] | [ ] |
@@ -190,7 +192,7 @@ Pre-specified secondary safety analysis:
 
 ### 8.6 Multiplicity
 
-Each primary outcome is tested one-sided at alpha = 0.025. Report both; do not
+Each primary outcome is tested one-sided at alpha = 0.05 (one-sided 95% bounds). Report both; do not
 reinterpret a non-significant result as evidence of equivalence.
 
 ## 9. Freeze checklist

@@ -23,8 +23,8 @@
   "evidence": [
     {
       "kind": "execution_table",
-      "title": "Candidate executions against the test suite",
-      "body": "Each candidate was executed against the same test suite.\n\nTest 1: assert sum(10,15) == 6\nTest 2: assert sum(100,150) == 93\nTest 3: assert sum(4,6) == 3\nTest 4: assert sum(4,8) == 7",
+      "title": "Candidate return values on example inputs",
+      "body": "Each candidate was executed on the same calls. The table shows the returned value; compare it with the specification.\n\nTest 1: sum(10, 15)\nTest 2: sum(100, 150)\nTest 3: sum(4, 6)\nTest 4: sum(4, 8)",
       "table": {
         "columns": [
           "Candidate",
@@ -36,35 +36,35 @@
         "rows": [
           [
             "A",
-            "pass",
-            "pass",
-            "pass",
-            "pass"
+            "6",
+            "93",
+            "3",
+            "7"
           ],
           [
             "B",
-            "fail",
-            "fail",
-            "fail",
-            "pass"
+            "21",
+            "346",
+            "10",
+            "7"
           ],
           [
             "C",
-            "fail",
-            "fail",
-            "fail",
-            "fail"
+            "55",
+            "5050",
+            "10",
+            "10"
           ],
           [
             "D",
-            "fail",
-            "fail",
-            "fail",
-            "fail"
+            "30",
+            "2550",
+            "6",
+            "6"
           ]
         ]
       },
-      "decisiveness": "decisive"
+      "decisiveness": "partial"
     }
   ],
   "recommendation": {
