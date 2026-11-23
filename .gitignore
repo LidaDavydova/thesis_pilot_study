@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Local participant data and generated analysis outputs
+data/*.db
+data/*.sqlite
+data/*.sqlite3
+data/synthetic.csv
+data/calibration/
+data/report/
+data/report-synthetic/
+
+# Annotator state files
+benchmark/mbpp/annotations/
+
+# OS / editor
+.DS_Store
