@@ -182,31 +182,38 @@ No aggregate "effort score" is formed. The measures are reported separately.
 
 ### 5.1 Benchmark
 
-- 18 tasks: six per type (`identify_bug`, `check_spec`, `select_impl`).
+- 18 tasks: six `identify_bug`, six `check_spec`, six `select_impl`. `T14` was
+  retired and `T19` took its slot, see `benchmark/benchmark-18-plan.md`.
 - Nine correct and nine incorrect recommendations; three of each per type.
-- Six task families × three types; each family appears once in each condition
-  (see `../benchmark/task-audit.md` §5).
+- The task-file schema has no `family` field, so family is not a design variable
+  yet. `../benchmark/task-audit.md` §5 proposes a six-family × three-type Latin
+  square; it is a proposal, and as written it is stale — its `F4` cell named `T14`
+  and `T19` is a new family (Lucas numbers). See the addendum in that file.
 - Difficulty: six low, six medium, six high; descriptive only, never a policy
   input.
 - Two practice trials, not analysed.
 
 ### 5.2 Assignment
 
-Each participant completes all 18 tasks, six per condition. The family ×
-condition assignment is the Latin square in `../benchmark/task-audit.md` §5. Across
+Each participant completes all 18 tasks, in blocks of six. `design.json` fixes a
+base condition per task so that each condition holds one correct and one incorrect
+recommendation of every type (`none`: T01+T04, T08+T07, T15+T13; `static`: T02+T05,
+T10+T09, T17+T16; `adaptive`: T03+T06, T12+T11, T19+T18). Across
 three rotations, every task appears exactly once in every condition. Condition
 order is counterbalanced with six sequences (three rotations × two orderings);
 task order within a block is randomised per participant from the session ID.
 
-This makes task and family crossed with condition, not nested in it. Task and
-family can therefore enter sensitivity models without being confounded with the
-manipulation.
+This makes task crossed with condition. Family is not: the tasks sharing a block
+were chosen for recommendation correctness, not for family, so §2 B4 of
+`../benchmark/task-audit.md` stands. Family can enter a sensitivity model as a
+fixed effect only once the task files carry `family` labels and the square is
+re-derived over the current bank.
 
 ### 5.3 Sample
 
 - Target `N = 60` analysable participants (provisional; see §7.5).
 - 18 trials each → up to 1,080 trial records; 360 per condition; about 180 per
-  condition × recommendation correctness.
+  condition × recommendation correctness (nine of 18 recommendations are correct).
 - Over-recruit by ~50 % to offset screening failures, no-shows, and withdrawals.
 - No optional stopping and no outcome-dependent extension.
 
@@ -352,7 +359,7 @@ It does **not** estimate the treatment effect and does not test RQ1/RQ2.
 ### 7.2 Sample and data volume
 
 - **12 participants** (minimum), disjoint from the main sample.
-- 18 trials each → **216 trials**; 72 per condition; 36 per condition ×
+- 18 trials each → **216 trials**; 72 per condition; about 36 per condition ×
   recommendation correctness.
 - Each task seen by 12 participants across rotations.
 - If the confidence distribution is compressed or the safety stratum is empty,

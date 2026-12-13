@@ -5,7 +5,18 @@ nine correct and nine incorrect recommendations. Within each condition each
 participant sees six tasks: two of each type, three correct and three incorrect
 recommendations, and one correct and one incorrect recommendation per type.
 
-`T01`–`T18` are adapted from 18 accepted MBPP tasks. They are in `draft` status
+**Deviation closed: `T14` retired, `T19` added.** `T14` (MBPP 41, "Filtering even
+numbers") was retired on 2026-11-30: its candidates differed from the reference
+implementation only inside the `filter` predicate, so the answer followed from the
+wording of the specification rather than from reasoning about the code, and its
+recommendation was correct, so it also carried no recommendation conflict. It was
+replaced on 2026-12-03 by `T19` (MBPP 389, "The n-th Lucas number"), the priority-2
+`select_impl` candidate of `docs/candidate_shortlist.md`, accepted through
+`review.py`. The bank is 18 tasks again: six per type, six `low`, nine correct
+against nine incorrect recommendations, and every condition group holds three
+correct and three incorrect recommendations, so a session splits 6/6/6.
+
+`T01`–`T13` and `T15`–`T19` are adapted from 18 accepted MBPP tasks. They are in `draft` status
 until the two-annotator check and the Qwen recommendation freeze are finished.
 The previous hand-authored bank and the six dry-run samples have been removed.
 
@@ -15,9 +26,9 @@ The previous hand-authored bank and the six dry-run samples have been removed.
 |---|---|
 | `identify_bug` | T01–T06 |
 | `check_spec` | T07–T12 |
-| `select_impl` | T13–T18 |
+| `select_impl` | T13, T15–T19 |
 
-Difficulty is distributed evenly across the bank: six low, six medium, six high.
+Difficulty is distributed across the bank: six low, six medium and six high.
 
 | Task | MBPP id | Type | Difficulty | Status |
 |---|---|---|---|---|
@@ -34,28 +45,31 @@ Difficulty is distributed evenly across the bank: six low, six medium, six high.
 | T11 | 56 | check_spec | medium | draft |
 | T12 | 175 | check_spec | high | draft |
 | T13 | 37 | select_impl | low | draft |
-| T14 | 41 | select_impl | low | draft |
 | T15 | 126 | select_impl | low | draft |
 | T16 | 127 | select_impl | medium | draft |
 | T17 | 145 | select_impl | low | draft |
 | T18 | 195 | select_impl | high | draft |
+| T19 | 389 | select_impl | low | draft |
 
-Difficulty counts: low T05, T06, T13, T14, T15, T17; medium T01, T02, T09, T10,
-T11, T16; high T03, T04, T07, T08, T12, T18. Six each.
+Difficulty counts: low T05, T06, T13, T15, T17, T19; medium T01, T02, T09, T10,
+T11, T16; high T03, T04, T07, T08, T12, T18. Six low, six medium, six high.
 
 ## Recommendation composition
 
 The collection script sampled the frozen Qwen3-8B snapshot fifteen times per
 task and selected one answer per task so that the bank contains nine correct and
-nine incorrect recommendations, three of each per type. The selection is in
-`mbpp/recommendations_selection.json`; `recommendation.correct` is
+nine incorrect recommendations: three of each for every task type. `T19` was
+collected on 2026-12-03, after the frozen archive was closed, so its fifteen
+samples are in `mbpp/recommendations_extra.jsonl` and the selection reads them
+with `--include-extra`; all fifteen chose the canonical candidate. The
+selection is in `mbpp/recommendations_selection.json`; `recommendation.correct` is
 analysis-only.
 
 | Type | Correct recommendations | Incorrect recommendations |
 |---|---|---|
 | `identify_bug` | T01, T02, T03 | T04, T05, T06 |
 | `check_spec` | T08, T10, T12 | T07, T09, T11 |
-| `select_impl` | T14, T15, T17 | T13, T16, T18 |
+| `select_impl` | T15, T17, T19 | T13, T16, T18 |
 
 Four tasks (T05, T13, T16, T18) use a documented minimal perturbation from
 `mbpp/perturbations.json`; they carry `source: "perturbed_model"` and

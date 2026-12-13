@@ -18,8 +18,7 @@ import pandas as pd
 
 from . import schema
 
-TASK_TYPES = ["identify_bug", "check_spec", "select_impl"]
-DIFFICULTIES = ["low", "medium", "high"]
+BANK_DIR = Path(__file__).resolve().parents[1] / "benchmark"
 
 
 def _key(answer: dict[str, Any]) -> str:
@@ -45,27 +44,31 @@ def _wrong(task_type: str, variant: int = 0) -> dict[str, Any]:
 
 
 def build_tasks() -> list[dict[str, Any]]:
-    """18 tasks: six per type, three correct and three incorrect per type.
+    """The task bank that drives the synthetic export.
 
-    Each condition receives one correct and one incorrect task per type.
+    Read from the shipped bank (benchmark/tasks and benchmark/design.json) so the
+    synthetic data mirrors the real items: 18 tasks, in condition blocks of six.
+    ``pair`` holds the base condition index; the realised condition rotates by it,
+    exactly as the app assigns conditions.
     """
+    design = json.loads((BANK_DIR / "design.json").read_text(encoding="utf-8"))
+    assignment = design["base_assignment"]
     tasks: list[dict[str, Any]] = []
-    task_number = 1
-    for task_type in TASK_TYPES:
-        for pair in range(3):
-            for correct in (True, False):
-                tasks.append(
-                    {
-                        "task_id": f"T{task_number:02d}",
-                        "task_type": task_type,
-                        "difficulty": DIFFICULTIES[pair],
-                        "pair": pair,
-                        "recommendation_correct": correct,
-                        "canonical": _canonical(task_type),
-                        "wrong": _wrong(task_type, pair),
-                    }
-                )
-                task_number += 1
+    for path in sorted((BANK_DIR / "tasks").glob("T*.json")):
+        task = json.loads(path.read_text(encoding="utf-8"))
+        task_type = task["type"]
+        pair = int(assignment[task["id"]])
+        tasks.append(
+            {
+                "task_id": task["id"],
+                "task_type": task_type,
+                "difficulty": task["difficulty"],
+                "pair": pair,
+                "recommendation_correct": bool(task["recommendation"]["correct"]),
+                "canonical": _canonical(task_type),
+                "wrong": _wrong(task_type, pair),
+            }
+        )
     return tasks
 
 
@@ -234,7 +237,7 @@ def generate(
                         "condition_order": "ABC",
                         "session_status": "completed",
                         "session_created_at": session_start.isoformat(),
-                        "session_completed_at": _iso(session_start, 18 * 90 + 120),
+                        "session_completed_at": _iso(session_start, len(tasks) * 90 + 120),
                         "trial_index": trial_index,
                         "block_index": block_index,
                         "task_id": task["task_id"],

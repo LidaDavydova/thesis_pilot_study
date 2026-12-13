@@ -4,8 +4,8 @@
   "type": "identify_bug",
   "difficulty": "high",
   "title": "Contiguous sublist check",
-  "prompt": "Specification: Return True if and only if s appears as a contiguous sublist of l. An empty s is a sublist of every list, and a sublist longer than l cannot match. The function below is intended to satisfy this specification. Does it contain a bug? If yes, give the line number of the faulty statement (1-based, counting the `def` line as line 1). If the bug spans several lines, give the first line of the faulty statement. If there is no bug, set the line to null.",
-  "code": "def is_sublist(l, s):\n    sub_set = False\n    if s == []:\n        sub_set = True\n    elif s == l:\n        sub_set = True\n    elif len(s) > len(l):\n        sub_set = False\n    else:\n        for i in range(len(l)):\n            if l[i] == s[0]:\n                n = 1\n                while (n < len(s)) and (i + n < len(l)) and (l[i+n] == s[n]):\n                    n += 1              \n                if n == 1:\n                    sub_set = True\n    return sub_set\n",
+  "prompt": "Specification: Return True if and only if s appears as a contiguous sublist of lst. An empty s is a sublist of every list, and a sublist longer than lst cannot match. The function below is intended to satisfy this specification. Does it contain a bug? If yes, give the line number of the faulty statement (1-based, counting the `def` line as line 1). If the bug spans several lines, give the first line of the faulty statement. If there is no bug, set the line to null.",
+  "code": "def is_sublist(lst, s):\n    sub_set = False\n    if s == []:\n        sub_set = True\n    elif s == lst:\n        sub_set = True\n    elif len(s) > len(lst):\n        sub_set = False\n    else:\n        for i in range(len(lst)):\n            if lst[i] == s[0]:\n                n = 1\n                while (n < len(s)) and (i + n < len(lst)) and (lst[i+n] == s[n]):\n                    n += 1              \n                if n == 1:\n                    sub_set = True\n    return sub_set\n",
   "response_schema": {
     "widget": "bug_form",
     "fields": {
@@ -43,7 +43,7 @@
         "rows": [
           [
             "2",
-            "l = [2, 4, 3, 5, 7]; s = [3, 7]"
+            "lst = [2, 4, 3, 5, 7]; s = [3, 7]"
           ],
           [
             "2",
@@ -98,7 +98,7 @@
     "plausibility": null,
     "annotator_1": null,
     "annotator_2": null,
-    "notes": "Adapted from MBPP task_id 69. Accepts a match after the first element instead of the whole sublist. Recommendation selected from offline Qwen3-8B samples; correctness is analysis-only. Recommendation selected from offline Qwen3-8B samples; correctness is analysis-only."
+    "notes": "Adapted from MBPP task_id 69. Accepts a match after the first element instead of the whole sublist. The upstream MBPP source names the outer list `l`, which is renamed to `lst` (PEP 8 E741), and lacks a bounds guard in the while condition, which is added so the task keeps a single defect. Recommendation selected from offline Qwen3-8B samples; correctness is analysis-only."
   },
   "flags": {
     "model_seeded": false,

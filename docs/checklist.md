@@ -2,7 +2,7 @@
 
 ## A. Before the technical dry run
 
-- [+] 18-task benchmark drafted.
+- [+] 18-task benchmark drafted (`T14` retired, `T19` added).
 - [ ] `python -m pilot.app.seed --check-only` passes.
 - [ ] `node --check pilot/app/static/experiment.js` passes.
 - [ ] FastAPI smoke test passes.
@@ -24,9 +24,10 @@
 
 ### C.11 Benchmark
 
-- [ ] 18 tasks exist; `status: ready` for all.
-- [ ] Six per type; three correct and three incorrect recommendations per type.
-- [ ] Two tasks per type per condition; one correct and one incorrect each.
+- [ ] 18 tasks exist (`T14` retired, `T19` added); `status: ready` for all.
+- [ ] Six per type; nine correct and nine incorrect recommendations.
+- [ ] Two tasks per type per condition and one correct and one incorrect each;
+      a session splits 6/6/6.
 - [ ] Canonical answers independently checked.
 - [ ] Incorrect recommendations are plausible.
 - [ ] Evidence is consistent with the canonical answer.

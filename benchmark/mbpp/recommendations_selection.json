@@ -84,13 +84,6 @@
       "correct": false,
       "kind": "incorrect"
     },
-    "T14": {
-      "answer": {
-        "candidate": "C"
-      },
-      "correct": true,
-      "kind": "correct"
-    },
     "T15": {
       "answer": {
         "candidate": "A"
@@ -118,6 +111,13 @@
       },
       "correct": false,
       "kind": "incorrect"
+    },
+    "T19": {
+      "answer": {
+        "candidate": "D"
+      },
+      "correct": true,
+      "kind": "correct"
     },
     "T06": {
       "answer": {

@@ -76,7 +76,7 @@
         "required": ["kind", "title", "body", "decisiveness"],
         "properties": {
           "kind": {
-            "enum": ["test", "trace", "spec_case", "execution_table"]
+            "enum": ["test", "trace", "spec_case", "execution_table", "test_plan"]
           },
           "title": {"type": "string"},
           "body": {"type": "string"},

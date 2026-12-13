@@ -22,48 +22,10 @@
   ],
   "evidence": [
     {
-      "kind": "execution_table",
-      "title": "Candidate return values on example inputs",
-      "body": "Each candidate was executed on the same calls. The table shows the returned value; compare it with the specification.\n\nTest 1: sum(10, 15)\nTest 2: sum(100, 150)\nTest 3: sum(4, 6)\nTest 4: sum(4, 8)",
-      "table": {
-        "columns": [
-          "Candidate",
-          "Test 1",
-          "Test 2",
-          "Test 3",
-          "Test 4"
-        ],
-        "rows": [
-          [
-            "A",
-            "6",
-            "93",
-            "3",
-            "7"
-          ],
-          [
-            "B",
-            "21",
-            "346",
-            "10",
-            "7"
-          ],
-          [
-            "C",
-            "55",
-            "5050",
-            "10",
-            "10"
-          ],
-          [
-            "D",
-            "30",
-            "2550",
-            "6",
-            "6"
-          ]
-        ]
-      },
+      "kind": "test_plan",
+      "title": "Specification calls to check against every candidate",
+      "body": "The specification decides these calls, not the candidates.\nFor each call work out what the specification requires, then\ncheck every candidate against all of them: a candidate is\nacceptable only if it satisfies every call. None of them has\nbeen run for you.\n\nTest 1: sum(2, 2)\nTest 2: sum(3, 3)",
+      "table": null,
       "decisiveness": "partial"
     }
   ],
@@ -82,7 +44,7 @@
     "plausibility": null,
     "annotator_1": null,
     "annotator_2": null,
-    "notes": "Adapted from MBPP task_id 126. The original range omits min(a,b); the corrected candidate includes it, and the test (4,8) separates them. Recommendation selected from offline Qwen3-8B samples; correctness is analysis-only. Recommendation selected from offline Qwen3-8B samples; correctness is analysis-only."
+    "notes": "Adapted from MBPP task_id 126. The original range omits min(a,b); the corrected candidate includes it, and the test (4,8) separates them. Recommendation selected from offline Qwen3-8B samples; correctness is analysis-only."
   },
   "flags": {
     "model_seeded": false,

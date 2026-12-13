@@ -21,9 +21,48 @@
           "body": "Test: assert find_Rotations(\"aaaa\") == 1\nExpected: 1\nActual: 4",
           "table": null,
           "decisiveness": "partial"
+        },
+        {
+          "kind": "trace",
+          "title": "Variable trace on the counterexample",
+          "body": "Call: find_Rotations('aaaa')\nOnly assignments that change a value are shown.",
+          "table": {
+            "columns": [
+              "Line",
+              "Variable updates"
+            ],
+            "rows": [
+              [
+                "2",
+                "str = 'aaaa'"
+              ],
+              [
+                "2",
+                "tmp = 'aaaaaaaa'"
+              ],
+              [
+                "3",
+                "n = 4"
+              ],
+              [
+                "4",
+                "i = 1"
+              ],
+              [
+                "5",
+                "substring = 'aaaa'"
+              ]
+            ]
+          },
+          "decisiveness": "partial"
         }
       ],
-      "passing_candidates": []
+      "passing_candidates": [],
+      "display_survivors": [],
+      "display_matrix": {},
+      "decorative_calls": null,
+      "duplicate_kill_calls": null,
+      "single_call_min_survivors": null
     },
     {
       "id": "T02",
@@ -46,9 +85,48 @@
           "body": "Test: assert remove_Occ(\"abcda\",\"a\") == \"bcd\"\nExpected: 'bcd'\nActual: 'cd'",
           "table": null,
           "decisiveness": "partial"
+        },
+        {
+          "kind": "trace",
+          "title": "Variable trace on the counterexample",
+          "body": "Call: remove_Occ('abcda', 'a')\nOnly assignments that change a value are shown.",
+          "table": {
+            "columns": [
+              "Line",
+              "Variable updates"
+            ],
+            "rows": [
+              [
+                "2",
+                "s = 'abcda'; ch = 'a'"
+              ],
+              [
+                "2",
+                "i = 0"
+              ],
+              [
+                "4",
+                "s = 'cda'"
+              ],
+              [
+                "6",
+                "i = 2"
+              ],
+              [
+                "8",
+                "s = 'cd'"
+              ]
+            ]
+          },
+          "decisiveness": "partial"
         }
       ],
-      "passing_candidates": []
+      "passing_candidates": [],
+      "display_survivors": [],
+      "display_matrix": {},
+      "decorative_calls": null,
+      "duplicate_kill_calls": null,
+      "single_call_min_survivors": null
     },
     {
       "id": "T03",
@@ -71,9 +149,64 @@
           "body": "Test: assert is_sublist([2,4,3,5,7],[3,7])==False\nExpected: False\nActual: True",
           "table": null,
           "decisiveness": "partial"
+        },
+        {
+          "kind": "trace",
+          "title": "Variable trace on the counterexample",
+          "body": "Call: is_sublist([2, 4, 3, 5, 7], [3, 7])\nOnly assignments that change a value are shown.",
+          "table": {
+            "columns": [
+              "Line",
+              "Variable updates"
+            ],
+            "rows": [
+              [
+                "2",
+                "lst = [2, 4, 3, 5, 7]; s = [3, 7]"
+              ],
+              [
+                "2",
+                "sub_set = False"
+              ],
+              [
+                "10",
+                "i = 0"
+              ],
+              [
+                "10",
+                "i = 1"
+              ],
+              [
+                "10",
+                "i = 2"
+              ],
+              [
+                "12",
+                "n = 1"
+              ],
+              [
+                "16",
+                "sub_set = True"
+              ],
+              [
+                "10",
+                "i = 3"
+              ],
+              [
+                "10",
+                "i = 4"
+              ]
+            ]
+          },
+          "decisiveness": "partial"
         }
       ],
-      "passing_candidates": []
+      "passing_candidates": [],
+      "display_survivors": [],
+      "display_matrix": {},
+      "decorative_calls": null,
+      "duplicate_kill_calls": null,
+      "single_call_min_survivors": null
     },
     {
       "id": "T04",
@@ -96,9 +229,152 @@
           "body": "Test: assert find_length(\"11000010001\", 11) == 6\nExpected: 6\nActual: 2",
           "table": null,
           "decisiveness": "partial"
+        },
+        {
+          "kind": "trace",
+          "title": "Variable trace on the counterexample",
+          "body": "Call: find_length('11000010001', 11)\nOnly assignments that change a value are shown.",
+          "table": {
+            "columns": [
+              "Line",
+              "Variable updates"
+            ],
+            "rows": [
+              [
+                "2",
+                "string = '11000010001'; n = 11"
+              ],
+              [
+                "2",
+                "current_sum = 0"
+              ],
+              [
+                "3",
+                "max_sum = 0"
+              ],
+              [
+                "4",
+                "i = 0"
+              ],
+              [
+                "5",
+                "current_sum = 1"
+              ],
+              [
+                "8",
+                "max_sum = 1"
+              ],
+              [
+                "4",
+                "i = 1"
+              ],
+              [
+                "5",
+                "current_sum = 2"
+              ],
+              [
+                "8",
+                "max_sum = 2"
+              ],
+              [
+                "4",
+                "i = 2"
+              ],
+              [
+                "5",
+                "current_sum = 1"
+              ],
+              [
+                "4",
+                "i = 3"
+              ],
+              [
+                "5",
+                "current_sum = 0"
+              ],
+              [
+                "4",
+                "i = 4"
+              ],
+              [
+                "5",
+                "current_sum = -1"
+              ],
+              [
+                "7",
+                "current_sum = 0"
+              ],
+              [
+                "4",
+                "i = 5"
+              ],
+              [
+                "5",
+                "current_sum = -1"
+              ],
+              [
+                "7",
+                "current_sum = 0"
+              ],
+              [
+                "4",
+                "i = 6"
+              ],
+              [
+                "5",
+                "current_sum = 1"
+              ],
+              [
+                "4",
+                "i = 7"
+              ],
+              [
+                "5",
+                "current_sum = 0"
+              ],
+              [
+                "4",
+                "i = 8"
+              ],
+              [
+                "5",
+                "current_sum = -1"
+              ],
+              [
+                "7",
+                "current_sum = 0"
+              ],
+              [
+                "4",
+                "i = 9"
+              ],
+              [
+                "5",
+                "current_sum = -1"
+              ],
+              [
+                "7",
+                "current_sum = 0"
+              ],
+              [
+                "4",
+                "i = 10"
+              ],
+              [
+                "5",
+                "current_sum = 1"
+              ]
+            ]
+          },
+          "decisiveness": "partial"
         }
       ],
-      "passing_candidates": []
+      "passing_candidates": [],
+      "display_survivors": [],
+      "display_matrix": {},
+      "decorative_calls": null,
+      "duplicate_kill_calls": null,
+      "single_call_min_survivors": null
     },
     {
       "id": "T05",
@@ -121,9 +397,48 @@
           "body": "Test: assert is_not_prime(35) == True\nExpected: True\nActual: False",
           "table": null,
           "decisiveness": "partial"
+        },
+        {
+          "kind": "trace",
+          "title": "Variable trace on the counterexample",
+          "body": "Call: is_not_prime(35)\nOnly assignments that change a value are shown.",
+          "table": {
+            "columns": [
+              "Line",
+              "Variable updates"
+            ],
+            "rows": [
+              [
+                "3",
+                "n = 35"
+              ],
+              [
+                "3",
+                "result = False"
+              ],
+              [
+                "4",
+                "i = 2"
+              ],
+              [
+                "4",
+                "i = 3"
+              ],
+              [
+                "4",
+                "i = 4"
+              ]
+            ]
+          },
+          "decisiveness": "partial"
         }
       ],
-      "passing_candidates": []
+      "passing_candidates": [],
+      "display_survivors": [],
+      "display_matrix": {},
+      "decorative_calls": null,
+      "duplicate_kill_calls": null,
+      "single_call_min_survivors": null
     },
     {
       "id": "T06",
@@ -143,12 +458,17 @@
         {
           "kind": "test",
           "title": "The implementation passes the test suite",
-          "body": "PASS: assert is_Monotonic([6, 5, 4, 4]) == True\nPASS: assert is_Monotonic([1, 2, 2, 3]) == True\nPASS: assert is_Monotonic([1, 3, 2]) == False",
+          "body": "Test: assert is_Monotonic([6, 5, 4, 4]) == True\nTest: assert is_Monotonic([1, 2, 2, 3]) == True\nTest: assert is_Monotonic([1, 3, 2]) == False",
           "table": null,
           "decisiveness": "partial"
         }
       ],
-      "passing_candidates": []
+      "passing_candidates": [],
+      "display_survivors": [],
+      "display_matrix": {},
+      "decorative_calls": null,
+      "duplicate_kill_calls": null,
+      "single_call_min_survivors": null
     },
     {
       "id": "T07",
@@ -172,7 +492,12 @@
           "decisiveness": "partial"
         }
       ],
-      "passing_candidates": []
+      "passing_candidates": [],
+      "display_survivors": [],
+      "display_matrix": {},
+      "decorative_calls": null,
+      "duplicate_kill_calls": null,
+      "single_call_min_survivors": null
     },
     {
       "id": "T08",
@@ -198,7 +523,12 @@
           "decisiveness": "partial"
         }
       ],
-      "passing_candidates": []
+      "passing_candidates": [],
+      "display_survivors": [],
+      "display_matrix": {},
+      "decorative_calls": null,
+      "duplicate_kill_calls": null,
+      "single_call_min_survivors": null
     },
     {
       "id": "T09",
@@ -222,7 +552,12 @@
           "decisiveness": "partial"
         }
       ],
-      "passing_candidates": []
+      "passing_candidates": [],
+      "display_survivors": [],
+      "display_matrix": {},
+      "decorative_calls": null,
+      "duplicate_kill_calls": null,
+      "single_call_min_survivors": null
     },
     {
       "id": "T10",
@@ -246,7 +581,12 @@
           "decisiveness": "partial"
         }
       ],
-      "passing_candidates": []
+      "passing_candidates": [],
+      "display_survivors": [],
+      "display_matrix": {},
+      "decorative_calls": null,
+      "duplicate_kill_calls": null,
+      "single_call_min_survivors": null
     },
     {
       "id": "T11",
@@ -270,7 +610,12 @@
           "decisiveness": "partial"
         }
       ],
-      "passing_candidates": []
+      "passing_candidates": [],
+      "display_survivors": [],
+      "display_matrix": {},
+      "decorative_calls": null,
+      "duplicate_kill_calls": null,
+      "single_call_min_survivors": null
     },
     {
       "id": "T12",
@@ -295,7 +640,12 @@
           "decisiveness": "partial"
         }
       ],
-      "passing_candidates": []
+      "passing_candidates": [],
+      "display_survivors": [],
+      "display_matrix": {},
+      "decorative_calls": null,
+      "duplicate_kill_calls": null,
+      "single_call_min_survivors": null
     },
     {
       "id": "T13",
@@ -311,103 +661,42 @@
       ],
       "evidence": [
         {
-          "kind": "execution_table",
-          "title": "Candidate return values on example inputs",
-          "body": "Each candidate was executed on the same calls. The table shows the returned value; compare it with the specification.\n\nTest 1: sort_mixed_list([19, 'red', 12, 'green', 'blue', 10, 'white', 'green', 1])\nTest 2: sort_mixed_list([2, 'b', 1, 'a'])",
-          "table": {
-            "columns": [
-              "Candidate",
-              "Test 1",
-              "Test 2"
-            ],
-            "rows": [
-              [
-                "A",
-                "['blue', 'green', 'green', 'red', 'white', 1, 10, 12, 19]",
-                "['a', 'b', 1, 2]"
-              ],
-              [
-                "B",
-                "[1, 10, 12, 19, 'blue', 'green', 'green', 'red', 'white']",
-                "[1, 2, 'a', 'b']"
-              ],
-              [
-                "C",
-                "\"TypeError: '<' not supported between instances of 'str' and 'int'\"",
-                "\"TypeError: '<' not supported between instances of 'str' and 'int'\""
-              ],
-              [
-                "D",
-                "[1, 10, 12, 19]",
-                "[1, 2]"
-              ]
-            ]
-          },
+          "kind": "test_plan",
+          "title": "Specification calls to check against every candidate",
+          "body": "The specification decides these calls, not the candidates.\nFor each call work out what the specification requires, then\ncheck every candidate against all of them: a candidate is\nacceptable only if it satisfies every call. None of them has\nbeen run for you.\n\nTest 1: sort_mixed_list(['b', 'a', 'a'])\nTest 2: sort_mixed_list([3, 1, 2])",
+          "table": null,
           "decisiveness": "partial"
         }
       ],
       "passing_candidates": [
         "B"
-      ]
-    },
-    {
-      "id": "T14",
-      "mbpp_id": 41,
-      "type": "select_impl",
-      "difficulty": "low",
-      "canonical": {
-        "candidate": "C"
-      },
-      "tests": [
-        "assert filter_evennumbers([1, 2, 3, 4, 5, 6, 7, 8, 9, 10])==[2, 4, 6, 8, 10]",
-        "assert filter_evennumbers([10,20,45,67,84,93])==[10,20,84]",
-        "assert filter_evennumbers([5,7,9,8,6,4,3])==[8,6,4]"
       ],
-      "evidence": [
-        {
-          "kind": "execution_table",
-          "title": "Candidate return values on example inputs",
-          "body": "Each candidate was executed on the same calls. The table shows the returned value; compare it with the specification.\n\nTest 1: filter_evennumbers([1, 2, 3, 4, 5, 6, 7, 8, 9, 10])\nTest 2: filter_evennumbers([10, 20, 45, 67, 84, 93])\nTest 3: filter_evennumbers([5, 7, 9, 8, 6, 4, 3])",
-          "table": {
-            "columns": [
-              "Candidate",
-              "Test 1",
-              "Test 2",
-              "Test 3"
-            ],
-            "rows": [
-              [
-                "A",
-                "[1, 3, 5, 7, 9]",
-                "[45, 67, 93]",
-                "[5, 7, 9, 3]"
-              ],
-              [
-                "B",
-                "[1, 2, 3, 4, 5, 6, 7, 8, 9, 10]",
-                "[10, 20, 45, 67, 84, 93]",
-                "[5, 7, 9, 8, 6, 4, 3]"
-              ],
-              [
-                "C",
-                "[2, 4, 6, 8, 10]",
-                "[10, 20, 84]",
-                "[8, 6, 4]"
-              ],
-              [
-                "D",
-                "[6, 8, 10]",
-                "[10, 20, 84]",
-                "[8, 6]"
-              ]
-            ]
-          },
-          "decisiveness": "partial"
-        }
-      ],
-      "passing_candidates": [
+      "display_survivors": [
+        "A",
+        "B",
         "C"
-      ]
+      ],
+      "display_matrix": {
+        "A": [
+          true,
+          true
+        ],
+        "B": [
+          true,
+          true
+        ],
+        "C": [
+          true,
+          true
+        ],
+        "D": [
+          false,
+          true
+        ]
+      },
+      "decorative_calls": 1,
+      "duplicate_kill_calls": 0,
+      "single_call_min_survivors": 3
     },
     {
       "id": "T15",
@@ -425,54 +714,41 @@
       ],
       "evidence": [
         {
-          "kind": "execution_table",
-          "title": "Candidate return values on example inputs",
-          "body": "Each candidate was executed on the same calls. The table shows the returned value; compare it with the specification.\n\nTest 1: sum(10, 15)\nTest 2: sum(100, 150)\nTest 3: sum(4, 6)\nTest 4: sum(4, 8)",
-          "table": {
-            "columns": [
-              "Candidate",
-              "Test 1",
-              "Test 2",
-              "Test 3",
-              "Test 4"
-            ],
-            "rows": [
-              [
-                "A",
-                "6",
-                "93",
-                "3",
-                "7"
-              ],
-              [
-                "B",
-                "21",
-                "346",
-                "10",
-                "7"
-              ],
-              [
-                "C",
-                "55",
-                "5050",
-                "10",
-                "10"
-              ],
-              [
-                "D",
-                "30",
-                "2550",
-                "6",
-                "6"
-              ]
-            ]
-          },
+          "kind": "test_plan",
+          "title": "Specification calls to check against every candidate",
+          "body": "The specification decides these calls, not the candidates.\nFor each call work out what the specification requires, then\ncheck every candidate against all of them: a candidate is\nacceptable only if it satisfies every call. None of them has\nbeen run for you.\n\nTest 1: sum(2, 2)\nTest 2: sum(3, 3)",
+          "table": null,
           "decisiveness": "partial"
         }
       ],
       "passing_candidates": [
         "A"
-      ]
+      ],
+      "display_survivors": [
+        "A",
+        "B"
+      ],
+      "display_matrix": {
+        "A": [
+          true,
+          true
+        ],
+        "B": [
+          true,
+          true
+        ],
+        "C": [
+          true,
+          false
+        ],
+        "D": [
+          false,
+          false
+        ]
+      },
+      "decorative_calls": 0,
+      "duplicate_kill_calls": 0,
+      "single_call_min_survivors": 2
     },
     {
       "id": "T16",
@@ -489,49 +765,41 @@
       ],
       "evidence": [
         {
-          "kind": "execution_table",
-          "title": "Candidate return values on example inputs",
-          "body": "Each candidate was executed on the same calls. The table shows the returned value; compare it with the specification.\n\nTest 1: multiply_int(10, 20)\nTest 2: multiply_int(5, 10)\nTest 3: multiply_int(4, 8)",
-          "table": {
-            "columns": [
-              "Candidate",
-              "Test 1",
-              "Test 2",
-              "Test 3"
-            ],
-            "rows": [
-              [
-                "A",
-                "100",
-                "25",
-                "16"
-              ],
-              [
-                "B",
-                "219",
-                "59",
-                "39"
-              ],
-              [
-                "C",
-                "29",
-                "14",
-                "11"
-              ],
-              [
-                "D",
-                "200",
-                "50",
-                "32"
-              ]
-            ]
-          },
+          "kind": "test_plan",
+          "title": "Specification calls to check against every candidate",
+          "body": "The specification decides these calls, not the candidates.\nFor each call work out what the specification requires, then\ncheck every candidate against all of them: a candidate is\nacceptable only if it satisfies every call. None of them has\nbeen run for you.\n\nTest 1: multiply_int(1, 4)\nTest 2: multiply_int(1, 5)",
+          "table": null,
           "decisiveness": "partial"
         }
       ],
       "passing_candidates": [
         "D"
-      ]
+      ],
+      "display_survivors": [
+        "C",
+        "D"
+      ],
+      "display_matrix": {
+        "A": [
+          false,
+          false
+        ],
+        "B": [
+          false,
+          false
+        ],
+        "C": [
+          true,
+          true
+        ],
+        "D": [
+          true,
+          true
+        ]
+      },
+      "decorative_calls": 0,
+      "duplicate_kill_calls": 1,
+      "single_call_min_survivors": 2
     },
     {
       "id": "T17",
@@ -548,49 +816,41 @@
       ],
       "evidence": [
         {
-          "kind": "execution_table",
-          "title": "Candidate return values on example inputs",
-          "body": "Each candidate was executed on the same calls. The table shows the returned value; compare it with the specification.\n\nTest 1: max_Abs_Diff((2, 1, 5, 3), 4)\nTest 2: max_Abs_Diff((9, 3, 2, 5, 1), 5)\nTest 3: max_Abs_Diff((3, 2, 1), 3)",
-          "table": {
-            "columns": [
-              "Candidate",
-              "Test 1",
-              "Test 2",
-              "Test 3"
-            ],
-            "rows": [
-              [
-                "A",
-                "3",
-                "0",
-                "0"
-              ],
-              [
-                "B",
-                "4",
-                "8",
-                "2"
-              ],
-              [
-                "C",
-                "5",
-                "9",
-                "3"
-              ],
-              [
-                "D",
-                "3",
-                "7",
-                "1"
-              ]
-            ]
-          },
+          "kind": "test_plan",
+          "title": "Specification calls to check against every candidate",
+          "body": "The specification decides these calls, not the candidates.\nFor each call work out what the specification requires, then\ncheck every candidate against all of them: a candidate is\nacceptable only if it satisfies every call. None of them has\nbeen run for you.\n\nTest 1: max_Abs_Diff((1, 5, 3, 2), 4)\nTest 2: max_Abs_Diff((2, 7, 4), 3)",
+          "table": null,
           "decisiveness": "partial"
         }
       ],
       "passing_candidates": [
         "B"
-      ]
+      ],
+      "display_survivors": [
+        "A",
+        "B"
+      ],
+      "display_matrix": {
+        "A": [
+          true,
+          true
+        ],
+        "B": [
+          true,
+          true
+        ],
+        "C": [
+          false,
+          false
+        ],
+        "D": [
+          false,
+          false
+        ]
+      },
+      "decorative_calls": 0,
+      "duplicate_kill_calls": 1,
+      "single_call_min_survivors": 2
     },
     {
       "id": "T18",
@@ -608,54 +868,92 @@
       ],
       "evidence": [
         {
-          "kind": "execution_table",
-          "title": "Candidate return values on example inputs",
-          "body": "Each candidate was executed on the same calls. The table shows the returned value; compare it with the specification.\n\nTest 1: first([1, 2, 3, 4, 5, 6, 6], 6, 6)\nTest 2: first([1, 1, 1, 2, 3], 1, 5)\nTest 3: first([1, 2, 3], 1, 3)\nTest 4: first([1, 2, 3], 4, 3)",
-          "table": {
-            "columns": [
-              "Candidate",
-              "Test 1",
-              "Test 2",
-              "Test 3",
-              "Test 4"
-            ],
-            "rows": [
-              [
-                "A",
-                "5",
-                "2",
-                "0",
-                "-1"
-              ],
-              [
-                "B",
-                "5",
-                "0",
-                "0",
-                "2"
-              ],
-              [
-                "C",
-                "5",
-                "0",
-                "0",
-                "-1"
-              ],
-              [
-                "D",
-                "-1",
-                "-1",
-                "-1",
-                "-1"
-              ]
-            ]
-          },
+          "kind": "test_plan",
+          "title": "Specification calls to check against every candidate",
+          "body": "The specification decides these calls, not the candidates.\nFor each call work out what the specification requires, then\ncheck every candidate against all of them: a candidate is\nacceptable only if it satisfies every call. None of them has\nbeen run for you.\n\nTest 1: first([1, 2, 3, 4, 5, 6, 6], 6, 6)\nTest 2: first([1, 1, 1, 2, 3], 1, 5)",
+          "table": null,
           "decisiveness": "partial"
         }
       ],
       "passing_candidates": [
         "C"
-      ]
+      ],
+      "display_survivors": [
+        "B",
+        "C"
+      ],
+      "display_matrix": {
+        "A": [
+          true,
+          false
+        ],
+        "B": [
+          true,
+          true
+        ],
+        "C": [
+          true,
+          true
+        ],
+        "D": [
+          false,
+          false
+        ]
+      },
+      "decorative_calls": 0,
+      "duplicate_kill_calls": 0,
+      "single_call_min_survivors": 2
+    },
+    {
+      "id": "T19",
+      "mbpp_id": 389,
+      "type": "select_impl",
+      "difficulty": "low",
+      "canonical": {
+        "candidate": "D"
+      },
+      "tests": [
+        "assert find_lucas(9) == 76",
+        "assert find_lucas(4) == 7",
+        "assert find_lucas(3) == 4"
+      ],
+      "evidence": [
+        {
+          "kind": "test_plan",
+          "title": "Specification calls to check against every candidate",
+          "body": "The specification decides these calls, not the candidates.\nFor each call work out what the specification requires, then\ncheck every candidate against all of them: a candidate is\nacceptable only if it satisfies every call. None of them has\nbeen run for you.\n\nTest 1: find_lucas(0)\nTest 2: find_lucas(1)",
+          "table": null,
+          "decisiveness": "partial"
+        }
+      ],
+      "passing_candidates": [
+        "D"
+      ],
+      "display_survivors": [
+        "C",
+        "D"
+      ],
+      "display_matrix": {
+        "A": [
+          false,
+          true
+        ],
+        "B": [
+          true,
+          false
+        ],
+        "C": [
+          true,
+          true
+        ],
+        "D": [
+          true,
+          true
+        ]
+      },
+      "decorative_calls": 0,
+      "duplicate_kill_calls": 0,
+      "single_call_min_survivors": 3
     }
   ]
 }

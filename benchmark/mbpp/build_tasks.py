@@ -3,7 +3,8 @@
 
 The script is deterministic: it reads ``review_state.json`` and ``mbpp.jsonl``,
 applies the declared mutations, runs every MBPP test, and writes
-``../tasks/T01.json`` ... ``../tasks/T18.json``.
+``../tasks/T01.json`` ... ``../tasks/T19.json``; ``T14`` is retired and is no
+longer emitted, ``T19`` replaces it as the sixth ``select_impl`` task.
 
 Recommendations are intentionally left as placeholders.  Run
 ``collect_recommendations.py`` after the Qwen3-8B endpoint is available; that
@@ -21,6 +22,7 @@ import argparse
 import ast
 import difflib
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -36,7 +38,10 @@ STATE = HERE / "review_state.json"
 
 # Each entry selects one accepted MBPP task and turns it into one benchmark
 # task.  ``mutation`` is a single (old, new, occurrence) replacement; the line
-# of the first changed line becomes the canonical bug/spec line.
+# of the first changed line becomes the canonical bug/spec line.  ``rename`` is
+# an optional whole-word identifier rename applied first, and ``base_mutation``
+# is an optional documented correction of the upstream source applied next; both
+# preserve the line count, so the canonical line is unaffected.
 #
 # Mutations are documented here rather than hidden in the output JSON, so the
 # derivation can be audited against the original MBPP source.
@@ -58,9 +63,15 @@ TASKS_DESIGN = [
     {
         "id": "T03", "mbpp_id": 69, "type": "identify_bug", "difficulty": "high",
         "title": "Contiguous sublist check",
-        "spec": "Return True if and only if s appears as a contiguous sublist of l. An empty s is a sublist of every list, and a sublist longer than l cannot match.",
+        "spec": "Return True if and only if s appears as a contiguous sublist of lst. An empty s is a sublist of every list, and a sublist longer than lst cannot match.",
+        "rename": ("l", "lst"),
+        "base_mutation": (
+            "                while (n < len(s)) and (lst[i+n] == s[n]):",
+            "                while (n < len(s)) and (i + n < len(lst)) and (lst[i+n] == s[n]):",
+            1,
+        ),
         "mutation": ("                if n == len(s):", "                if n == 1:", 1),
-        "why": "Accepts a match after the first element instead of the whole sublist.",
+        "why": "Accepts a match after the first element instead of the whole sublist. The upstream MBPP source names the outer list `l`, which is renamed to `lst` (PEP 8 E741), and lacks a bounds guard in the while condition, which is added so the task keeps a single defect.",
     },
     {
         "id": "T04", "mbpp_id": 125, "type": "identify_bug", "difficulty": "high",
@@ -152,16 +163,9 @@ TASKS_DESIGN = [
             ("    return int_part + str_part", "    return sorted(mixed_list)", 1),
             ("    return int_part + str_part", "    return int_part", 1),
         ],
-    },
-    {
-        "id": "T14", "mbpp_id": 41, "type": "select_impl", "difficulty": "low",
-        "title": "Filtering even numbers",
-        "spec": "Return a list of all even integers from the input, preserving their original order.",
-        "correct_position": 3,
-        "variants": [
-            (" even_nums = list(filter(lambda x: x%2 == 0, nums))", " even_nums = list(filter(lambda x: x%2 != 0, nums))", 1),
-            (" even_nums = list(filter(lambda x: x%2 == 0, nums))", " even_nums = list(filter(lambda x: x > 0, nums))", 1),
-            (" even_nums = list(filter(lambda x: x%2 == 0, nums))", " even_nums = list(filter(lambda x: x%2 == 0 and x > 5, nums))", 1),
+        "display": [
+            "assert sort_mixed_list(['b', 'a', 'a']) == ['a', 'a', 'b']",
+            "assert sort_mixed_list([3, 1, 2]) == [1, 2, 3]",
         ],
     },
     {
@@ -181,6 +185,10 @@ TASKS_DESIGN = [
             ("        if (a % i == 0 and b % i == 0):", "        if (i % 2 == 0):", 1),
         ],
         "why": "The original range omits min(a,b); the corrected candidate includes it, and the test (4,8) separates them.",
+        "display": [
+            "assert sum(2, 2) == 3",
+            "assert sum(3, 3) == 4",
+        ],
     },
     {
         "id": "T16", "mbpp_id": 127, "type": "select_impl", "difficulty": "medium",
@@ -192,6 +200,14 @@ TASKS_DESIGN = [
             ("        return x + multiply_int(x, y - 1)", "        return x + 1 + multiply_int(x, y - 1)", 1),
             ("        return x + multiply_int(x, y - 1)", "        return multiply_int(x, y - 1) + 1", 1),
         ],
+        "display": [
+            # ``x == 1`` is the only input family that keeps a second candidate
+            # standing: distractor C (``recurse(y - 1) + 1``) agrees with the
+            # specification there, while A (recursing by 2) and B (``+ 1`` per
+            # step) do not.  ``y == 0`` calls eliminate nobody at all.
+            "assert multiply_int(1, 4) == 4",
+            "assert multiply_int(1, 5) == 5",
+        ],
     },
     {
         "id": "T17", "mbpp_id": 145, "type": "select_impl", "difficulty": "low",
@@ -202,6 +218,10 @@ TASKS_DESIGN = [
             ("    return (maxEle - minEle)", "    return (maxEle - arr[0])", 1),
             ("    return (maxEle - minEle)", "    return (maxEle - minEle + 1)", 1),
             ("    return (maxEle - minEle)", "    return (maxEle - minEle - 1)", 1),
+        ],
+        "display": [
+            "assert max_Abs_Diff((1, 5, 3, 2), 4) == 4",
+            "assert max_Abs_Diff((2, 7, 4), 3) == 5",
         ],
     },
     {
@@ -219,6 +239,26 @@ TASKS_DESIGN = [
             ("            high = mid - 1", "            low = mid + 1", 2),
             ("    return res", "    return mid", 1),
             ("        if arr[mid] > x:", "        if arr[mid] >= x:", 1),
+        ],
+        "display": [
+            "assert first([1, 2, 3, 4, 5, 6, 6], 6, 6) == 5",
+            "assert first([1, 1, 1, 2, 3], 1, 5) == 0",
+        ],
+    },
+    {
+        "id": "T19", "mbpp_id": 389, "type": "select_impl", "difficulty": "low",
+        "title": "The n-th Lucas number",
+        "spec": "Return the n-th Lucas number, where L0 is 2, L1 is 1 and Ln is Ln-1 + Ln-2 for n >= 2.",
+        "correct_position": 4,
+        "variants": [
+            ("        return 2", "        return 3", 1),
+            ("        return 1", "        return 2", 1),
+            ("find_lucas(n - 1) + find_lucas(n - 2)", "find_lucas(n - 1) + find_lucas(n - 1)", 1),
+        ],
+        "why": "Candidate D is the upstream recursion; each distractor changes one base case or the recurrence step.",
+        "display": [
+            "assert find_lucas(0) == 2",
+            "assert find_lucas(1) == 1",
         ],
     },
 ]
@@ -249,6 +289,21 @@ def accepted_ids() -> set[int]:
 
 def normalize(code: str) -> str:
     return code.replace("\r\n", "\n").replace("\r", "\n").expandtabs(4).rstrip() + "\n"
+
+
+def apply_rename(code: str, rename: tuple[str, str]) -> str:
+    """Rename one identifier on whole-word boundaries.
+
+    Used to replace unreadable upstream names such as ``l``.  The replacement is
+    a pure alpha rename, so it never changes behaviour or line numbering.
+    """
+    old, new = rename
+    if not new.isidentifier():
+        raise ValueError(f"invalid identifier: {new!r}")
+    renamed, count = re.subn(rf"\b{re.escape(old)}\b", new, code)
+    if not count:
+        raise ValueError(f"rename target not found: {old!r}")
+    return renamed
 
 
 def apply_mutation(code: str, mutation: tuple[str, str, int] | None) -> str:
@@ -445,26 +500,32 @@ def evidence_for(kind: str, results: list[dict],
                  candidate_results: dict[str, list[dict]] | None = None,
                  trace: list[list[str]] | None = None):
     if kind == "select_impl":
+        # ``candidate_results`` here holds the display calls, not the scoring
+        # suite.  The evidence is a test plan: the calls only, never their
+        # expected values and never the candidates' actual returns.  Stating a
+        # value would let a participant trace code against given numbers and
+        # never consult the specification, so the plan asks for the calls and
+        # leaves the requirement to the specification.  The display checks in
+        # build_one keep the plan consistent for at least two candidates, so it
+        # cannot decide the answer on its own.
         assert candidate_results is not None
-        test_labels = [f"Test {index + 1}" for index in range(len(results))]
-        rows = []
-        for candidate, outcome in candidate_results.items():
-            row = [candidate]
-            row.extend(format_value(item["actual"]) for item in outcome)
-            rows.append(row)
-        body = "Each candidate was executed on the same calls. The table shows the "
-        body += "returned value; compare it with the specification.\n\n"
-        for index, result in enumerate(results, start=1):
-            body += f"Test {index}: {call_of(result['test'])}\n"
+        display = list(candidate_results.values())[0]
+        lines = [
+            "The specification decides these calls, not the candidates.",
+            "For each call work out what the specification requires, then",
+            "check every candidate against all of them: a candidate is",
+            "acceptable only if it satisfies every call. None of them has",
+            "been run for you.",
+            "",
+        ]
+        for index, result in enumerate(display, start=1):
+            lines.append(f"Test {index}: {call_of(result['test'])}")
         return [
             {
-                "kind": "execution_table",
-                "title": "Candidate return values on example inputs",
-                "body": body.strip(),
-                "table": {
-                    "columns": ["Candidate", *test_labels],
-                    "rows": rows,
-                },
+                "kind": "test_plan",
+                "title": "Specification calls to check against every candidate",
+                "body": "\n".join(lines),
+                "table": None,
                 "decisiveness": "partial",
             }
         ]
@@ -545,6 +606,8 @@ def placeholder_recommendation(kind: str, canonical: dict, candidates: list[dict
 def build_one(design: dict, pool: dict[int, dict]) -> tuple[dict, dict]:
     row = pool[design["mbpp_id"]]
     original = normalize(row["code"])
+    if design.get("rename"):
+        original = apply_rename(original, design["rename"])
     if "tests" in design:
         tests = list(design["tests"])
     else:
@@ -553,8 +616,12 @@ def build_one(design: dict, pool: dict[int, dict]) -> tuple[dict, dict]:
     kind = design["type"]
 
     if kind in {"identify_bug", "check_spec"}:
-        candidate = apply_mutation(original, design.get("mutation"))
-        line = changed_line(original, candidate) if design.get("mutation") else None
+        # ``base_mutation`` is a documented correction of the upstream source
+        # (for example a missing bounds guard).  The defect under review is the
+        # single ``mutation`` applied on top of it.
+        base = apply_mutation(original, design.get("base_mutation"))
+        candidate = apply_mutation(base, design.get("mutation"))
+        line = changed_line(base, candidate) if design.get("mutation") else None
         results = run_tests(candidate, tests, row.get("test_setup_code", ""))
         if kind == "identify_bug":
             has_bug = design.get("mutation") is not None
@@ -596,7 +663,60 @@ def build_one(design: dict, pool: dict[int, dict]) -> tuple[dict, dict]:
             raise ValueError(f"{design['id']}: expected exactly one passing candidate, got {passing}")
         canonical = {"candidate": passing[0]}
         results = candidate_results[passing[0]]
-        evidence = evidence_for(kind, results, candidate_results)
+
+        # The evidence test plan runs only the declared ``display`` calls.
+        # They must keep the canonical candidate plus at least one distractor
+        # indistinguishable (the plan cannot decide the answer on its own)
+        # while still eliminating at least one distractor (the plan stays
+        # informative).  A scoring test on which only the canonical candidate
+        # agrees with the specification would leak the answer, so display
+        # calls are declared separately from the scoring suite.
+        display = [test.strip() for test in design.get("display", [])]
+        if not display:
+            raise ValueError(f"{design['id']}: select_impl needs display calls")
+        display_results = {
+            label: run_tests(source, display, row.get("test_setup_code", ""))
+            for label, source in zip(labels, [candidate["code"] for candidate in candidates])
+        }
+        survivors = [label for label, outcome in display_results.items()
+                     if all(item["passed"] for item in outcome)]
+        # G1: the canonical candidate passes the plan.
+        if passing[0] not in survivors:
+            raise ValueError(f"{design['id']}: canonical candidate fails a display call")
+        # G2: the plan neither decides the answer nor eliminates nobody.
+        if len(survivors) < 2:
+            raise ValueError(f"{design['id']}: display calls decide the answer (survivors {survivors})")
+        if len(survivors) == len(labels):
+            raise ValueError(f"{design['id']}: display calls eliminate no candidate")
+        evidence = evidence_for(kind, results, display_results)
+        # G5: the plan prints calls, never the values they must return.  A
+        # value check on the body text would be useless (``3`` occurs inside
+        # ``sum(3, 3)``), so the guard checks the shape of the body and that
+        # every printed line is exactly the call of a display test.
+        body_lines = evidence[0]["body"].splitlines()
+        if any(line.strip().startswith("Expected:") for line in body_lines) \
+                or any("==" in line for line in body_lines):
+            raise ValueError(f"{design['id']}: the test plan states an expected value")
+        printed = [line.split(": ", 1)[1] for line in body_lines if line.startswith("Test ")]
+        if printed != [call_of(test) for test in display]:
+            raise ValueError(f"{design['id']}: the test plan does not print the display calls")
+        # Metrics, not guards: a call that eliminates nobody, a call whose
+        # elimination set repeats another call's, and how thin the plan gets
+        # after a single call.  Enforcing the first two as guards would force a
+        # decisive plan or a rewritten distractor on some tasks (see
+        # .agent/tasks/select-impl-plan-hardening/spec.md).
+        display_matrix = {
+            label: [item["passed"] for item in outcome]
+            for label, outcome in display_results.items()
+        }
+        kills = [frozenset(label for label in labels if not display_matrix[label][index])
+                 for index in range(len(display))]
+        decorative_calls = sum(1 for kill in kills if not kill)
+        duplicate_kill_calls = len(kills) - len(set(kills))
+        single_call_min_survivors = min(
+            sum(1 for label in labels if display_matrix[label][index])
+            for index in range(len(display))
+        )
 
     task = {
         "id": design["id"],
@@ -633,6 +753,11 @@ def build_one(design: dict, pool: dict[int, dict]) -> tuple[dict, dict]:
         "tests": tests,
         "evidence": evidence,
         "passing_candidates": [label for label, outcome in (candidate_results or {}).items() if all(item["passed"] for item in outcome)],
+        "display_survivors": survivors if kind == "select_impl" else [],
+        "display_matrix": display_matrix if kind == "select_impl" else {},
+        "decorative_calls": decorative_calls if kind == "select_impl" else None,
+        "duplicate_kill_calls": duplicate_kill_calls if kind == "select_impl" else None,
+        "single_call_min_survivors": single_call_min_survivors if kind == "select_impl" else None,
     }
     return task, meta
 
@@ -654,6 +779,13 @@ def response_schema(kind: str) -> dict:
     }
 
 
+# ``T14`` (MBPP 41, "Filtering even numbers") was retired as non-discriminating;
+# ``T19`` (MBPP 389) took its slot, so the bank is again six tasks per type and
+# six per difficulty.
+EXPECTED_TYPE_COUNTS = {"identify_bug": 6, "check_spec": 6, "select_impl": 6}
+EXPECTED_DIFFICULTY_COUNTS = {"low": 6, "medium": 6, "high": 6}
+
+
 def validate_design(designs: list[dict], accepted: set[int]) -> None:
     ids = [design["id"] for design in designs]
     if len(ids) != len(set(ids)):
@@ -661,16 +793,18 @@ def validate_design(designs: list[dict], accepted: set[int]) -> None:
     missing = [design["mbpp_id"] for design in designs if design["mbpp_id"] not in accepted]
     if missing:
         raise ValueError(f"selected MBPP tasks not accepted: {missing}")
-    for kind in ("identify_bug", "check_spec", "select_impl"):
-        if sum(1 for design in designs if design["type"] == kind) != 6:
-            raise ValueError(f"expected six tasks of type {kind}")
-    for difficulty in ("low", "medium", "high"):
-        if sum(1 for design in designs if design["difficulty"] == difficulty) != 6:
-            raise ValueError(f"expected six {difficulty} tasks")
+    for kind, expected in EXPECTED_TYPE_COUNTS.items():
+        if sum(1 for design in designs if design["type"] == kind) != expected:
+            raise ValueError(f"expected {expected} tasks of type {kind}")
+    for difficulty, expected in EXPECTED_DIFFICULTY_COUNTS.items():
+        if sum(1 for design in designs if design["difficulty"] == difficulty) != expected:
+            raise ValueError(f"expected {expected} {difficulty} tasks")
     for design in designs:
         if design["type"] == "select_impl":
             if len(design["variants"]) != 3:
                 raise ValueError(f"{design['id']}: select_impl needs three variants")
+            if len(design.get("display", [])) < 2:
+                raise ValueError(f"{design['id']}: select_impl needs at least two display calls")
 
 
 def main() -> int:

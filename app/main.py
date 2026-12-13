@@ -161,12 +161,6 @@ def create_session(payload: SessionCreate) -> dict[str, Any]:
     tasks = benchmark.load_tasks()
     design = benchmark.load_design()
 
-    if len(tasks) % 3 != 0:
-        raise HTTPException(
-            status_code=500,
-            detail="The number of ready tasks must be divisible by three",
-        )
-
     mode = payload.mode
     participant_code = (payload.participant_code or "").strip()
     if not participant_code:

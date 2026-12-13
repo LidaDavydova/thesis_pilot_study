@@ -1,7 +1,7 @@
 {
   "T05": {
     "structured": {"has_bug": true, "line": 5},
-    "rationale": "The model identified the bug but pointed at the guarded body instead of the loop header. Moved the line to the adjacent faulty statement (line 5) to obtain a plausible incorrect recommendation."
+    "rationale": "All fifteen samples chose the correct line 4 (the loop header). Moved the line to the adjacent faulty statement (line 5) to obtain a plausible incorrect recommendation."
   },
   "T13": {
     "structured": {"candidate": "A"},
@@ -14,5 +14,13 @@
   "T18": {
     "structured": {"candidate": "A"},
     "rationale": "All fifteen samples chose the correct candidate C. Candidate A returns the last occurrence instead of the first and is the documented minimal perturbation."
+  },
+  "_provenance_issues": {
+    "T08": {
+      "type": "prompt_mismatch",
+      "description": "The raw prompt in recommendations_raw.jsonl for T08 contains code without `2 * B[i - 1]` (non-compliant), but the current tasks/T08.json has code with `2 * B[i - 1]` (compliant). The model's COMPLIANT answer is correct for the current task, but was collected against a different code version.",
+      "action": "recollected",
+      "resolution": "Re-collected on 2026-11-27 against the current task code with the same frozen Qwen3-8B snapshot (sha256 matches the archive model_hash): 15 samples at temperature 0.7, all 15 answered COMPLIANT, which is the canonical answer. The new samples live in recommendations_extra.jsonl; the frozen recommendations_raw.jsonl is unchanged. The T08 recommendation is therefore valid for the current task, with its provenance recorded in the extra archive rather than the original one."
+    }
   }
 }

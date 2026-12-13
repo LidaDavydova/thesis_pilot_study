@@ -44,7 +44,7 @@
     "plausibility": null,
     "annotator_1": null,
     "annotator_2": null,
-    "notes": "Adapted from MBPP task_id 5. Original implementation satisfies the specification. Recommendation selected from offline Qwen3-8B samples; correctness is analysis-only. Recommendation selected from offline Qwen3-8B samples; correctness is analysis-only."
+    "notes": "Adapted from MBPP task_id 5. Original implementation satisfies the specification. Recommendation selected from offline Qwen3-8B samples; correctness is analysis-only."
   },
   "flags": {
     "model_seeded": false,

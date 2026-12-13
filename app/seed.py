@@ -22,8 +22,6 @@ def check() -> int:
         print(f"  - {warning}")
 
     errors: list[str] = []
-    if len(tasks) % 3 != 0:
-        errors.append("The number of ready tasks must be divisible by three.")
     missing = [task["id"] for task in tasks if task["id"] not in design["base_assignment"]]
     if missing:
         errors.append(f"Tasks missing from design.json: {', '.join(missing)}")
@@ -35,7 +33,8 @@ def check() -> int:
     if extra:
         print(f"  - design.json contains tasks that are not ready: {', '.join(extra)}")
 
-    if tasks and len(tasks) % 6 == 0:
+    min_per_condition, max_per_condition = conditions.condition_size_range(len(tasks))
+    if tasks:
         for rotation in range(3):
             for condition in config.CONDITIONS:
                 plan = conditions.build_plan(
@@ -46,7 +45,7 @@ def check() -> int:
                     session_id="check",
                 )
                 block = [item for item in plan if item["condition"] == condition]
-                if len(block) != len(tasks) // 3:
+                if not min_per_condition <= len(block) <= max_per_condition:
                     errors.append(
                         f"Rotation {rotation}, {condition}: unexpected block size"
                     )

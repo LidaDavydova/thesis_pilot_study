@@ -1,10 +1,10 @@
 # Task schema, scoring and design
 
-A task is one file in `tasks/T01.json ... T18.json`, validated against
-`schema.json`. This page describes the response spaces, how answers are scored
-as correct, the evidence artifacts, and how conditions are balanced. For how the
-files are produced see [`building.md`](building.md); for the review see
-[`annotation.md`](annotation.md).
+A task is one file in `tasks/` — `T01`-`T13` and `T15`-`T19`, eighteen in all —
+validated against `schema.json`. This page describes the response spaces, how
+answers are scored as correct, the evidence artifacts, and how conditions are
+balanced. For how the files are produced see [`building.md`](building.md); for
+the review see [`annotation.md`](annotation.md).
 
 ## Task types and response spaces
 
@@ -33,18 +33,21 @@ remapping can occur.
 
 Each task carries a list of verification artifacts. An artifact has:
 
-- `kind`: `test`, `trace`, `spec_case`, or `execution_table`;
+- `kind`: `test`, `trace`, `spec_case`, `execution_table`, or `test_plan`;
 - `title`, `body`: rendered in the evidence panel;
-- `table`: optional `{columns, rows}` for execution tables;
+- `table`: optional `{columns, rows}` for execution artifacts;
 - `decisiveness`: `partial` or `decisive`, used only in exploratory analysis.
 
 Evidence is derived from the task specification and reference answer, never
 from the recommendation. It never states whether the recommendation is correct.
 The builder executes every MBPP test (plus task-specific boundary tests) and
-records the observed return values in the evidence body. For `check_spec` and
-`select_impl` the panel shows inputs and returned values only — no `PASS`/`FAIL`
-and no `expected`/`actual` labels — so the participant must compare the values
-with the specification. `identify_bug` may still show an expected/actual
+records the observed return values in the evidence body. For `check_spec` the
+panel shows inputs and returned values only — no `PASS`/`FAIL` and no
+`expected`/`actual` labels — so the participant must compare the values with the
+specification. `select_impl` shows no values at all: its `test_plan` lists the
+calls and leaves the requirement to the specification, because printing the
+expected value would let a participant trace code against given numbers without
+ever reading the specification. `identify_bug` may still show an expected/actual
 mismatch, because a failing assertion exposes the defect without localising the
 faulty line. A buggy task carries two artifacts: the counterexample and a
 variable trace of that call, listing each source line where a local variable

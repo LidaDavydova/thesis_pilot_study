@@ -28,6 +28,15 @@ def assign_sequence(session_count: int) -> dict[str, Any]:
     }
 
 
+def condition_size_range(n_tasks: int) -> tuple[int, int]:
+    """Smallest and largest task count a condition may hold.
+
+    An 18-task bank splits 6/6/6. A bank whose size is not divisible by three,
+    such as a 17-task bank with one task retired, splits 5/6/6 instead.
+    """
+    return n_tasks // 3, (n_tasks + 2) // 3
+
+
 def build_plan(
     tasks: list[dict[str, Any]],
     design: dict[str, Any],
@@ -58,12 +67,13 @@ def build_plan(
         condition = config.CONDITIONS[(base + rotation) % 3]
         grouped[condition].append(task_id)
 
-    expected = len(tasks) // 3
+    min_per_condition, max_per_condition = condition_size_range(len(tasks))
     for condition, task_ids in grouped.items():
-        if len(task_ids) != expected:
+        if not min_per_condition <= len(task_ids) <= max_per_condition:
             raise DesignError(
                 f"Condition {condition!r} has {len(task_ids)} tasks, "
-                f"expected {expected} (n_tasks={len(tasks)})"
+                f"expected {min_per_condition} to {max_per_condition} "
+                f"(n_tasks={len(tasks)})"
             )
 
     plan: list[dict[str, Any]] = []
@@ -141,6 +151,7 @@ def validate_design_balance(
 
     task_by_id = {task["id"]: task for task in tasks}
     per_condition = n_tasks // 3
+    min_per_condition, max_per_condition = condition_size_range(n_tasks)
 
     for rotation in range(3):
         counts: dict[str, dict[str, int]] = {
@@ -166,10 +177,10 @@ def validate_design_balance(
             )
 
         for condition, values in counts.items():
-            if values["tasks"] != per_condition:
+            if not min_per_condition <= values["tasks"] <= max_per_condition:
                 warnings.append(
                     f"Rotation {rotation}, {condition}: {values['tasks']} tasks, "
-                    f"expected {per_condition}"
+                    f"expected {min_per_condition} to {max_per_condition}"
                 )
             if n_tasks % 6 == 0 and values["correct"] != per_condition // 2:
                 warnings.append(

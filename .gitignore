@@ -16,6 +16,7 @@ data/report-synthetic/
 
 # Annotator state files
 benchmark/mbpp/annotations/
+benchmark/mynotes.txt
 
 # OS / editor
 .DS_Store

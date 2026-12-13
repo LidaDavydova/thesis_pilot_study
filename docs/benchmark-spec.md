@@ -51,7 +51,13 @@ Canonical answer: the candidate identifier. No partial credit.
 
 ### 2.1 Balance
 
-- 18 tasks: six per type.
+The `T14` deviation that was in force from 2026-11-30 is closed: `T14` was retired
+and `T19` took its slot on 2026-12-03, so the bank is 18 tasks, `select_impl` has
+six, and a session splits 6/6/6 over the three conditions. See
+`benchmark/benchmark-18-plan.md`; the validator and the app accept a condition size
+of `n//3` to `ceil(n/3)`, which for 18 tasks is exactly six.
+
+- 18 tasks: six `identify_bug`, six `check_spec`, six `select_impl`.
 - Nine correct and nine incorrect recommendations.
 - Three correct and three incorrect recommendations per type.
 - Two tasks per type per condition.
@@ -61,30 +67,30 @@ Canonical answer: the candidate identifier. No partial credit.
 
 | Task | Type | Difficulty | Recommendation | Base condition |
 | --- | --- | --- | --- | --- |
-| T01 | identify_bug | low | correct | none |
-| T02 | check_spec | medium | incorrect | none |
-| T03 | select_impl | medium | correct | none |
-| T04 | identify_bug | medium | incorrect | none |
-| T05 | check_spec | low | incorrect | static |
-| T06 | select_impl | high | correct | static |
-| T07 | identify_bug | medium | correct | static |
-| T08 | identify_bug | high | incorrect | static |
-| T09 | identify_bug | low | incorrect | adaptive |
-| T10 | identify_bug | high | correct | adaptive |
-| T11 | check_spec | low | correct | none |
-| T12 | check_spec | high | correct | static |
-| T13 | check_spec | medium | incorrect | adaptive |
-| T14 | check_spec | high | correct | adaptive |
-| T15 | select_impl | low | incorrect | none |
-| T16 | select_impl | medium | correct | adaptive |
-| T17 | select_impl | high | incorrect | static |
-| T18 | select_impl | low | incorrect | adaptive |
+| T01 | identify_bug | medium | correct | none |
+| T02 | identify_bug | medium | correct | static |
+| T03 | identify_bug | high | correct | adaptive |
+| T04 | identify_bug | high | incorrect | none |
+| T05 | identify_bug | low | incorrect | static |
+| T06 | identify_bug | low | incorrect | adaptive |
+| T07 | check_spec | high | incorrect | none |
+| T08 | check_spec | high | correct | none |
+| T09 | check_spec | medium | incorrect | static |
+| T10 | check_spec | medium | correct | static |
+| T11 | check_spec | medium | incorrect | adaptive |
+| T12 | check_spec | high | correct | adaptive |
+| T13 | select_impl | low | incorrect | none |
+| T15 | select_impl | low | correct | none |
+| T16 | select_impl | medium | incorrect | static |
+| T17 | select_impl | low | correct | static |
+| T18 | select_impl | high | incorrect | adaptive |
+| T19 | select_impl | low | correct | adaptive |
 
-Base-condition pairs:
+Base-condition pairs, correct recommendation first:
 
-- `none`: T01+T04, T02+T11, T03+T15
-- `static`: T07+T08, T05+T12, T06+T17
-- `adaptive`: T10+T09, T13+T14, T16+T18
+- `none`: T01+T04, T08+T07, T15+T13
+- `static`: T02+T05, T10+T09, T17+T16
+- `adaptive`: T03+T06, T12+T11, T19+T18
 
 The realised condition is `(base + rotation) % 3`, with three rotations. The
 within-condition task order is shuffled per session.
@@ -100,8 +106,11 @@ answer, not by how long the code is.
 | Medium | Two interacting concepts; the participant must trace one or two values or compare two conditions |
 | High | Multiple concepts or edge cases; the code or specification requires careful tracing; plausible distractors |
 
-Every task type has two low, two medium, and two high tasks across the 18. Do not
-change difficulty after the pilot without recording it as a deviation.
+`identify_bug` has two low, two medium and two high tasks. `check_spec` has three
+medium and three high tasks, and `select_impl` has four low, one medium and one
+high: the bank never carried a low `check_spec`, and `T19` took the low
+`select_impl` slot left by the retired `T14`. Do not change difficulty after the
+pilot without recording it as a deviation.
 
 ## 4. Code and prompts
 
@@ -146,11 +155,14 @@ Evidence is shown in a panel when verification is available. Supported kinds:
 | `test` | `identify_bug` only: a small test case, expected output, and observed output |
 | `trace` | `identify_bug` only: per-line variable updates for the counterexample call |
 | `spec_case` | `check_spec`: example calls and the values the implementation returned, without a verdict |
-| `execution_table` | `select_impl`: candidate-by-call return values, without a pass/fail column |
+| `test_plan` | `select_impl`: declared calls with no expected values and no candidate results — the participant derives the requirement from the specification and each candidate's behaviour from the code |
 
-Evidence for `check_spec` and `select_impl` reports observations, not verdicts.
-Do not show `PASS`/`FAIL`, `expected`, or `actual` for these types: the
-participant must compare the returned values with the specification. Only
+Evidence for `check_spec` reports observations, not verdicts; do not show
+`PASS`/`FAIL`, `expected`, or `actual` for it: the participant must compare
+the returned values with the specification. `select_impl` shows no
+observations at all: its `test_plan` names the calls and states no value, and the
+participant derives both the requirement and each candidate's behaviour, from
+the specification and the code. Only
 `identify_bug` may show an expected/actual mismatch, because a failing assertion
 exposes the defect but does not localise the faulty line. Passing tests are
 listed as the executed assertions, without `PASS`/`FAIL` labels. A buggy
@@ -226,8 +238,8 @@ The JSON Schema is `../benchmark/schema.json`.
 
 ## 9. Quality checks before the pilot
 
-- [ ] 18 tasks exist and validate.
-- [ ] 6 per type, 3 correct and 3 incorrect per type.
+- [ ] 18 tasks exist and validate: 6 `identify_bug`, 6 `check_spec`, 6 `select_impl`.
+- [ ] 9 correct and 9 incorrect recommendations; 3 correct and 3 incorrect per type.
 - [ ] 2 per type per condition, 1 correct and 1 incorrect each.
 - [ ] All canonical answers verified by execution or a formal check.
 - [ ] All incorrect recommendations are plausible.

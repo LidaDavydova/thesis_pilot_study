@@ -13,7 +13,7 @@ the pilot. Do not re-estimate a calibrated value from main data.
 | --- | --- |
 | Conditions | `none`, `static`, `adaptive` |
 | Design | Within-subject; all participants complete all 18 tasks |
-| Tasks | 18: six per type, two per type per condition |
+| Tasks | 18: six `identify_bug`, six `check_spec`, six `select_impl`; two per type per condition |
 | Recommendation balance | 9 correct, 9 incorrect; 3/3 per type; 1/1 per type per condition |
 | Screening | 6-item Python screener, pass mark 4/6; identical in pilot and main |
 | Practice trials | 2, not analysed; one with evidence available, one disabled; interface feedback only |

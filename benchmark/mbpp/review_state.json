@@ -733,6 +733,11 @@
       "decision": "accept",
       "updated": "2026-11-09T16:26:27"
     },
+    "389": {
+      "decision": "accept",
+      "note": "accepted 2026-12-03 as the replacement select_impl source (shortlist priority 2, distractors pre-validated)",
+      "updated": "2026-12-03T14:03:29"
+    },
     "39": {
       "decision": "reject",
       "updated": "2026-11-09T16:26:30"
@@ -1003,6 +1008,6 @@
       "updated": "2026-11-09T16:40:57"
     }
   },
-  "updated": "2026-11-09T18:12:38",
+  "updated": "2026-12-03T14:03:29",
   "version": 1
 }

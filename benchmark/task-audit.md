@@ -155,6 +155,25 @@ on line 5". Define decisiveness explicitly:
 Then re-score all 18 evidence blocks and report the distribution. Aim for a
 deliberate mix, not an accident.
 
+> **Update (resolved for `select_impl`).** The evidence is a `test_plan` of
+> declared `display` calls with **no expected values** and no candidate results:
+> printing the value let a participant trace code against given numbers without
+> consulting the specification. The builder rejects a plan that decides the
+> answer, eliminates nobody, or states a value, and `validate_plans.py` also
+> checks that a wrong recommendation is eliminated. Participants still face two
+> consistent candidates (T15-T19) and `decisiveness: partial` is accurate.
+> **Accepted exception, T13 (owner decision, 2026-12-13):** its distractors
+> cannot host non-decisive evidence — A (`str + int`) fails exactly the
+> mixed-type calls, and every mixed-type call also fails C (`sorted` raises
+> `TypeError` on a mixed list) and D (drops the strings), while a single-type
+> call eliminates at most D. Any plan that eliminates the wrong recommendation A
+> therefore leaves only the canonical candidate, so T13 fails the "a wrong
+> recommendation must be catchable" guard. Replacing a distractor would fix it
+> and was declined: T13 stays as built. The consequence is recorded rather than
+> removed — on T13 the evidence cannot falsify the recommendation, so in the
+> analysis treat it separately from the five tasks where it can. The remaining
+> re-scoring (line-level `identify_bug` judgements) is still open.
+
 ### M5. Recommendation text is authored, not raw model output
 
 The `structured` answers are frozen model outputs, but the participant-facing
@@ -227,7 +246,7 @@ pragmatic choice for this thesis.
 
 | Priority | Action | Owner | Done |
 |---|---|---|---|
-| Blocking | Rewrite T13 evidence; replace its false `[9,9,9]` row | | [ ] |
+| Blocking | Rewrite T13 evidence; replace its false `[9,9,9]` row — closed by the rebuild, not by an edit: the hand-authored bank this audit describes was replaced by the MBPP-adapted one, where T13 is `select_impl` with a value-free `test_plan` and no table at all. Separate, newer matter: that T13 fails `G6` (no plan of its can eliminate its wrong recommendation and keep a second candidate) is an accepted exception of 2026-12-13, see §3 M4 and `validate_plans.py` | | [x] |
 | Blocking | Resolve T09 line 4 vs 5; update `accepted_equivalence` or task | | [ ] |
 | Blocking | Rewrite T08 as F4 `identify_bug`; T13 as F6 `check_spec` | | [ ] |
 | Blocking | Replace `design.json` with the 6-family Latin square above | | [ ] |
@@ -251,3 +270,38 @@ python -m pilot.analysis.report --input pilot/data/synthetic.csv \
 
 The benchmark is frozen only when the seed check passes, the annotation record
 is complete, and the design file reproduces the balance table.
+
+## 7. Addendum: the bank on 2026-12-03
+
+Dated note, not a re-audit. The findings above keep their 7 November verdict; only
+the ones named here are affected by what changed since.
+
+- **Bank size.** `T14` was retired on 2026-11-30 as non-discriminating, which left
+  17 tasks with an unpaired `select_impl` cell. `T19` (MBPP 389, "The n-th Lucas
+  number", `select_impl`, low, correct recommendation chosen from fifteen samples of
+  the frozen Qwen3-8B snapshot, archived in `mbpp/recommendations_extra.jsonl`) was
+  added on 2026-12-03. The bank is 18 again: six tasks per type, six per difficulty,
+  nine correct against nine incorrect recommendations.
+- **§5 as written cannot be adopted.** Its `F4` `static` cell named `T14`, and `T19`
+  is a new family with no typed siblings, so no six-family × three-type square
+  exists over the current bank without retyping tasks. `design.json` never
+  implemented §5: it pairs one correct and one incorrect recommendation per type in
+  each condition (`none`: T01+T04, T08+T07, T15+T13; `static`: T02+T05, T10+T09,
+  T17+T16; `adaptive`: T03+T06, T12+T11, T19+T18). Whether family is still
+  confounded with condition (§2, B4) was not re-checked here, and cannot be until the
+  task files carry a `family` field.
+- **§2 B1 stands.** All 18 tasks are `draft` with `flags.needs_review: true`; `T19`
+  enters the same two-annotator check as the rest.
+- **§3 M2 is closed** for what this audit asked for. Every recommendation records
+  `model` and `model_hash`, and the raw model outputs are archived in
+  `mbpp/recommendations_raw.jsonl` and `mbpp/recommendations_extra.jsonl`. The
+  snapshot digest is `408b955510e196121c1c375201744783b5c9a43c7956d73fc78df54c66e883d6`.
+  `model_revision` stays null: the snapshot is pinned by digest, not by a revision.
+- **§3 M1 stands.** Four incorrect recommendations are still model-seeded — `T05`,
+  `T13`, `T16`, `T18` — and documented in `mbpp/perturbations.json`.
+  `docs/candidate_shortlist.md` is the route to genuine ones.
+- **§3 M5 stands.** `recommendation.text` is still a researcher rendering of the
+  parsed answer (`render_text` in `mbpp/collect_recommendations.py`);
+  `recommendation.structured` is what the model returned.
+- The §6 fix list still applies, now to all 18 tasks, except the T13 evidence
+  row: closed 2026-12-13, its residual `G6` failure is an accepted exception.

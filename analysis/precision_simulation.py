@@ -11,6 +11,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
@@ -21,6 +22,38 @@ from scipy.stats import t as t_dist
 from . import variance_components
 
 DEFAULT_GRID = [40, 60, 80, 100, 120]
+
+BANK_DIR = Path(__file__).resolve().parents[1] / "benchmark"
+
+CONDITION_NAMES = ("none", "static", "adaptive")
+
+
+@lru_cache(maxsize=1)
+def bank_conditions() -> tuple[int, ...]:
+    """Condition index of every task in the bank, in task id order.
+
+    Read from the shipped bank so the simulation matches the items participants
+    actually receive. A task's realised condition is (base + rotation) % 3 and
+    rotation crosses tasks with condition across participants, so the base
+    assignment from benchmark/design.json is used. Each condition holds six of
+    the eighteen tasks; see docs/benchmark-spec.md.
+    """
+    design = json.loads((BANK_DIR / "design.json").read_text(encoding="utf-8"))
+    assignment = design["base_assignment"]
+    task_ids = sorted(
+        json.loads(path.read_text(encoding="utf-8"))["id"]
+        for path in (BANK_DIR / "tasks").glob("T*.json")
+    )
+    return tuple(int(assignment[task_id]) for task_id in task_ids)
+
+
+def condition_sizes() -> dict[str, int]:
+    """Tasks per condition in the shipped bank."""
+    conditions = bank_conditions()
+    return {
+        name: sum(1 for condition in conditions if condition == index)
+        for index, name in enumerate(CONDITION_NAMES)
+    }
 
 
 def _t_crit(n: int, alpha: float = 0.05) -> float:
@@ -61,10 +94,10 @@ def simulate_once(
     base = float(settings["accuracy"]["baseline_accuracy"])
     median = float(settings["timing"]["median_seconds_static"])
 
-    n_tasks = 18
+    condition_index = np.array(bank_conditions())  # none, static, adaptive
+    n_tasks = len(condition_index)
     task_accuracy = rng.normal(0, acc_vc["task_sd"], n_tasks)
     task_timing = rng.normal(0, time_vc["task_sd"], n_tasks)
-    condition_index = np.array([0] * 6 + [1] * 6 + [2] * 6)  # none, static, adaptive
     is_adaptive = condition_index == 2
     is_static = condition_index == 1
 
@@ -168,6 +201,8 @@ def run(
     return {
         "settings": settings,
         "n_sim": n_sim,
+        "n_tasks": len(bank_conditions()),
+        "condition_sizes": condition_sizes(),
         "delta_accuracy": delta,
         "timing_target_ratio": timing_target,
         "power_target": power_target,
@@ -177,7 +212,8 @@ def run(
         "note": (
             "Participant-level contrast simulation. Accuracy is a risk difference; "
             "timing is the adaptive/static ratio of geometric means. Task variance "
-            "is included in the data-generating process."
+            "is included in the data-generating process. Task counts follow the "
+            "shipped bank, whose condition blocks are uneven."
         ),
     }
 

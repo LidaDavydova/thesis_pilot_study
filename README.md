@@ -17,7 +17,7 @@ two tracks:
 
 ```bash
 python -m venv .venv
-. .venv/bin/activate
+source .venv/bin/activate
 pip install -r pilot/app/requirements.txt
 pip install -r pilot/analysis/requirements.txt
 
@@ -48,7 +48,7 @@ python pilot/tests/test_api_smoke.py
 
 ## Benchmark workflow (as run)
 
-The 18-task bank was produced and reviewed in three steps. Each step is run
+The bank was produced and reviewed in three steps. Each step is run
 from `pilot/benchmark/mbpp` unless noted.
 
 ### 1. Build the 18 tasks from MBPP
@@ -74,7 +74,7 @@ T18: MBPP 195 select_impl high   -> {'candidate': 'C'}
 wrote 18 tasks to .../pilot/benchmark/tasks
 ```
 
-Result: `pilot/benchmark/tasks/T01.json` … `T18.json` plus `selection.json`.
+Result: `pilot/benchmark/tasks/T01.json` … `T19.json` plus `selection.json`.
 All tasks are `draft`, with `recommendation` left as a placeholder.
 
 ### 2. Collect LLM recommendations from a local model
@@ -155,7 +155,7 @@ pilot/
   benchmark/
     schema.json              task JSON Schema
     design.json              counterbalancing design
-    tasks/T01..T18.json      task files (18 tasks, draft status)
+    tasks/T01..T19.json      task files (18 tasks, T14 retired, draft status)
     benchmark-18-plan.md     composition and balance plan
     README.md                task-authoring notes
   app/
@@ -183,7 +183,8 @@ pilot/
 
 - The FastAPI prototype, participant interface, database, and admin export are
   implemented and passed an end-to-end smoke test with six sample tasks.
-- The full 18-task bank exists (`T01`–`T18`), adapted from MBPP. All tasks are
+- The 18-task bank exists (`T01`–`T19`, `T14` retired and replaced by `T19`), adapted
+  from MBPP. All tasks are
   still `draft`; the two-annotator review and recommendation freeze must be
   completed before the formal pilot.
 - The analysis pipeline runs end to end on synthetic data. It has not yet been
