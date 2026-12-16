@@ -17,15 +17,15 @@
       "evidence": [
         {
           "kind": "test",
-          "title": "A test that exposes the defect",
-          "body": "Test: assert find_Rotations(\"aaaa\") == 1\nExpected: 1\nActual: 4",
+          "title": "Returned values on example inputs",
+          "body": "The function was called on the inputs below.  The values on the\nright are exactly what it returned; the specification decides\nwhat each call should return.\n\nfind_Rotations('abab') -> 4\nfind_Rotations('abcd') -> 4\nfind_Rotations('aabb') -> 4",
           "table": null,
           "decisiveness": "partial"
         },
         {
           "kind": "trace",
-          "title": "Variable trace on the counterexample",
-          "body": "Call: find_Rotations('aaaa')\nOnly assignments that change a value are shown.",
+          "title": "Statement trace for one call",
+          "body": "Call: find_Rotations('abab')\nEach row shows a line that ran and the local values its execution changed; '-' means the line changed no value.",
           "table": {
             "columns": [
               "Line",
@@ -34,11 +34,7 @@
             "rows": [
               [
                 "2",
-                "str = 'aaaa'"
-              ],
-              [
-                "2",
-                "tmp = 'aaaaaaaa'"
+                "tmp = 'abababab'"
               ],
               [
                 "3",
@@ -50,7 +46,23 @@
               ],
               [
                 "5",
-                "substring = 'aaaa'"
+                "substring = 'baba'"
+              ],
+              [
+                "6",
+                "-"
+              ],
+              [
+                "4",
+                "i = 2"
+              ],
+              [
+                "5",
+                "substring = 'abab'"
+              ],
+              [
+                "6",
+                "-"
               ]
             ]
           },
@@ -81,15 +93,15 @@
       "evidence": [
         {
           "kind": "test",
-          "title": "A test that exposes the defect",
-          "body": "Test: assert remove_Occ(\"abcda\",\"a\") == \"bcd\"\nExpected: 'bcd'\nActual: 'cd'",
+          "title": "Returned values on example inputs",
+          "body": "The function was called on the inputs below.  The values on the\nright are exactly what it returned; the specification decides\nwhat each call should return.\n\nremove_Occ('hello', 'l') -> 'heo'\nremove_Occ('abcda', 'a') -> 'cd'\nremove_Occ('PHP', 'P') -> ''",
           "table": null,
           "decisiveness": "partial"
         },
         {
           "kind": "trace",
-          "title": "Variable trace on the counterexample",
-          "body": "Call: remove_Occ('abcda', 'a')\nOnly assignments that change a value are shown.",
+          "title": "Statement trace for one call",
+          "body": "Call: remove_Occ('abcda', 'a')\nEach row shows a line that ran and the local values its execution changed; '-' means the line changed no value.",
           "table": {
             "columns": [
               "Line",
@@ -98,23 +110,35 @@
             "rows": [
               [
                 "2",
-                "s = 'abcda'; ch = 'a'"
+                "i = 0"
               ],
               [
-                "2",
-                "i = 0"
+                "3",
+                "-"
               ],
               [
                 "4",
                 "s = 'cda'"
               ],
               [
+                "5",
+                "-"
+              ],
+              [
                 "6",
                 "i = 2"
               ],
               [
+                "7",
+                "-"
+              ],
+              [
                 "8",
                 "s = 'cd'"
+              ],
+              [
+                "9",
+                "-"
               ]
             ]
           },
@@ -145,15 +169,15 @@
       "evidence": [
         {
           "kind": "test",
-          "title": "A test that exposes the defect",
-          "body": "Test: assert is_sublist([2,4,3,5,7],[3,7])==False\nExpected: False\nActual: True",
+          "title": "Returned values on example inputs",
+          "body": "The function was called on the inputs below.  The values on the\nright are exactly what it returned; the specification decides\nwhat each call should return.\n\nis_sublist([2, 4, 3, 5, 7], [3, 7]) -> True\nis_sublist([2, 4, 3, 5, 7], [4, 3]) -> False\nis_sublist([2, 4, 3, 5, 7], [1, 6]) -> False",
           "table": null,
           "decisiveness": "partial"
         },
         {
           "kind": "trace",
-          "title": "Variable trace on the counterexample",
-          "body": "Call: is_sublist([2, 4, 3, 5, 7], [3, 7])\nOnly assignments that change a value are shown.",
+          "title": "Statement trace for one call",
+          "body": "Call: is_sublist([2, 4, 3, 5, 7], [3, 7])\nEach row shows a line that ran and the local values its execution changed; '-' means the line changed no value.",
           "table": {
             "columns": [
               "Line",
@@ -162,27 +186,55 @@
             "rows": [
               [
                 "2",
-                "lst = [2, 4, 3, 5, 7]; s = [3, 7]"
+                "sub_set = False"
               ],
               [
-                "2",
-                "sub_set = False"
+                "3",
+                "-"
+              ],
+              [
+                "5",
+                "-"
+              ],
+              [
+                "7",
+                "-"
               ],
               [
                 "10",
                 "i = 0"
               ],
               [
+                "11",
+                "-"
+              ],
+              [
                 "10",
                 "i = 1"
+              ],
+              [
+                "11",
+                "-"
               ],
               [
                 "10",
                 "i = 2"
               ],
               [
+                "11",
+                "-"
+              ],
+              [
                 "12",
                 "n = 1"
+              ],
+              [
+                "13",
+                "-"
+              ],
+              [
+                "15",
+                "-"
               ],
               [
                 "16",
@@ -193,8 +245,20 @@
                 "i = 3"
               ],
               [
+                "11",
+                "-"
+              ],
+              [
                 "10",
                 "i = 4"
+              ],
+              [
+                "11",
+                "-"
+              ],
+              [
+                "10",
+                "-"
               ]
             ]
           },
@@ -225,25 +289,21 @@
       "evidence": [
         {
           "kind": "test",
-          "title": "A test that exposes the defect",
-          "body": "Test: assert find_length(\"11000010001\", 11) == 6\nExpected: 6\nActual: 2",
+          "title": "Returned values on example inputs",
+          "body": "The function was called on the inputs below.  The values on the\nright are exactly what it returned; the specification decides\nwhat each call should return.\n\nfind_length('11000010001', 11) -> 2\nfind_length('10111', 5) -> 3\nfind_length('11011101100101', 14) -> 5",
           "table": null,
           "decisiveness": "partial"
         },
         {
           "kind": "trace",
-          "title": "Variable trace on the counterexample",
-          "body": "Call: find_length('11000010001', 11)\nOnly assignments that change a value are shown.",
+          "title": "Statement trace for one call",
+          "body": "Call: find_length('11000010001', 11)\nEach row shows a line that ran and the local values its execution changed; '-' means the line changed no value.",
           "table": {
             "columns": [
               "Line",
               "Variable updates"
             ],
             "rows": [
-              [
-                "2",
-                "string = '11000010001'; n = 11"
-              ],
               [
                 "2",
                 "current_sum = 0"
@@ -261,6 +321,10 @@
                 "current_sum = 1"
               ],
               [
+                "6",
+                "-"
+              ],
+              [
                 "8",
                 "max_sum = 1"
               ],
@@ -271,6 +335,10 @@
               [
                 "5",
                 "current_sum = 2"
+              ],
+              [
+                "6",
+                "-"
               ],
               [
                 "8",
@@ -285,12 +353,28 @@
                 "current_sum = 1"
               ],
               [
+                "6",
+                "-"
+              ],
+              [
+                "8",
+                "-"
+              ],
+              [
                 "4",
                 "i = 3"
               ],
               [
                 "5",
                 "current_sum = 0"
+              ],
+              [
+                "6",
+                "-"
+              ],
+              [
+                "8",
+                "-"
               ],
               [
                 "4",
@@ -301,8 +385,16 @@
                 "current_sum = -1"
               ],
               [
+                "6",
+                "-"
+              ],
+              [
                 "7",
                 "current_sum = 0"
+              ],
+              [
+                "8",
+                "-"
               ],
               [
                 "4",
@@ -313,8 +405,16 @@
                 "current_sum = -1"
               ],
               [
+                "6",
+                "-"
+              ],
+              [
                 "7",
                 "current_sum = 0"
+              ],
+              [
+                "8",
+                "-"
               ],
               [
                 "4",
@@ -325,12 +425,28 @@
                 "current_sum = 1"
               ],
               [
+                "6",
+                "-"
+              ],
+              [
+                "8",
+                "-"
+              ],
+              [
                 "4",
                 "i = 7"
               ],
               [
                 "5",
                 "current_sum = 0"
+              ],
+              [
+                "6",
+                "-"
+              ],
+              [
+                "8",
+                "-"
               ],
               [
                 "4",
@@ -341,28 +457,16 @@
                 "current_sum = -1"
               ],
               [
-                "7",
-                "current_sum = 0"
-              ],
-              [
-                "4",
-                "i = 9"
-              ],
-              [
-                "5",
-                "current_sum = -1"
+                "6",
+                "-"
               ],
               [
                 "7",
                 "current_sum = 0"
               ],
               [
-                "4",
-                "i = 10"
-              ],
-              [
-                "5",
-                "current_sum = 1"
+                "…",
+                "trace stops after 40 steps"
               ]
             ]
           },
@@ -393,25 +497,21 @@
       "evidence": [
         {
           "kind": "test",
-          "title": "A test that exposes the defect",
-          "body": "Test: assert is_not_prime(35) == True\nExpected: True\nActual: False",
+          "title": "Returned values on example inputs",
+          "body": "The function was called on the inputs below.  The values on the\nright are exactly what it returned; the specification decides\nwhat each call should return.\n\nis_not_prime(2) -> False\nis_not_prime(10) -> True\nis_not_prime(35) -> False",
           "table": null,
           "decisiveness": "partial"
         },
         {
           "kind": "trace",
-          "title": "Variable trace on the counterexample",
-          "body": "Call: is_not_prime(35)\nOnly assignments that change a value are shown.",
+          "title": "Statement trace for one call",
+          "body": "Call: is_not_prime(35)\nEach row shows a line that ran and the local values its execution changed; '-' means the line changed no value.",
           "table": {
             "columns": [
               "Line",
               "Variable updates"
             ],
             "rows": [
-              [
-                "3",
-                "n = 35"
-              ],
               [
                 "3",
                 "result = False"
@@ -421,12 +521,28 @@
                 "i = 2"
               ],
               [
+                "5",
+                "-"
+              ],
+              [
                 "4",
                 "i = 3"
               ],
               [
+                "5",
+                "-"
+              ],
+              [
                 "4",
                 "i = 4"
+              ],
+              [
+                "5",
+                "-"
+              ],
+              [
+                "4",
+                "-"
               ]
             ]
           },
@@ -457,8 +573,8 @@
       "evidence": [
         {
           "kind": "test",
-          "title": "The implementation passes the test suite",
-          "body": "Test: assert is_Monotonic([6, 5, 4, 4]) == True\nTest: assert is_Monotonic([1, 2, 2, 3]) == True\nTest: assert is_Monotonic([1, 3, 2]) == False",
+          "title": "Returned values on example inputs",
+          "body": "The function was called on the inputs below.  The values on the\nright are exactly what it returned; the specification decides\nwhat each call should return.\n\nis_Monotonic([6, 5, 4, 4]) -> True\nis_Monotonic([1, 2, 2, 3]) -> True\nis_Monotonic([1, 3, 2]) -> False",
           "table": null,
           "decisiveness": "partial"
         }

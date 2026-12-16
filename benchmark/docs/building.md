@@ -182,6 +182,77 @@ pool entries are plain single-function tasks without candidate variants) or a
 weaker model, which would break the frozen-model guarantee. Until then, the
 perturbations remain documented synthetic distractors.
 
+**Replacement attempt 3 (2026-12-13/14): harder candidate tasks, partial
+failure.** Four new `select_impl` designs were built from the accepted-but-unused
+MBPP pool with `build_tasks.py --designs-file` and sampled 20 times each at the
+frozen setting (2026-12-13 evening; note `AC6 harder-task candidate trial 1/2`
+in `recommendations_extra.jsonl`, kept under their candidate ids `X13`, `X13b`,
+`X16`, `X18`):
+
+- `X13` (MBPP 12, sorting rows by sum, stability trap) — 20/20 correct.
+- `X13b` (MBPP 38, first even divided by first odd) — 20/20 correct.
+- `X16` (MBPP 6, differing at one bit position) — **20/20 genuine errors**: the
+  model always chose the distractor counting set bits (`bin(a ^ b).count('1')
+  <= 1`), which also accepts equal inputs. Initially declined: MBPP 6 is already
+  `T09` (`check_spec`), and the same two functions would then appear twice in
+  one six-task session. Superseded by the adoption note below.
+- `X18` (MBPP 56, one less than twice the reverse) — **20/20 genuine errors**:
+  the model always chose the sign-flipped `2 * rev(n) == n - 1`. Not adopted:
+  no valid verification plan exists for that recommendation. The sign-flipped
+  candidate is true at no feasible input (brute force to 2e6), so any plan call
+  that eliminates it runs at an input where the canonical answer is true — and
+  at every such input the two other distractors are false, which eliminates all
+  of them at once and violates guard `G2` (a plan must leave at least two
+  candidates). A task whose wrong recommendation admits no evidence is useless
+  for this study.
+
+Conclusion: genuine model errors exist for the frozen snapshot, but the two
+tasks that produced them cannot enter this bank — one by id collision, one by
+plan feasibility. The remaining free accepted ids (`41, 117, 188, 227, 230`)
+are untried; trying them needs the llama.cpp endpoint again. Selection now
+ignores stale records: an answer counts as a genuine incorrect recommendation
+only if some record was labelled wrong at sampling time, so designs changed
+after sampling cannot smuggle an old correct answer into the incorrect pool.
+
+**Adoption and same-day revert (2026-12-14).** The MBPP 6 id collision looked
+avoidable: in `design.json` the base condition of `T09` is 1 and of `T18` is 2,
+and base conditions pair tasks within a condition. That reasoning was wrong
+for the participant level: every pilot session contains all 18 tasks (six per
+condition, shown in one session), so the adopted task would have shown the same
+MBPP 6 code twice in one session — once as check_spec `T09`, once as
+select_impl `T18` — a repeated stimulus and an obvious duplicate to any
+annotator. The adoption was therefore reverted the same day: `T18` carries the
+binary-search design MBPP 195 with its perturbation again, `T16` carries the
+MBPP 127 multiplication with its perturbation again, and the 20 genuine-error
+records stay archived under the candidate id `X16` with a revert note.
+MBPP 6 cannot occupy any slot of this bank while `T09` is in it. Perturbations
+again cover the four slots `T05`, `T13`, `T16`, `T18`; the design stays in
+`candidate_designs.json` as the one known genuine-error task.
+
+**Replacement attempt 4 (2026-12-13/14):** two last slots were probed at the
+frozen setting. `X227` (MBPP 227, `min_of_three` with the second branch
+`and`-chain mutated to `or` — an attempt to exploit an and/or blind spot as a
+genuine `identify_bug` error) was sampled 20 times: **20/20 correct**, the
+model localised the defect on every sample. The task then holding the `T16`
+slot (the relocated binary-search design) was resampled 30 times at
+temperature 1.0: **30/30 correct** (note `AC6 T16 binary-search resample`).
+With attempts 1-4 the accepted pool is exhausted for the remaining slots. The
+same-day revert of the `T18` adoption, recorded above, returned `T18` to the
+binary-search design with its perturbation, so the four documented
+perturbations `T05`, `T13`, `T16` and `T18` stand. Corrected 2026-12-16: the
+earlier wording of this sentence ("now the only three") described the state
+before that revert.
+
+**Replacement attempt 2 (2026-12-13):** the same four tasks were resampled on the
+thesis server, 30 samples each at temperature 1.2 and 20 each at temperature 1.5
+(200 samples; requests carried the frozen `top_p` 0.8 / `top_k` 20 clamp with
+the stated temperatures). `system_fingerprint b1-45b8962` in every response confirms
+the same llama.cpp build as the original run. All 200 answers were correct —
+across the four tasks the snapshot has now produced 95 samples per task and no
+genuine error at any temperature tried. Genuine errors for these four slots
+therefore need harder tasks, not more samples; the replacement work proceeds in
+the task pool instead (see `../task-audit.md`).
+
 ```bash
 cd pilot/benchmark/mbpp
 python collect_recommendations.py --dry-run           # inspect prompts, no model

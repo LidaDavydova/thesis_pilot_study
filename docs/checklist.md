@@ -29,6 +29,12 @@
 - [ ] Two tasks per type per condition and one correct and one incorrect each;
       a session splits 6/6/6.
 - [ ] Canonical answers independently checked.
+- [ ] The annotation UI passed the usability test
+      ([`annotation-usability.md`](annotation-usability.md)); the findings log
+      has rows and `annotations/usability-*` files are deleted.
+- [ ] Every perturbed recommendation is either replaced by a genuine model
+      error or documented as not replaceable with the frozen model
+      (`../benchmark/docs/building.md`).
 - [ ] Incorrect recommendations are plausible.
 - [ ] Evidence is consistent with the canonical answer.
 - [ ] Line numbers are 1-based and include `def`.

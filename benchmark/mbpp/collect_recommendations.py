@@ -292,6 +292,7 @@ def choose_answers(tasks: list[dict], records: list[dict], perturbations: dict[s
     """Select one sampled answer per task with a 3/3 correct split per type."""
     by_task: dict[str, Counter] = defaultdict(Counter)
     correct_by_task: dict[str, list[dict]] = defaultdict(list)
+    wrong_flagged: dict[str, set] = defaultdict(set)
     for record in records:
         if record.get("structured") is None:
             continue
@@ -299,14 +300,24 @@ def choose_answers(tasks: list[dict], records: list[dict], perturbations: dict[s
         by_task[record["task_id"]][key] += 1
         if record.get("correct"):
             correct_by_task[record["task_id"]].append(record["structured"])
+        else:
+            wrong_flagged[record["task_id"]].add(key)
 
-    # Candidate answers per task, split into correct and incorrect.
+    # Candidate answers per task, split into correct and incorrect.  An answer
+    # counts as a genuine incorrect recommendation only when some record was
+    # labelled wrong at sampling time; answers that were labelled correct back
+    # then but are wrong for the current task are stale artefacts of a design
+    # change (the model never recommended them as an error) and are skipped.
     options: dict[str, dict[str, list[dict]]] = {}
     for task in tasks:
         counts = by_task.get(task["id"], Counter())
         parsed = [json.loads(key) for key in counts]
         correct = [answer for answer in parsed if is_correct(task, answer)]
-        incorrect = [answer for answer in parsed if not is_correct(task, answer)]
+        incorrect = [
+            answer
+            for key, answer in zip(counts, parsed)
+            if not is_correct(task, answer) and key in wrong_flagged[task["id"]]
+        ]
         perturbation = perturbations.get(task["id"])
         if perturbation is not None and not is_correct(task, perturbation) and perturbation not in incorrect:
             incorrect.append(perturbation)

@@ -26,15 +26,15 @@
   "evidence": [
     {
       "kind": "test",
-      "title": "A test that exposes the defect",
-      "body": "Test: assert is_sublist([2,4,3,5,7],[3,7])==False\nExpected: False\nActual: True",
+      "title": "Returned values on example inputs",
+      "body": "The function was called on the inputs below.  The values on the\nright are exactly what it returned; the specification decides\nwhat each call should return.\n\nis_sublist([2, 4, 3, 5, 7], [3, 7]) -> True\nis_sublist([2, 4, 3, 5, 7], [4, 3]) -> False\nis_sublist([2, 4, 3, 5, 7], [1, 6]) -> False",
       "table": null,
       "decisiveness": "partial"
     },
     {
       "kind": "trace",
-      "title": "Variable trace on the counterexample",
-      "body": "Call: is_sublist([2, 4, 3, 5, 7], [3, 7])\nOnly assignments that change a value are shown.",
+      "title": "Statement trace for one call",
+      "body": "Call: is_sublist([2, 4, 3, 5, 7], [3, 7])\nEach row shows a line that ran and the local values its execution changed; '-' means the line changed no value.",
       "table": {
         "columns": [
           "Line",
@@ -43,27 +43,55 @@
         "rows": [
           [
             "2",
-            "lst = [2, 4, 3, 5, 7]; s = [3, 7]"
+            "sub_set = False"
           ],
           [
-            "2",
-            "sub_set = False"
+            "3",
+            "-"
+          ],
+          [
+            "5",
+            "-"
+          ],
+          [
+            "7",
+            "-"
           ],
           [
             "10",
             "i = 0"
           ],
           [
+            "11",
+            "-"
+          ],
+          [
             "10",
             "i = 1"
+          ],
+          [
+            "11",
+            "-"
           ],
           [
             "10",
             "i = 2"
           ],
           [
+            "11",
+            "-"
+          ],
+          [
             "12",
             "n = 1"
+          ],
+          [
+            "13",
+            "-"
+          ],
+          [
+            "15",
+            "-"
           ],
           [
             "16",
@@ -74,8 +102,20 @@
             "i = 3"
           ],
           [
+            "11",
+            "-"
+          ],
+          [
             "10",
             "i = 4"
+          ],
+          [
+            "11",
+            "-"
+          ],
+          [
+            "10",
+            "-"
           ]
         ]
       },
@@ -90,7 +130,7 @@
     },
     "correct": true,
     "source": "model",
-    "model": "qwen3-8b-q8_0",
+    "model": "Qwen3-8B-Q8_0.gguf",
     "model_revision": null,
     "model_hash": "408b955510e196121c1c375201744783b5c9a43c7956d73fc78df54c66e883d6"
   },

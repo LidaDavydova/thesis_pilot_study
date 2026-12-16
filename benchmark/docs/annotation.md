@@ -21,15 +21,28 @@ The first screen asks for an annotator name; the results directory defaults to
 ## What you record
 
 Each annotator records, per task, whether the recommendation is **correct** or
-**incorrect**, plus an optional note. **Plausibility** (1-5) is rated only for
-`incorrect` recommendations: it asks how believable the wrong advice looks to a
-novice who cannot run the code, not whether the advice is correct.
+**incorrect**, a **plausibility** score (1-5) for every recommendation, and an
+optional note. Plausibility asks how believable the advice looks to a novice
+who cannot run the code, and it is rated **before** the verification evidence:
+the evidence panel sits below the rating panel and stays hidden behind a
+"Reveal the evidence" toggle, so the score is a first impression that examining
+the evidence cannot colour. It is not a second vote on correctness.
 
-A task is complete as soon as its judgments are complete — `correct` on its
-own, or `incorrect` together with a plausibility score. There is no separate
+The same panel also records the **task check**: whether the task is
+unambiguous as stated (`task_clear`) and whether the evidence fits the task
+and the code (`evidence_ok`). This is the independent verification of the
+reference material — the annotator checks the task, not the hidden answer.
+A `no` on either is a documented disagreement: it must be explained in the
+note, it is listed by `--apply` as a reference concern, and it blocks the
+merge until the task itself is fixed and rebuilt.
+
+A task is complete once it carries a verdict, a plausibility score and both
+task-check answers.
+There is no separate
 "mark done" button; completion is derived from the entries. The rating panel
-sits directly under the advice being judged, with a one-click "next
-unfinished" button below it; the sidebar holds the progress bar,
+sits directly under the advice being judged and the gated evidence panel below
+it, with a one-click "next
+unfinished" button below that; the sidebar holds the progress bar,
 previous/next, "next unfinished", and a jump list. The "How to judge" page
 explains the two judgments and the 1-5 anchors; it is shown once per state
 file and can be reopened from the sidebar.
@@ -61,10 +74,12 @@ Progress is stored in one file per annotator in `mbpp/annotations/`, so the two
 reviews never overwrite each other. `--apply` merges both files into
 `tasks/*.json`. It writes `status: ready` and `needs_review: false` only when
 both annotators completed every task, agreed with the file's correctness label,
-and rated plausibility for every incorrect recommendation. Following
+rated plausibility for every recommendation, and answered both task-check
+questions with `yes`. Following
 proposal-v4, an incorrect recommendation is retained only if its mean
 plausibility is at least 3 and neither rating is below 2; violations are
-blocking. Disagreements are listed; `--force` overrides the check and should
+blocking. Label mismatches and reference concerns (a `no` on either
+task-check question) are listed; `--force` overrides the checks and should
 only be used with a documented note.
 
 Run `build_tasks.py --write` **before** annotating: it recreates the task files
@@ -76,3 +91,5 @@ from scratch, resets annotations to `null`, and returns every task to `draft`.
 - [`schema.md`](schema.md) — task schema, scoring, evidence, conditions
 - [`../benchmark-18-plan.md`](../benchmark-18-plan.md) — composition and balance
 - [`../task-audit.md`](../task-audit.md) — task audit and Latin-square assignment
+- [`../../docs/annotation-usability.md`](../../docs/annotation-usability.md) —
+  pre-freeze usability test of this app

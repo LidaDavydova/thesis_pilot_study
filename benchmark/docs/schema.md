@@ -40,19 +40,23 @@ Each task carries a list of verification artifacts. An artifact has:
 
 Evidence is derived from the task specification and reference answer, never
 from the recommendation. It never states whether the recommendation is correct.
-The builder executes every MBPP test (plus task-specific boundary tests) and
-records the observed return values in the evidence body. For `check_spec` the
-panel shows inputs and returned values only — no `PASS`/`FAIL` and no
-`expected`/`actual` labels — so the participant must compare the values with the
-specification. `select_impl` shows no values at all: its `test_plan` lists the
-calls and leaves the requirement to the specification, because printing the
-expected value would let a participant trace code against given numbers without
-ever reading the specification. `identify_bug` may still show an expected/actual
-mismatch, because a failing assertion exposes the defect without localising the
-faulty line. A buggy task carries two artifacts: the counterexample and a
-variable trace of that call, listing each source line where a local variable
-changed. Passing tests are listed as the executed assertions, without
-`PASS`/`FAIL` labels.
+The builder executes the task's evidence calls and records the observed return
+values in the evidence body. All three task types share one rule: the panel
+shows calls and returned values only — no `PASS`/`FAIL`, no `expected`/`actual`
+labels, and no title that names a defect or its absence — so the participant
+must compare the values with the specification. `select_impl` shows no values
+at all: its `test_plan` lists the calls and leaves the requirement to the
+specification, because printing the expected value would let a participant
+trace code against given numbers without ever reading the specification.
+For `identify_bug` the evidence calls avoid the specification's own example
+inputs, because those state their expected value and a mismatch on them would
+state the verdict; the builder guards that a buggy task exposes the defect on
+at least one evidence call and a clean task on none. A buggy task carries a
+second artifact: a statement trace of one call with one row per executed line,
+so the trace runs past the faulty line instead of ending where the behaviour
+diverges. The builder rejects any evidence whose title or body contains
+verdict-bearing words (`expected`, `actual`, `pass`, `fail`, `defect`, `bug`,
+`fault`, `violat`, `complian`).
 
 ## Design and balance
 

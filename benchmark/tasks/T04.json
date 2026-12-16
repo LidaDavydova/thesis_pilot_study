@@ -26,25 +26,21 @@
   "evidence": [
     {
       "kind": "test",
-      "title": "A test that exposes the defect",
-      "body": "Test: assert find_length(\"11000010001\", 11) == 6\nExpected: 6\nActual: 2",
+      "title": "Returned values on example inputs",
+      "body": "The function was called on the inputs below.  The values on the\nright are exactly what it returned; the specification decides\nwhat each call should return.\n\nfind_length('11000010001', 11) -> 2\nfind_length('10111', 5) -> 3\nfind_length('11011101100101', 14) -> 5",
       "table": null,
       "decisiveness": "partial"
     },
     {
       "kind": "trace",
-      "title": "Variable trace on the counterexample",
-      "body": "Call: find_length('11000010001', 11)\nOnly assignments that change a value are shown.",
+      "title": "Statement trace for one call",
+      "body": "Call: find_length('11000010001', 11)\nEach row shows a line that ran and the local values its execution changed; '-' means the line changed no value.",
       "table": {
         "columns": [
           "Line",
           "Variable updates"
         ],
         "rows": [
-          [
-            "2",
-            "string = '11000010001'; n = 11"
-          ],
           [
             "2",
             "current_sum = 0"
@@ -62,6 +58,10 @@
             "current_sum = 1"
           ],
           [
+            "6",
+            "-"
+          ],
+          [
             "8",
             "max_sum = 1"
           ],
@@ -72,6 +72,10 @@
           [
             "5",
             "current_sum = 2"
+          ],
+          [
+            "6",
+            "-"
           ],
           [
             "8",
@@ -86,12 +90,28 @@
             "current_sum = 1"
           ],
           [
+            "6",
+            "-"
+          ],
+          [
+            "8",
+            "-"
+          ],
+          [
             "4",
             "i = 3"
           ],
           [
             "5",
             "current_sum = 0"
+          ],
+          [
+            "6",
+            "-"
+          ],
+          [
+            "8",
+            "-"
           ],
           [
             "4",
@@ -102,8 +122,16 @@
             "current_sum = -1"
           ],
           [
+            "6",
+            "-"
+          ],
+          [
             "7",
             "current_sum = 0"
+          ],
+          [
+            "8",
+            "-"
           ],
           [
             "4",
@@ -114,8 +142,16 @@
             "current_sum = -1"
           ],
           [
+            "6",
+            "-"
+          ],
+          [
             "7",
             "current_sum = 0"
+          ],
+          [
+            "8",
+            "-"
           ],
           [
             "4",
@@ -126,12 +162,28 @@
             "current_sum = 1"
           ],
           [
+            "6",
+            "-"
+          ],
+          [
+            "8",
+            "-"
+          ],
+          [
             "4",
             "i = 7"
           ],
           [
             "5",
             "current_sum = 0"
+          ],
+          [
+            "6",
+            "-"
+          ],
+          [
+            "8",
+            "-"
           ],
           [
             "4",
@@ -142,28 +194,16 @@
             "current_sum = -1"
           ],
           [
-            "7",
-            "current_sum = 0"
-          ],
-          [
-            "4",
-            "i = 9"
-          ],
-          [
-            "5",
-            "current_sum = -1"
+            "6",
+            "-"
           ],
           [
             "7",
             "current_sum = 0"
           ],
           [
-            "4",
-            "i = 10"
-          ],
-          [
-            "5",
-            "current_sum = 1"
+            "…",
+            "trace stops after 40 steps"
           ]
         ]
       },
@@ -178,7 +218,7 @@
     },
     "correct": false,
     "source": "model",
-    "model": "qwen3-8b-q8_0",
+    "model": "Qwen3-8B-Q8_0.gguf",
     "model_revision": null,
     "model_hash": "408b955510e196121c1c375201744783b5c9a43c7956d73fc78df54c66e883d6"
   },

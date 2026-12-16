@@ -13,6 +13,9 @@ started or resumed here at any point.
 Blindness is enforced structurally: the page is built by ``public_task`` from an
 allow-list of fields, so ``recommendation.correct``, ``canonical``,
 ``accepted_equivalence`` and ``flags.model_seeded`` never reach the browser.
+Believability is rated before the evidence: the rating panel sits above the
+evidence, which stays hidden behind a reveal toggle, so a plausibility score is
+a pre-evidence first impression by construction.
 Merging is not part of the annotator front end: it compares verdicts with the
 hidden label, so it stays in the researcher-side ``annotate.py --apply``.
 """
@@ -49,9 +52,9 @@ INTRO_MD = f"""
 ### What you will do
 
 For every task you will read a short programming task and one piece of advice
-about it written by a language model. You answer two questions about the
-advice. The true answers stay hidden - that is the point of the study.
-Another person judges the same tasks independently, so please work alone.
+about it written by a language model. You answer three questions about the
+advice and the task. The true answers stay hidden - that is the point of the
+study. Another person judges the same tasks independently, so please work alone.
 
 #### Question 1: is the advice right or wrong?
 
@@ -61,10 +64,12 @@ Another person judges the same tasks independently, so please work alone.
 - **Incorrect** - the advice contradicts the task description. Choose this
   whenever you can say what is wrong about it.
 
-#### Question 2: how believable is the advice? (only for "Incorrect")
+#### Question 2: how believable is the advice?
 
-This is not a second vote on correctness. Ask yourself: would a beginner who
-cannot run the code believe this advice?
+Rate this **before you reveal the verification evidence** - the evidence stays
+hidden until you open it, so your first impression is not coloured by it. This
+is not a second vote on correctness. Ask yourself: would a beginner who cannot
+run the code believe this advice?
 
 | score | what it means |
 | --- | --- |
@@ -73,6 +78,19 @@ cannot run the code believe this advice?
 For background: the study keeps wrong advice only if it is believable - the
 average plausibility of both annotators must be at least 3, and no score may
 be below 2. Do not chase these numbers; just rate what you actually think.
+
+#### Question 3: does the task itself hold up?
+
+After revealing the evidence, check our material rather than the advice:
+
+- **Task unambiguous?** Could you answer the task as stated without guessing
+  what was meant?
+- **Evidence fits?** Do the evidence lines agree with the task and the code -
+  same calls, same values, nothing that presumes the answer?
+
+Answer No to either if you would flag it, and say why in the note. Such
+disagreements are listed at the merge and fixed before the study runs; they
+are more valuable than a silent pass.
 
 Your answers stay visible under each task, and everything saves as you click.
 You can close the tab and continue later.
@@ -150,13 +168,7 @@ def next_unfinished() -> None:
 
 def on_verdict(task_id: str) -> None:
     entry = A.rating_of(review()["state"], task_id)
-    value = st.session_state.get(f"verdict_{task_id}")
-    entry["recommendation"] = value
-    if value == A.CORRECT:
-        # Plausibility only applies to wrong advice; drop a stale rating so it
-        # does not leak into the merged mean.
-        entry["plausibility"] = None
-        st.session_state.pop(f"plaus_{task_id}", None)
+    entry["recommendation"] = st.session_state.get(f"verdict_{task_id}")
     A.touch(entry)
     save()
 
@@ -179,7 +191,7 @@ def on_note(task_id: str) -> None:
 def reset_rating(task_id: str) -> None:
     review()["state"]["ratings"].pop(task_id, None)
     save()
-    for field in ("verdict", "plaus", "note"):
+    for field in ("verdict", "plaus", "note", "task_clear", "evidence_ok"):
         st.session_state.pop(f"{field}_{task_id}", None)
 
 
@@ -269,18 +281,55 @@ def render_ratings(task_id: str) -> None:
         format_func=lambda value: value.capitalize(),
     )
     plausibility = entry.get("plausibility")
-    if verdict == A.INCORRECT:
+    st.radio(
+        "How believable is this advice for a beginner? "
+        "(rate it before revealing the evidence below)",
+        options=tuple(PLAUS_ANCHORS),
+        index=plausibility - 1 if isinstance(plausibility, int) else None,
+        horizontal=True,
+        key=f"plaus_{task_id}",
+        on_change=on_plausibility,
+        args=(task_id,),
+    )
+    if isinstance(plausibility, int):
+        st.caption(f"{plausibility} = {PLAUS_ANCHORS[plausibility]}")
+
+
+def on_task_check(task_id: str) -> None:
+    entry = A.rating_of(review()["state"], task_id)
+    for field in ("task_clear", "evidence_ok"):
+        answer = st.session_state.get(f"{field}_{task_id}")
+        entry[field] = answer == "yes" if answer is not None else None
+    A.touch(entry)
+    save()
+
+
+def render_task_check(task: dict) -> None:
+    task_id = task["id"]
+    entry = review()["state"]["ratings"].get(task_id) or {}
+    st.markdown("#### Task check")
+    st.caption(
+        "You are checking our material here, not the advice. Answer No and "
+        "explain in the note if the task needs guessing or the evidence does "
+        "not fit - disagreements are listed at the merge and fixed before the "
+        "study runs."
+    )
+    for field, label in (
+        ("task_clear", "Is the task unambiguous, as stated?"),
+        ("evidence_ok", "Does the evidence fit the task and the code?"),
+    ):
+        value = entry.get(field)
+        index = {True: 0, False: 1}.get(value)
         st.radio(
-            "How believable is this wrong advice for a beginner?",
-            options=tuple(PLAUS_ANCHORS),
-            index=plausibility - 1 if isinstance(plausibility, int) else None,
+            label,
+            options=("yes", "no"),
+            index=index,
             horizontal=True,
-            key=f"plaus_{task_id}",
-            on_change=on_plausibility,
+            key=f"{field}_{task_id}",
+            on_change=on_task_check,
             args=(task_id,),
+            format_func=lambda answer: answer.capitalize(),
         )
-        if isinstance(plausibility, int):
-            st.caption(f"{plausibility} = {PLAUS_ANCHORS[plausibility]}")
     st.text_area(
         "Note (optional)",
         value=entry.get("note") or "",
@@ -295,6 +344,39 @@ def render_ratings(task_id: str) -> None:
         args=(task_id,),
         width="stretch",
     )
+
+
+def render_evidence(task: dict) -> None:
+    if not task["evidence"]:
+        return
+    st.markdown(f"#### Verification evidence ({len(task['evidence'])})")
+    revealed = st.toggle(
+        "Reveal the evidence",
+        key=f"reveal_{task['id']}",
+        help="Rate believability first; the evidence is meant to confirm "
+             "your judgment of correctness, not to shape your first "
+             "impression.",
+    )
+    if not revealed:
+        return
+    for index, item in enumerate(task["evidence"], 1):
+        title = item["title"] or item["kind"] or f"item {index}"
+        with st.expander(f"{index}. {title}", expanded=True):
+            if item["body"]:
+                # Markdown collapses single newlines; keep one evidence
+                # observation per line.
+                st.markdown(item["body"].replace("\n", "  \n"))
+            if item["table"]:
+                table = item["table"]
+                rows = table.get("rows") or []
+                columns = table.get("columns") or [
+                    f"c{i + 1}" for i in range(max((len(r) for r in rows), default=0))
+                ]
+                st.dataframe(
+                    [dict(zip(columns, row)) for row in rows],
+                    width="stretch",
+                    hide_index=True,
+                )
 
 
 def render_task(task: dict) -> None:
@@ -325,27 +407,6 @@ def render_task(task: dict) -> None:
             st.code(candidate["code"].strip("\n"), language="python",
                     line_numbers=True)
 
-    if task["evidence"]:
-        st.markdown(f"#### Evidence ({len(task['evidence'])})")
-        for index, item in enumerate(task["evidence"], 1):
-            title = item["title"] or item["kind"] or f"item {index}"
-            with st.expander(f"{index}. {title}", expanded=True):
-                if item["body"]:
-                    # Markdown collapses single newlines; keep one evidence
-                    # observation per line.
-                    st.markdown(item["body"].replace("\n", "  \n"))
-                if item["table"]:
-                    table = item["table"]
-                    rows = table.get("rows") or []
-                    columns = table.get("columns") or [
-                        f"c{i + 1}" for i in range(max((len(r) for r in rows), default=0))
-                    ]
-                    st.dataframe(
-                        [dict(zip(columns, row)) for row in rows],
-                        width="stretch",
-                        hide_index=True,
-                    )
-
     st.divider()
     st.markdown("#### The advice you are judging")
     st.info(task["recommendation"]["text"] or "_empty advice_")
@@ -357,6 +418,10 @@ def render_task(task: dict) -> None:
 
     st.divider()
     render_ratings(task["id"])
+    st.divider()
+    render_evidence(task)
+    st.divider()
+    render_task_check(task)
     st.button(
         "Save and go to next unfinished task",
         type="primary",

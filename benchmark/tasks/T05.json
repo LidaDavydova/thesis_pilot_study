@@ -26,25 +26,21 @@
   "evidence": [
     {
       "kind": "test",
-      "title": "A test that exposes the defect",
-      "body": "Test: assert is_not_prime(35) == True\nExpected: True\nActual: False",
+      "title": "Returned values on example inputs",
+      "body": "The function was called on the inputs below.  The values on the\nright are exactly what it returned; the specification decides\nwhat each call should return.\n\nis_not_prime(2) -> False\nis_not_prime(10) -> True\nis_not_prime(35) -> False",
       "table": null,
       "decisiveness": "partial"
     },
     {
       "kind": "trace",
-      "title": "Variable trace on the counterexample",
-      "body": "Call: is_not_prime(35)\nOnly assignments that change a value are shown.",
+      "title": "Statement trace for one call",
+      "body": "Call: is_not_prime(35)\nEach row shows a line that ran and the local values its execution changed; '-' means the line changed no value.",
       "table": {
         "columns": [
           "Line",
           "Variable updates"
         ],
         "rows": [
-          [
-            "3",
-            "n = 35"
-          ],
           [
             "3",
             "result = False"
@@ -54,12 +50,28 @@
             "i = 2"
           ],
           [
+            "5",
+            "-"
+          ],
+          [
             "4",
             "i = 3"
           ],
           [
+            "5",
+            "-"
+          ],
+          [
             "4",
             "i = 4"
+          ],
+          [
+            "5",
+            "-"
+          ],
+          [
+            "4",
+            "-"
           ]
         ]
       },
@@ -74,7 +86,7 @@
     },
     "correct": false,
     "source": "perturbed_model",
-    "model": "qwen3-8b-q8_0",
+    "model": "Qwen3-8B-Q8_0.gguf",
     "model_revision": null,
     "model_hash": "408b955510e196121c1c375201744783b5c9a43c7956d73fc78df54c66e883d6"
   },

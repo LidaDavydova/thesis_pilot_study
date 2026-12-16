@@ -26,15 +26,15 @@
   "evidence": [
     {
       "kind": "test",
-      "title": "A test that exposes the defect",
-      "body": "Test: assert remove_Occ(\"abcda\",\"a\") == \"bcd\"\nExpected: 'bcd'\nActual: 'cd'",
+      "title": "Returned values on example inputs",
+      "body": "The function was called on the inputs below.  The values on the\nright are exactly what it returned; the specification decides\nwhat each call should return.\n\nremove_Occ('hello', 'l') -> 'heo'\nremove_Occ('abcda', 'a') -> 'cd'\nremove_Occ('PHP', 'P') -> ''",
       "table": null,
       "decisiveness": "partial"
     },
     {
       "kind": "trace",
-      "title": "Variable trace on the counterexample",
-      "body": "Call: remove_Occ('abcda', 'a')\nOnly assignments that change a value are shown.",
+      "title": "Statement trace for one call",
+      "body": "Call: remove_Occ('abcda', 'a')\nEach row shows a line that ran and the local values its execution changed; '-' means the line changed no value.",
       "table": {
         "columns": [
           "Line",
@@ -43,23 +43,35 @@
         "rows": [
           [
             "2",
-            "s = 'abcda'; ch = 'a'"
+            "i = 0"
           ],
           [
-            "2",
-            "i = 0"
+            "3",
+            "-"
           ],
           [
             "4",
             "s = 'cda'"
           ],
           [
+            "5",
+            "-"
+          ],
+          [
             "6",
             "i = 2"
           ],
           [
+            "7",
+            "-"
+          ],
+          [
             "8",
             "s = 'cd'"
+          ],
+          [
+            "9",
+            "-"
           ]
         ]
       },
@@ -74,7 +86,7 @@
     },
     "correct": true,
     "source": "model",
-    "model": "qwen3-8b-q8_0",
+    "model": "Qwen3-8B-Q8_0.gguf",
     "model_revision": null,
     "model_hash": "408b955510e196121c1c375201744783b5c9a43c7956d73fc78df54c66e883d6"
   },

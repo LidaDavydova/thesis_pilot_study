@@ -118,10 +118,21 @@
     "annotations": {
       "type": "object",
       "properties": {
-        "plausibility": {"type": ["number", "null"]},
+        "notes": {"type": ["string", "null"]},
         "annotator_1": {"type": ["string", "null"]},
         "annotator_2": {"type": ["string", "null"]},
-        "notes": {"type": ["string", "null"]}
+        "recommendation_1": {"enum": ["correct", "incorrect", null]},
+        "recommendation_2": {"enum": ["correct", "incorrect", null]},
+        "plausibility": {"type": ["number", "null"]},
+        "plausibility_1": {"type": ["integer", "null"], "minimum": 1, "maximum": 5},
+        "plausibility_2": {"type": ["integer", "null"], "minimum": 1, "maximum": 5},
+        "task_clear_1": {"type": ["boolean", "null"]},
+        "task_clear_2": {"type": ["boolean", "null"]},
+        "evidence_ok_1": {"type": ["boolean", "null"]},
+        "evidence_ok_2": {"type": ["boolean", "null"]},
+        "reference_concern": {"type": "boolean"},
+        "note_1": {"type": ["string", "null"]},
+        "note_2": {"type": ["string", "null"]}
       }
     },
     "flags": {

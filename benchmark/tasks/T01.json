@@ -26,15 +26,15 @@
   "evidence": [
     {
       "kind": "test",
-      "title": "A test that exposes the defect",
-      "body": "Test: assert find_Rotations(\"aaaa\") == 1\nExpected: 1\nActual: 4",
+      "title": "Returned values on example inputs",
+      "body": "The function was called on the inputs below.  The values on the\nright are exactly what it returned; the specification decides\nwhat each call should return.\n\nfind_Rotations('abab') -> 4\nfind_Rotations('abcd') -> 4\nfind_Rotations('aabb') -> 4",
       "table": null,
       "decisiveness": "partial"
     },
     {
       "kind": "trace",
-      "title": "Variable trace on the counterexample",
-      "body": "Call: find_Rotations('aaaa')\nOnly assignments that change a value are shown.",
+      "title": "Statement trace for one call",
+      "body": "Call: find_Rotations('abab')\nEach row shows a line that ran and the local values its execution changed; '-' means the line changed no value.",
       "table": {
         "columns": [
           "Line",
@@ -43,11 +43,7 @@
         "rows": [
           [
             "2",
-            "str = 'aaaa'"
-          ],
-          [
-            "2",
-            "tmp = 'aaaaaaaa'"
+            "tmp = 'abababab'"
           ],
           [
             "3",
@@ -59,7 +55,23 @@
           ],
           [
             "5",
-            "substring = 'aaaa'"
+            "substring = 'baba'"
+          ],
+          [
+            "6",
+            "-"
+          ],
+          [
+            "4",
+            "i = 2"
+          ],
+          [
+            "5",
+            "substring = 'abab'"
+          ],
+          [
+            "6",
+            "-"
           ]
         ]
       },
@@ -74,7 +86,7 @@
     },
     "correct": true,
     "source": "model",
-    "model": "qwen3-8b-q8_0",
+    "model": "Qwen3-8B-Q8_0.gguf",
     "model_revision": null,
     "model_hash": "408b955510e196121c1c375201744783b5c9a43c7956d73fc78df54c66e883d6"
   },

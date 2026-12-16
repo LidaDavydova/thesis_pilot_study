@@ -134,7 +134,21 @@ recommendation correctness, any label mismatches, and — when every check
 passes — `wrote 18 task files to ../tasks` with `status: ready`.
 
 Note: `build_tasks.py --write` must run **before** annotating; it recreates the
-task files, resets annotations to `null`, and returns every task to `draft`.
+task files, resets annotations to `null`, replaces every recommendation with a
+placeholder, and returns every task to `draft`. Re-attach the frozen
+recommendations in the same step, from `pilot/benchmark/mbpp`:
+
+```bash
+python collect_recommendations.py --select-only --include-extra --allow-perturbation \
+  --model qwen3-8b-q8_0 \
+  --model-hash 408b955510e196121c1c375201744783b5c9a43c7956d73fc78df54c66e883d6 --write
+python validate_plans.py   # plan guards G1, G2, G5, G6 over the built bank
+```
+
+Without `--include-extra` the T19 selection has no parseable sample; without
+`--allow-perturbation` the nine-correct / nine-incorrect balance fails; and
+`--model` / `--model-hash` are the recorded provenance, so omitting them
+rewrites it. `pilot/benchmark/docs/building.md` keeps the same command.
 
 ## Directory map
 
@@ -184,9 +198,9 @@ pilot/
 - The FastAPI prototype, participant interface, database, and admin export are
   implemented and passed an end-to-end smoke test with six sample tasks.
 - The 18-task bank exists (`T01`–`T19`, `T14` retired and replaced by `T19`), adapted
-  from MBPP. All tasks are
-  still `draft`; the two-annotator review and recommendation freeze must be
-  completed before the formal pilot.
+  from MBPP. The Qwen recommendation freeze is complete; all tasks are still
+  `draft` until the two-annotator review is merged, which is what promotes them
+  to `ready` and lets the participant application serve them.
 - The analysis pipeline runs end to end on synthetic data. It has not yet been
   run on real pilot data.
 - Tau, the examination cutoff, and the focus-loss thresholds are provisional

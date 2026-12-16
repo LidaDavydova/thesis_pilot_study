@@ -73,7 +73,10 @@ analysis-only.
 
 Four tasks (T05, T13, T16, T18) use a documented minimal perturbation from
 `mbpp/perturbations.json`; they carry `source: "perturbed_model"` and
-`flags.model_seeded: true`.
+`flags.model_seeded: true`. Replacement attempts 1-4 (see
+`mbpp/docs/building.md`) produced no admissible genuine error for these slots:
+the only tasks where the frozen snapshot genuinely errs either admit no
+verification plan or duplicate an id already in the bank.
 
 ## Base condition assignment
 

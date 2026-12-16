@@ -9,8 +9,12 @@ final merge (``--apply``).
 Each annotator works through the task bank independently and records, per task:
 
 - whether the LLM recommendation is correct (``correct`` / ``incorrect``);
-- how plausible the recommendation is on a 1-5 scale (required when the
-  recommendation is judged incorrect);
+- how plausible the recommendation is on a 1-5 scale, rated for every task
+  **before** the verification evidence is revealed (hence always required);
+- whether the task itself is unambiguous (``task_clear``) and whether the
+  evidence fits the task and code (``evidence_ok``) — the independent check of
+  the reference material; a ``false`` answer is a documented disagreement and
+  blocks the merge until the task is fixed;
 - an optional free-text note.
 
 Tasks are presented in a random order.  The order is drawn once and stored in
@@ -162,6 +166,8 @@ def rating_of(state: dict, task_id: str) -> dict:
         {
             "recommendation": None,
             "plausibility": None,
+            "task_clear": None,
+            "evidence_ok": None,
             "note": "",
             "updated": None,
         },
@@ -176,11 +182,13 @@ def touch(entry: dict) -> None:
 def is_complete(entry: dict) -> bool:
     if entry.get("recommendation") not in VERDICTS:
         return False
-    if entry["recommendation"] == INCORRECT:
-        plausibility = entry.get("plausibility")
-        if not isinstance(plausibility, int) or not 1 <= plausibility <= 5:
-            return False
-    return True
+    plausibility = entry.get("plausibility")
+    if not isinstance(plausibility, int) or not 1 <= plausibility <= 5:
+        return False
+    return (
+        isinstance(entry.get("task_clear"), bool)
+        and isinstance(entry.get("evidence_ok"), bool)
+    )
 
 
 # --------------------------------------------------------------------------- #
@@ -272,6 +280,7 @@ def apply_states(tasks: list[dict], states: list[dict], args) -> int:
     problems: list[str] = []
     kappa_pairs: list[tuple[bool, bool]] = []
     label_mismatches: list[str] = []
+    concerns: list[str] = []
     updated: list[dict] = []
 
     for task in tasks:
@@ -279,6 +288,14 @@ def apply_states(tasks: list[dict], states: list[dict], args) -> int:
         entries = [rating_of(state, task_id) for state in states]
         if not all(is_complete(entry) for entry in entries):
             problems.append(f"{task_id}: not complete for both annotators")
+
+        for name, entry in zip(names, entries):
+            if entry.get("task_clear") is False:
+                concerns.append(f"{task_id}: {name} says the task is ambiguous")
+            if entry.get("evidence_ok") is False:
+                concerns.append(
+                    f"{task_id}: {name} says the evidence does not fit the task"
+                )
 
         expected = bool(task["recommendation"]["correct"])
 
@@ -322,6 +339,15 @@ def apply_states(tasks: list[dict], states: list[dict], args) -> int:
         annotations["plausibility_2"] = entries[1].get("plausibility")
         annotations["recommendation_1"] = entries[0].get("recommendation")
         annotations["recommendation_2"] = entries[1].get("recommendation")
+        annotations["task_clear_1"] = entries[0].get("task_clear")
+        annotations["task_clear_2"] = entries[1].get("task_clear")
+        annotations["evidence_ok_1"] = entries[0].get("evidence_ok")
+        annotations["evidence_ok_2"] = entries[1].get("evidence_ok")
+        annotations["reference_concern"] = any(
+            entry.get(flag) is False
+            for entry in entries
+            for flag in ("task_clear", "evidence_ok")
+        )
         annotations["note_1"] = (entries[0].get("note") or "").strip()
         annotations["note_2"] = (entries[1].get("note") or "").strip()
         updated.append(task)
@@ -335,12 +361,17 @@ def apply_states(tasks: list[dict], states: list[dict], args) -> int:
         print("\nlabel mismatches:")
         for line in label_mismatches:
             print(f"  - {line}")
+    if concerns:
+        print("\nreference concerns (annotators dispute the task or its "
+              "evidence; resolve in the task, then rebuild):")
+        for line in concerns:
+            print(f"  - {line}")
     if problems:
         print("\nblocking annotation problems:")
         for line in problems:
             print(f"  - {line}")
 
-    ready = not problems
+    ready = not (problems or concerns)
     if args.force:
         ready = True
         if problems and args.write:
