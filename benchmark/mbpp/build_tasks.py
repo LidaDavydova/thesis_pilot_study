@@ -260,7 +260,7 @@ TASKS_DESIGN = [
     {
         "id": "T18", "mbpp_id": 938, "type": "select_impl", "difficulty": "high",
         "title": "Closest triple from three sorted arrays",
-        "spec": "Given three arrays sorted in non-decreasing order, with lengths p, q and r, take one element from each array and return the triple for which the largest element minus the smallest element is as small as possible.",
+        "spec": "Given three arrays sorted in non-decreasing order, with lengths p, q and r, take one element from each array and return the triple for which the largest element minus the smallest element is as small as possible. If several triples attain that smallest difference, return the smallest of them compared element by element: first by the element from the first array, then the second, then the third.",
         "correct_position": 3,
         # Rebuilt 2026-12-23 for the same reason as T13: MBPP 195 was a
         # binary-search skeleton in which every one-line difference is visible

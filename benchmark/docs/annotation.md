@@ -94,9 +94,19 @@ describe tasks that no longer exist: both reviewers re-rate exactly those two ta
 nothing else, and only then is the merge run. It runs with `annotate.py --apply --write
 --force` in any case, because `--force` is also what `T04` needs, for one documented
 disagreement that the hidden label settles, recorded in
-[`../task-audit.md`](../task-audit.md) §8. If `T13` or `T18` draws a rating of 1 a third
-time, the owner waives the rule with a note rather than the distractor replaced again,
-and the item is reported with that note.
+[`../task-audit.md`](../task-audit.md) §8. The third pass is on file. `T13` passed
+outright — `r1` rated the advice 3, `r2` rated it 4, both accepted the task and the
+evidence, so an incorrect recommendation that cannot be refuted at a glance clears the
+rule without any waiver. `T18` did not: `r2` called the recommendation correct and wrote
+that `<=` only changes which tied triple is kept. That objection was about the
+specification rather than about the code, and the specification was incomplete, so it was
+completed — the tie rule the reference solution follows in 180 cases out of 180 is now
+stated in the task text, which makes the recommended candidate wrong by the specification
+instead of wrong by a taste. `T18` therefore needs one more re-rate, and it alone; `T13`
+and the other sixteen ratings are current. Agreement across the pass is Cohen's kappa
+0.778, and no plausibility rule is violated anywhere in the bank. The merge runs with
+`annotate.py --apply --write --force` for the two documented label disagreements, `T04`
+and `T18`, both written up in [`../task-audit.md`](../task-audit.md) §8.
 
 Run `build_tasks.py --write` **before** annotating: it recreates the task files
 from scratch, resets annotations to `null`, and returns every task to `draft`.

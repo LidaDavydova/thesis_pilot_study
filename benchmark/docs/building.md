@@ -378,3 +378,11 @@ error: `mbpp/perturbations.json` names candidate A in each and says what it cost
 the displayed calls while three candidates survive them. The `T13` exception carried for
 `G6` since 2026-12-13 is gone, and the comment in `validate_plans.py` now says what
 closed it.
+
+The first review of the new `T18` asked for exactly this. One reviewer called the advice
+correct because the difference between `<` and `<=` decides only which tied triple
+survives. The specification was then rewritten to say what the reference implementation
+actually does: measured over 180 valid inputs it returns the smallest minimum-range triple
+when triples are compared element by element, in every case. Stating the rule makes the
+item decidable from the task text and answers the objection there, rather than overruling
+the reviewer with a hidden label.

@@ -430,3 +430,19 @@ reopens nothing from 7 November except where named.
 - **What that means for the pass on file.** The ratings for `T13` and `T18` describe
   stimuli that no longer exist, so both reviewers re-rate exactly those two tasks before
   the merge; the other sixteen ratings are current and none of them carries a finding.
+- **The third pass, and the one disagreement it left (2026-12-23).** Both reviewers
+  re-rated the two replaced tasks. `T13` cleared the plausibility rule without any waiver:
+  `r1` rated the recommendation 3 and `r2` rated it 4, and both accepted the task and the
+  evidence — an incorrect recommendation that cannot be refuted at a glance passes the rule
+  as written. `T18` produced a second label disagreement: `r2` called the recommendation
+  correct, writing that «the use of `<=` instead of `<` only changes which optimal triple is
+  retained when multiple triples have the same range. It does not affect correctness.» That
+  objection is about the specification, not about the code, and the specification was silent
+  about ties. Measurement settled it: over 180 valid inputs the reference solution returns
+  the smallest minimum-range triple when triples are compared element by element, in every
+  single case, and candidate A breaks that rule in exactly the 40 inputs where it differs.
+  The task text now states the rule, so the candidate is wrong by the specification rather
+  than by a preference of the author. `T18` is re-rated once more, and it alone; `T13` and
+  the other sixteen ratings are current. Agreement across the pass is Cohen's kappa 0.778,
+  and no plausibility rule is violated anywhere in the bank. The merge will run with
+  `--force` for the two documented disagreements, this one and `T04`.
