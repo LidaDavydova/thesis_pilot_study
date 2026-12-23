@@ -365,7 +365,7 @@ reopens nothing from 7 November except where named.
   was rebuilt around the new recommendation, which must stay catchable by the evidence
   (guard G6): it now shows `first([1, 2, 3], 4, 3)` and `first([1, 2, 3, 4, 5, 6], 6, 6)`,
   which eliminate B and D and leave A and C standing. `validate_plans.py` reports all
-  guards holding, with the known T13 exception.
+  guards holding; the exception recorded for T13 closed the same day, see below.
 - **The re-rate happened on 23 December**, over exactly the three changed tasks.
   It cleared every reference concern: `r2` now answers `task_clear: yes` and
   `evidence_ok: yes` on T08, and `r1` answers `evidence_ok: yes` on T18. Re-saving
@@ -378,13 +378,39 @@ reopens nothing from 7 November except where named.
   mean exactly 3.0 or above, and the only two 1s in the whole set are the two
   one-token distractors of T13 and T18. This is a property of the retention rule, not
   of those two items, and it is still open: see the pending decision below.
+- **Third distractor for both (2026-12-23).** The owner chose a redesign over a waiver,
+  so each of the two items was rebuilt a second time on the same day, keeping the task,
+  the answer key and the nine-against-nine balance. `T13`'s recommendation now names
+  `return sorted(mixed_list, key=str)` and `T18`'s now names the sentinel `res = 0` in
+  place of `res = -1`. Both were chosen for one reason: the error is no longer in the
+  line that the specification contradicts directly, but in a detail the specification
+  never names, so rejecting it takes a counterexample rather than a glance. Both were
+  established by execution before they were written down — `sort_mixed_list([10, 9])`
+  returns `[10, 9]` where the specification says `[9, 10]`, and `first([1, 2, 3], 4, 3)`
+  returns 0 where the specification says -1, while every present-value answer of `T18`
+  stays right. The evidence plan of `T13` gained `sort_mixed_list([10, 9])`, which
+  eliminates that candidate while A and B survive it, so the exception that
+  `validate_plans.py` had recorded for `T13` since 13 December closed and
+  `EXPECTED_EXCEPTIONS` is now empty; the plan of `T18` is unchanged and still catches
+  its recommendation. `build_tasks.py` still reports exactly one candidate passing the
+  scoring suite in each task, `B` and `C`.
+- **What the two swaps showed, recorded as a limitation.** The retention rule quotes
+  two raters, and as written it gives either of them a veto: with one rating of 1 an
+  item cannot pass at any mean. Rated singly, `r2` passes all nine incorrect
+  recommendations and `r1` blocks six of them. Four distractors across the two items
+  produced one verdict each time, 1 and 3 for `T13` and 1 and 4 for `T18`, which is what
+  a veto predicts rather than what four independent judgments about four different
+  mistakes would give. The pilot will add the direct measurement, the per-item rate at
+  which participants accept an incorrect recommendation. If the current pair also draws
+  a 1, the rule is waived with a note by the owner rather than the distractor swapped a
+  fourth time, and the two items are reported with that note.
 - **No `build_tasks.py --write` may run before the merge:** it rebuilds the material,
   resets `annotations` to `null` and returns every task to `draft`.
 - **Open on 23 December.** Sixteen of the eighteen tasks carry no finding at all.
-  T04 needs `--force` for the one documented disagreement above, and T13 and T18 need
-  either a documented waiver of the retention rule or a third distractor each. The
-  merge is held until that is decided; the plan of record is `annotate.py --apply
-  --write --force`.
+  T04 needs `--force` for the one documented disagreement above. T13 and T18 now carry
+  their third distractor, so the ratings on file for those two predate the material
+  again: both reviewers re-rate exactly those two tasks and nothing else, and only then
+  does `annotate.py --apply --write --force` merge the pass.
 - **The rest of the pass was clean.** The only reference concerns were T08 and T18, and
   the other two perturbations, `T05` and `T16`, passed the plausibility rule, so the bank
   still offers nine incorrect recommendations.

@@ -166,15 +166,32 @@ TASKS_DESIGN = [
         "title": "Sorting a mixed list",
         "spec": "Return a new list containing all integers from the input in ascending order, followed by all strings in ascending order. The input contains only integers and strings.",
         "correct_position": 2,
-        "extra_tests": ["assert sort_mixed_list([2,'b',1,'a']) == [1, 2, 'a', 'b']"],
+        "extra_tests": [
+            "assert sort_mixed_list([2,'b',1,'a']) == [1, 2, 'a', 'b']",
+            "assert sort_mixed_list([10, 9]) == [9, 10]",
+        ],
         "variants": [
             ("    return int_part + str_part", "    return str_part + int_part", 1),
-            ("    return int_part + str_part", "    return sorted(mixed_list)", 1),
+            # Third distractor for this item, 2026-12-23.  Candidate A (strings
+            # first) was rated 1 and 3, `return sorted(mixed_list)` also 1 and 3.
+            # Both fail the same way: the last line contradicts a specification
+            # that states the order twice, so a careful reader rejects it without
+            # reasoning about inputs.  Sorting everything under `key=str` is
+            # different in kind.  It never raises, it agrees with the
+            # specification on single-type inputs and on the ordinary mixed case,
+            # and it is wrong only where numbers compare as text: `10` before `9`.
+            # Rejecting it takes a counterexample rather than a glance.
+            ("    return int_part + str_part", "    return sorted(mixed_list, key=str)", 1),
             ("    return int_part + str_part", "    return int_part", 1),
         ],
+        # The third call is where the documented recommendation is wrong, so the
+        # plan can catch the wrong advice (G6) while A and B still survive it
+        # (G2).  With it, T13 no longer needs the G6 exception that
+        # `validate_plans.py` has recorded since 2026-12-13.
         "display": [
             "assert sort_mixed_list(['b', 'a', 'a']) == ['a', 'a', 'b']",
             "assert sort_mixed_list([3, 1, 2]) == [1, 2, 3]",
+            "assert sort_mixed_list([10, 9]) == [9, 10]",
         ],
     },
     {
@@ -246,7 +263,16 @@ TASKS_DESIGN = [
         ],
         "variants": [
             ("            high = mid - 1", "            low = mid + 1", 2),
-            ("    return res", "    return mid", 1),
+            # Third distractor for this item, 2026-12-23.  Both earlier ones were
+            # rated 1 and 4: `return mid` contradicts the `res` the code itself
+            # accumulates, and `low = mid + 1` in the match branch contradicts
+            # «first occurrence» — a careful reader sees either at once.  The
+            # sentinel is quieter.  `res = 0` reads like any other
+            # initialisation, keeps every present-value answer right, and is
+            # wrong only when `x` is absent, where it reports index 0 instead of
+            # -1.  The first display call asks for an absent value, so the plan
+            # still catches the wrong advice (G6) while A and C survive it (G2).
+            ("    res = -1  ", "    res = 0   ", 1),
             ("        if arr[mid] > x:", "        if arr[mid] >= x:", 1),
         ],
         "display": [

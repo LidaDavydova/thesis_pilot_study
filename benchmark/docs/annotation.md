@@ -87,12 +87,15 @@ verdicts agree at Cohen's kappa 0.889. Both reviewers re-rated the three tasks t
 changed after their first pass, and that cleared every task-check: the files on disk are
 current material. The reviewers are recorded as `r1` and `r2`; the first pass, which
 describes the earlier material, is archived under
-`annotations/archive/annotation_r*_pass1.json`. The merge is still held, for one reason:
-`r1` rated the two replaced distractors 1 again, so `T13` and `T18` fail the retention
-rule above. Until they are waived with a note or replaced again, merge with
-`annotate.py --apply --write --force` — `--force` is also what `T04` needs, for one
-documented disagreement that the hidden label settles, recorded in
-[`../task-audit.md`](../task-audit.md) §8.
+`annotations/archive/annotation_r*_pass1.json`. `T13` and `T18` were then rebuilt a
+second time the same day, each with its third distractor, so the ratings on file for
+those two predate the material again: both reviewers re-rate exactly those two tasks and
+nothing else, and only then is the merge run. It runs with `annotate.py --apply --write
+--force` in any case, because `--force` is also what `T04` needs, for one documented
+disagreement that the hidden label settles, recorded in
+[`../task-audit.md`](../task-audit.md) §8. If `T13` or `T18` draws a rating of 1 a third
+time, the owner waives the rule with a note rather than the distractor replaced again,
+and the item is reported with that note.
 
 Run `build_tasks.py --write` **before** annotating: it recreates the task files
 from scratch, resets annotations to `null`, and returns every task to `draft`.

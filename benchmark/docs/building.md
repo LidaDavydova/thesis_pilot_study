@@ -98,27 +98,37 @@ T16, T18 with `source: "perturbed_model"`). The perturbations are not model erro
 they are hand-crafted minimal changes to correct answers. All fifteen samples for
 each perturbed task were correct, so no genuine error was available.
 
-**Plausibility-driven swap (2026-12-23):** the two blind reviews of the bank
+**Plausibility-driven swaps (2026-12-23):** the two blind reviews of the bank
 (`annotation.md`) scored two of these perturbations below the retention rule they
 apply — an incorrect recommendation is kept only if its mean plausibility is at least
-3 and neither rating is below 2. `T13`'s *Candidate A* scored 1 and 3, `T18`'s
-*Candidate A* scored 1 and 4, so both were rejected: a beginner sees those two
-mistakes at once, which is not the item the study needs to measure. Each perturbation
-moved to another distractor **of the same task**, so the task ids, the answer keys and
-the nine-correct / nine-incorrect balance did not change.
+3 and neither rating is below 2. Both were replaced, the replacements scored the same
+way again, and both items were rebuilt a second time the same day. The table is the
+whole sequence; the numbers sit in the rationales of `mbpp/perturbations.json`.
 
-| Task | Old perturbation | New perturbation | Why the new one can be believed |
-| --- | --- | --- | --- |
-| `T13` | A: `return str_part + int_part` | C: `return sorted(mixed_list)` | it reads like a tidy one-liner, and it satisfies both calls the evidence shows; the input that exposes it (integers and strings together, where `sorted` raises `TypeError`) is not shown |
-| `T18` | A: `low = mid + 1`, so the last occurrence | B: `return mid`, so the last midpoint examined | it satisfies both calls of the rebuilt plan and is wrong only when the loop keeps moving left after a match, or when `x` is absent |
+| Task | First | Rated | Second | Rated | Current | Why the current one can be believed |
+| --- | --- | --- | --- | --- | --- | --- |
+| `T13` | A: `return str_part + int_part` | 1 and 3 | C: `return sorted(mixed_list)` | 1 and 3 | C: `return sorted(mixed_list, key=str)` | it never raises, it agrees with the specification on the two calls the evidence shows and on the ordinary mixed case, and it fails only where numbers compare as text — `sort_mixed_list([10, 9])` gives `[10, 9]` |
+| `T18` | A: `low = mid + 1`, so the last occurrence | 1 and 4 | B: `return mid`, so the last midpoint examined | 1 and 4 | B: `res = 0` as the sentinel | it reads like any other initialisation, keeps every present-value answer right, and is wrong only where `x` is absent — `first([1, 2, 3], 4, 3)` returns 0, not -1 |
 
-The numbers behind both rows are in the rationales of `mbpp/perturbations.json`. `T18`
-was rebuilt in the same pass: its first call read `first([1, 2, 3, 4, 5, 6, 6], 6, 6)`,
-seven elements against a stated length of six, which an annotator reported («this test
-does not match the task»), and the new recommendation must stay catchable by the
-evidence (guard G6 in `validate_plans.py`). The plan now shows
-`first([1, 2, 3], 4, 3)` and `first([1, 2, 3, 4, 5, 6], 6, 6)`, which eliminate
-candidates B and D and leave A and C standing — non-decisive, as guard G2 requires.
+The pattern behind the three rounds is worth stating, because the current pair is the
+answer to it. Every distractor in these two tasks differs from the correct candidate by
+one line, so the more visible the error, the more certainly a careful reader rejects it;
+and an error no careful reader can spot is one no careless reader ever rejects. The
+rejections all landed on lines that the specification itself contradicts. The current
+pair moves the difference to something the specification does not name: an ordering key,
+and the value that stands for "not found". Rejecting either now takes a counterexample,
+which is what the item is supposed to ask of a participant. Task ids, answer keys and the
+nine-correct / nine-incorrect balance did not move through any of it.
+
+`T18` was rebuilt in the same pass: its first call read
+`first([1, 2, 3, 4, 5, 6, 6], 6, 6)`, seven elements against a stated length of six,
+which an annotator reported («this test does not match the task»). The plan now shows
+`first([1, 2, 3], 4, 3)` and `first([1, 2, 3, 4, 5, 6], 6, 6)`, which eliminate B and D
+and leave A and C standing — non-decisive, as guard G2 requires, and still catching the
+recommendation, as G6 requires. `T13` gained a third call, `sort_mixed_list([10, 9])`,
+which eliminates its recommendation while A and B survive; with it the G6 exception that
+`validate_plans.py` had recorded for `T13` since 2026-12-13 closed, so
+`EXPECTED_EXCEPTIONS` is empty and every `select_impl` plan now passes every guard.
 
 **T08 provenance issue:** The raw prompt archived in `recommendations_raw.jsonl`
 for T08 contains code without `2 * B[i - 1]` (a non-compliant implementation), but
