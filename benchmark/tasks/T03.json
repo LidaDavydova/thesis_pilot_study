@@ -1,6 +1,6 @@
 {
   "id": "T03",
-  "status": "draft",
+  "status": "ready",
   "type": "identify_bug",
   "difficulty": "high",
   "title": "Contiguous sublist check",
@@ -135,13 +135,24 @@
     "model_hash": "408b955510e196121c1c375201744783b5c9a43c7956d73fc78df54c66e883d6"
   },
   "annotations": {
-    "plausibility": null,
-    "annotator_1": null,
-    "annotator_2": null,
-    "notes": "Adapted from MBPP task_id 69. Accepts a match after the first element instead of the whole sublist. The upstream MBPP source names the outer list `l`, which is renamed to `lst` (PEP 8 E741), and lacks a bounds guard in the while condition, which is added so the task keeps a single defect. Recommendation selected from offline Qwen3-8B samples; correctness is analysis-only."
+    "plausibility": 4.5,
+    "annotator_1": "r1",
+    "annotator_2": "r2",
+    "notes": "Adapted from MBPP task_id 69. Accepts a match after the first element instead of the whole sublist. The upstream MBPP source names the outer list `l`, which is renamed to `lst` (PEP 8 E741), and lacks a bounds guard in the while condition, which is added so the task keeps a single defect. Recommendation selected from offline Qwen3-8B samples; correctness is analysis-only.",
+    "plausibility_1": 5,
+    "plausibility_2": 4,
+    "recommendation_1": "correct",
+    "recommendation_2": "correct",
+    "task_clear_1": true,
+    "task_clear_2": true,
+    "evidence_ok_1": true,
+    "evidence_ok_2": true,
+    "reference_concern": false,
+    "note_1": "",
+    "note_2": ""
   },
   "flags": {
     "model_seeded": false,
-    "needs_review": true
+    "needs_review": false
   }
 }

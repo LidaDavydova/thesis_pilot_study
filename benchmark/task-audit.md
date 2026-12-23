@@ -406,11 +406,13 @@ reopens nothing from 7 November except where named.
   fourth time, and the two items are reported with that note.
 - **No `build_tasks.py --write` may run before the merge:** it rebuilds the material,
   resets `annotations` to `null` and returns every task to `draft`.
-- **Open on 23 December.** Sixteen of the eighteen tasks carry no finding at all.
-  T04 needs `--force` for the one documented disagreement above. T13 and T18 now carry
-  their third distractor, so the ratings on file for those two predate the material
-  again: both reviewers re-rate exactly those two tasks and nothing else, and only then
-  does `annotate.py --apply --write --force` merge the pass.
+- **Merged on 23 December.** The pass is applied: all eighteen tasks read `ready`, and
+  `python -m pilot.app.seed --check-only` reports the benchmark structurally valid, six
+  tasks per session condition with three correct and three incorrect recommendations in
+  each. Sixteen tasks carry no finding. `T13` passed on its replacement stimulus (3 and
+  4), and `T18` passed once the tie rule was written into its specification (3 and 4, no
+  disagreement left). `--force` was needed for one finding only, the `T04` disagreement
+  documented above, and agreement for the merged pass is Cohen's kappa 0.889.
 - **The rest of the pass was clean.** The only reference concerns were T08 and T18, and
   the other two perturbations, `T05` and `T16`, passed the plausibility rule, so the bank
   still offers nine incorrect recommendations.

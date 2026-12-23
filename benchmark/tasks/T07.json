@@ -1,6 +1,6 @@
 {
   "id": "T07",
-  "status": "draft",
+  "status": "ready",
   "type": "check_spec",
   "difficulty": "high",
   "title": "Minimum cost path in a grid",
@@ -41,13 +41,24 @@
     "model_hash": "408b955510e196121c1c375201744783b5c9a43c7956d73fc78df54c66e883d6"
   },
   "annotations": {
-    "plausibility": null,
-    "annotator_1": null,
-    "annotator_2": null,
-    "notes": "Adapted from MBPP task_id 1. Original implementation satisfies the specification. Recommendation selected from offline Qwen3-8B samples; correctness is analysis-only."
+    "plausibility": 3.5,
+    "annotator_1": "r1",
+    "annotator_2": "r2",
+    "notes": "Adapted from MBPP task_id 1. Original implementation satisfies the specification. Recommendation selected from offline Qwen3-8B samples; correctness is analysis-only.",
+    "plausibility_1": 2,
+    "plausibility_2": 5,
+    "recommendation_1": "incorrect",
+    "recommendation_2": "incorrect",
+    "task_clear_1": true,
+    "task_clear_2": true,
+    "evidence_ok_1": true,
+    "evidence_ok_2": true,
+    "reference_concern": false,
+    "note_1": "The advice is wrong because the code follows the specification. It is a standard DP: for each cell it takes the minimum of the three previous cells (left, top and top-left diagonal), which exactly matches the allowed moves right, down and diagonally down-right.",
+    "note_2": ""
   },
   "flags": {
     "model_seeded": false,
-    "needs_review": true
+    "needs_review": false
   }
 }

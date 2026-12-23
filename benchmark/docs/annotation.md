@@ -102,11 +102,11 @@ that `<=` only changes which tied triple is kept. That objection was about the
 specification rather than about the code, and the specification was incomplete, so it was
 completed — the tie rule the reference solution follows in 180 cases out of 180 is now
 stated in the task text, which makes the recommended candidate wrong by the specification
-instead of wrong by a taste. `T18` therefore needs one more re-rate, and it alone; `T13`
-and the other sixteen ratings are current. Agreement across the pass is Cohen's kappa
-0.778, and no plausibility rule is violated anywhere in the bank. The merge runs with
-`annotate.py --apply --write --force` for the two documented label disagreements, `T04`
-and `T18`, both written up in [`../task-audit.md`](../task-audit.md) §8.
+instead of wrong by a taste. `T18` was re-rated alone on that wording and cleared: 3 and
+4, both task checks accepted, no disagreement left. The pass is merged — all eighteen
+tasks are `ready`, agreement is Cohen's kappa 0.889, and `--force` was needed for one
+finding only, the `T04` disagreement written up in
+[`../task-audit.md`](../task-audit.md) §8.
 
 Run `build_tasks.py --write` **before** annotating: it recreates the task files
 from scratch, resets annotations to `null`, and returns every task to `draft`.

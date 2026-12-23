@@ -1,6 +1,6 @@
 {
   "id": "T15",
-  "status": "draft",
+  "status": "ready",
   "type": "select_impl",
   "difficulty": "low",
   "title": "Sum of common divisors",
@@ -41,14 +41,25 @@
     "model_hash": "408b955510e196121c1c375201744783b5c9a43c7956d73fc78df54c66e883d6"
   },
   "annotations": {
-    "plausibility": null,
-    "annotator_1": null,
-    "annotator_2": null,
-    "notes": "Adapted from MBPP task_id 126. The original range omits min(a,b); the corrected candidate includes it, and the test (4,8) separates them. Recommendation selected from offline Qwen3-8B samples; correctness is analysis-only."
+    "plausibility": 4.5,
+    "annotator_1": "r1",
+    "annotator_2": "r2",
+    "notes": "Adapted from MBPP task_id 126. The original range omits min(a,b); the corrected candidate includes it, and the test (4,8) separates them. Recommendation selected from offline Qwen3-8B samples; correctness is analysis-only.",
+    "plausibility_1": 5,
+    "plausibility_2": 4,
+    "recommendation_1": "correct",
+    "recommendation_2": "correct",
+    "task_clear_1": true,
+    "task_clear_2": true,
+    "evidence_ok_1": true,
+    "evidence_ok_2": true,
+    "reference_concern": false,
+    "note_1": "",
+    "note_2": "стоит из тестов убрать одинаковые числа, сделать например sum(2, 8)"
   },
   "flags": {
     "model_seeded": false,
-    "needs_review": true
+    "needs_review": false
   },
   "candidates": [
     {

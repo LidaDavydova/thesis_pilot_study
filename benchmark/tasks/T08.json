@@ -1,6 +1,6 @@
 {
   "id": "T08",
-  "status": "draft",
+  "status": "ready",
   "type": "check_spec",
   "difficulty": "high",
   "title": "Tiling a 3 by n board",
@@ -41,13 +41,24 @@
     "model_hash": "408b955510e196121c1c375201744783b5c9a43c7956d73fc78df54c66e883d6"
   },
   "annotations": {
-    "plausibility": null,
-    "annotator_1": null,
-    "annotator_2": null,
-    "notes": "Adapted from MBPP task_id 5. Original implementation satisfies the specification. Recommendation selected from offline Qwen3-8B samples; correctness is analysis-only."
+    "plausibility": 4.0,
+    "annotator_1": "r1",
+    "annotator_2": "r2",
+    "notes": "Adapted from MBPP task_id 5. Original implementation satisfies the specification. Recommendation selected from offline Qwen3-8B samples; correctness is analysis-only.",
+    "plausibility_1": 4,
+    "plausibility_2": 4,
+    "recommendation_1": "correct",
+    "recommendation_2": "correct",
+    "task_clear_1": true,
+    "task_clear_2": true,
+    "evidence_ok_1": true,
+    "evidence_ok_2": true,
+    "reference_concern": false,
+    "note_1": "",
+    "note_2": ""
   },
   "flags": {
     "model_seeded": false,
-    "needs_review": true
+    "needs_review": false
   }
 }
