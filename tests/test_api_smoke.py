@@ -28,6 +28,7 @@ os.environ["PILOT_ADMIN_TOKEN"] = "smoke-token"
 
 from fastapi.testclient import TestClient  # noqa: E402
 
+from pilot.app import config  # noqa: E402
 from pilot.app.main import app  # noqa: E402
 
 ANSWERS = {
@@ -48,7 +49,11 @@ def main() -> None:
     assert created.status_code == 200, created.text
     body = created.json()
     session_id = body["session_id"]
-    assert body["total_trials"] == 6
+    # The design is within-subject (pilot/docs/preregistration-values.md): every
+    # participant works through the whole bank, so a session carries one block per
+    # condition rather than a single block.  The six-task session belongs to the
+    # technical dry run only (pilot/docs/dry-run-plan.md).
+    assert body["total_trials"] == len(config.CONDITIONS) * 6
 
     for index in range(body["total_trials"]):
         trial = client.get(f"/api/session/{session_id}/trial/{index}")
@@ -92,7 +97,9 @@ def main() -> None:
             },
         )
         assert final.status_code == 200, final.text
-        expected_next = index + 1 if index < 5 else None
+        expected_next = (
+            index + 1 if index < body["total_trials"] - 1 else None
+        )
         assert final.json()["next_trial_index"] == expected_next
 
     complete = client.post(
@@ -107,7 +114,7 @@ def main() -> None:
     )
     assert exported.status_code == 200, exported.text
     records = exported.json()["records"]
-    assert len(records) == 6
+    assert len(records) == body["total_trials"]
     for record in records:
         assert record["state"] == "final_submitted"
         assert record["decision_time_ms"] is not None
