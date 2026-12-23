@@ -83,12 +83,16 @@ task-check question) are listed; `--force` overrides the checks and should
 only be used with a documented note.
 
 **Status of the 2026-12-22/23 pass.** Two complete reviews are on file and their
-verdicts agree at Cohen's kappa 0.889. The merge is held until both annotators re-rate
-`T08`, `T13` and `T18`: those three changed after the pass — a clarified prompt, two
-replaced perturbations and a rebuilt test plan — so their ratings describe material that
-no longer exists. Once they are re-rated, merge with `annotate.py --apply --write
---force`: `--force` is needed because `T04` keeps one documented annotator disagreement
-that the hidden label settles, recorded in [`../task-audit.md`](../task-audit.md) §8.
+verdicts agree at Cohen's kappa 0.889. Both reviewers re-rated the three tasks that
+changed after their first pass, and that cleared every task-check: the files on disk are
+current material. The reviewers are recorded as `r1` and `r2`; the first pass, which
+describes the earlier material, is archived under
+`annotations/archive/annotation_r*_pass1.json`. The merge is still held, for one reason:
+`r1` rated the two replaced distractors 1 again, so `T13` and `T18` fail the retention
+rule above. Until they are waived with a note or replaced again, merge with
+`annotate.py --apply --write --force` — `--force` is also what `T04` needs, for one
+documented disagreement that the hidden label settles, recorded in
+[`../task-audit.md`](../task-audit.md) §8.
 
 Run `build_tasks.py --write` **before** annotating: it recreates the task files
 from scratch, resets annotations to `null`, and returns every task to `draft`.

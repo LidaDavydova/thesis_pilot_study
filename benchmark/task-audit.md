@@ -323,12 +323,21 @@ the ones named here are affected by what changed since.
 Dated note on the first two-annotator pass over the bank, in the manner of §7. It
 reopens nothing from 7 November except where named.
 
-- **The pass happened.** Two annotators, pseudonymous `r1` and `r2`, each
-  completed all 18 tasks in `mbpp/annotator_app.py`. Their state files,
-  `mbpp/annotations/annotation_r1.json` and `annotation_r2.json`, are committed
-  in `f437133`. `annotate.py --apply --dry-run` reports Cohen's kappa of 0.889 between
-  the two verdicts. The merge is **not** applied: four findings block it, and this note
-  is where each is settled.
+- **The pass happened.** Two annotators, coded `r1` and `r2`, each completed all
+  18 tasks in `mbpp/annotator_app.py`. Their state files,
+  `mbpp/annotations/annotation_r1.json` and `annotation_r2.json`, are committed.
+  `annotate.py --apply --dry-run` reports Cohen's kappa of 0.889 between the two
+  verdicts. The merge is **not** applied: four findings block it, and this note is
+  where each is settled.
+- **Anonymised on 23 December.** The reviewers were first recorded under working
+  pseudonyms; both generations of their files now carry only the codes `r1` and `r2`,
+  and nothing in the repository ties a code to a person. The first pass, which rates
+  the material as it stood before the fixes below and holds both notes quoted here, is
+  kept as `mbpp/annotations/archive/annotation_r1_pass1.json` and
+  `annotation_r2_pass1.json`; the live files hold the re-rated second pass. Which code
+  belongs to which reviewer is written down outside the repository. The
+  pre-anonymisation copies still sit in earlier commits, so this note deliberately
+  cites no commit hashes.
 - **T04 — annotator error, label kept.** `r2` called the recommendation correct;
   the hidden label says incorrect. The specification asks for the maximum, over
   substrings, of (zeros − ones). Line 5 adds `1` when the character is `'1'` and `-1`
@@ -356,12 +365,25 @@ reopens nothing from 7 November except where named.
   (guard G6): it now shows `first([1, 2, 3], 4, 3)` and `first([1, 2, 3, 4, 5, 6], 6, 6)`,
   which eliminate B and D and leave A and C standing. `validate_plans.py` reports all
   guards holding, with the known T13 exception.
-- **Three tasks need a second look.** T08, T13 and T18 changed after the reviews, so
-  their ratings are stale in both state files — the entries' `updated` timestamps predate
-  2026-12-23. Both annotators re-rate those three, then `annotate.py --apply --write
-  --force` promotes all 18 to `ready`. No `build_tasks.py --write` may run between the
-  re-rating and the merge: it rebuilds the material, resets `annotations` to `null` and
-  returns every task to `draft`.
+- **The re-rate happened on 23 December**, over exactly the three changed tasks.
+  It cleared every reference concern: `r2` now answers `task_clear: yes` and
+  `evidence_ok: yes` on T08, and `r1` answers `evidence_ok: yes` on T18. Re-saving
+  empties the free-text note, so the notes that quoted the old material survive only
+  in the archived first pass. What the re-rate did **not** clear is plausibility:
+  `r1` again rated both new distractors 1, so T13 sits at mean 2.00 and T18 at 2.50,
+  each with a rating below 2, and both still fail the retention rule.
+- **How the two raters differ.** `r1` uses the whole scale (1 to 5, median 3), `r2`
+  never went below 3 (median 4). Every incorrect recommendation that passes does so at
+  mean exactly 3.0 or above, and the only two 1s in the whole set are the two
+  one-token distractors of T13 and T18. This is a property of the retention rule, not
+  of those two items, and it is still open: see the pending decision below.
+- **No `build_tasks.py --write` may run before the merge:** it rebuilds the material,
+  resets `annotations` to `null` and returns every task to `draft`.
+- **Open on 23 December.** Sixteen of the eighteen tasks carry no finding at all.
+  T04 needs `--force` for the one documented disagreement above, and T13 and T18 need
+  either a documented waiver of the retention rule or a third distractor each. The
+  merge is held until that is decided; the plan of record is `annotate.py --apply
+  --write --force`.
 - **The rest of the pass was clean.** The only reference concerns were T08 and T18, and
   the other two perturbations, `T05` and `T16`, passed the plausibility rule, so the bank
   still offers nine incorrect recommendations.
