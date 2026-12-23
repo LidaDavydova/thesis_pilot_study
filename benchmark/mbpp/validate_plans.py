@@ -33,15 +33,13 @@ SELECTION = HERE / "selection.json"
 # outside this list is an error; anything listed here must still fail, so a
 # fixed task cannot hide behind the exception.
 EXPECTED_EXCEPTIONS: dict[str, set[str]] = {}
-# T13 carried {"G6"} from 2026-12-13 to 2026-12-23.  While its documented
-# recommendation named a candidate that is wrong only on a mixed-type input, no
-# plan could eliminate that candidate and still keep a second candidate
-# standing: any mixed-type call removes the other two distractors with it and
-# leaves the canonical candidate alone, which fails G2.  The candidate named
-# since 2026-12-23 (`sorted(mixed_list, key=str)`) is wrong on
-# `sort_mixed_list([10, 9])`, and that call is in the plan, so the exception
-# closed with the third distractor.  See pilot/benchmark/task-audit.md and
-# mbpp/perturbations.json.
+# T13 carried {"G6"} from 2026-12-13 to 2026-12-23, while it was the mixed-list
+# task and its documented recommendation was a candidate that could only be
+# eliminated by a call that eliminated two other distractors with it, leaving a
+# single survivor and failing G2.  The exception closed on 2026-12-23 with the
+# third distractor, and the task itself was replaced the same day by MBPP 189,
+# whose plan eliminates its recommended candidate while three survive it.  See
+# pilot/benchmark/task-audit.md and mbpp/perturbations.json.
 
 
 def plan_matrix(candidates: list[dict], display: list[str], setup: str) -> dict[str, list[bool]]:

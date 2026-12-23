@@ -98,7 +98,8 @@ T16, T18 with `source: "perturbed_model"`). The perturbations are not model erro
 they are hand-crafted minimal changes to correct answers. All fifteen samples for
 each perturbed task were correct, so no genuine error was available.
 
-**Plausibility-driven swaps (2026-12-23):** the two blind reviews of the bank
+**Plausibility-driven swaps (2026-12-23, superseded the same day by «Replacing both
+remaining slots» below):** the two blind reviews of the bank
 (`annotation.md`) scored two of these perturbations below the retention rule they
 apply — an incorrect recommendation is kept only if its mean plausibility is at least
 3 and neither rating is below 2. Both were replaced, the replacements scored the same
@@ -334,3 +335,46 @@ Validate all task files with:
 ```bash
 python -m pilot.app.seed --check-only
 ```
+
+## Replacing both remaining slots (2026-12-23)
+
+Three distractors on `T13` and three on `T18` were refused by the plausibility rule of
+proposal-v4, the last two by the same rater, each a one-line difference from the correct
+candidate. The reading that fits the evidence is that the fault was in the stimuli rather
+than in the drawings: every distractor offered differed from the correct candidate at a
+point where the specification says the opposite, so a careful reader had only to notice
+the contradiction. Both tasks were therefore replaced by different MBPP problems, kept in
+the same slots — `T13` keeps `low`, `T18` keeps `high`, the identifiers and the
+nine-against-nine balance do not move. MBPP 189 and MBPP 938 were accepted into the pool
+through `review.py` first; MBPP 37 and 195 stay accepted but are no longer used.
+
+A **deceptive distractor** agrees with the reference solution on every visible MBPP test
+and disagrees elsewhere. Rejecting a recommendation that names one needs a constructed
+input: neither a reading of the code nor a check of the calls shown in the evidence
+settles it. The measurement was done with a throwaway script that, for a pool entry,
+builds distractors from single-line operator edits, generates inputs valid by the task's
+own statement — for this pool that means re-filling an integer argument whose tested value
+equals the length of a list argument in the same call, because the pool carries array
+sizes next to arrays — and keeps an edit that passes every visible test while differing
+from the reference on some valid input. Both replacements were chosen from that table, and
+every reference value quoted here came from running the pool's own solution.
+
+- `T13` is MBPP 189, the smallest positive integer missing from an array. Candidate A
+  reads `if arr[i] != 1:` where the correct candidate B reads `if arr[i] == 1:`. A is
+  right on both calls the evidence shows and on 61 of 140 valid probes, and fails whenever
+  `1` occurs while some larger positive integer is missing.
+- `T18` is MBPP 938, the closest triple from three sorted arrays. Candidate A reads
+  `if maximum-minimum <= diff:` where the correct candidate C reads `<`. A is right on the
+  shown calls and on 140 of 180 valid probes: it keeps a later triple that ties the best
+  spread already seen, so it is wrong only where two triples tie. The specification does
+  not say which tie to keep, so rejecting it means arguing for one reading of the
+  statement rather than pointing at an error.
+
+Twenty samples of each at the frozen setting, served by the frozen `llama-server` build
+`45b8962` on the model file whose digest the bank records, answered correctly forty times
+out of forty. Both items therefore keep a documented perturbation rather than a genuine
+error: `mbpp/perturbations.json` names candidate A in each and says what it costs.
+`validate_plans.py` reports every guard passing on both, the recommendation eliminated by
+the displayed calls while three candidates survive them. The `T13` exception carried for
+`G6` since 2026-12-13 is gone, and the comment in `validate_plans.py` now says what
+closed it.

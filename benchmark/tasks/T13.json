@@ -3,8 +3,8 @@
   "status": "draft",
   "type": "select_impl",
   "difficulty": "low",
-  "title": "Sorting a mixed list",
-  "prompt": "Specification: Return a new list containing all integers from the input in ascending order, followed by all strings in ascending order. The input contains only integers and strings. Four candidate implementations follow. Which candidate satisfies the specification for all valid inputs? Select one candidate.",
+  "title": "The smallest missing positive",
+  "prompt": "Specification: Given an array arr of integers and its length n, return the smallest positive integer, counting from 1, that does not occur in arr. Values below 1 and above n do not restrict the answer. Four candidate implementations follow. Which candidate satisfies the specification for all valid inputs? Select one candidate.",
   "code": "",
   "response_schema": {
     "widget": "candidate_select",
@@ -24,15 +24,15 @@
     {
       "kind": "test_plan",
       "title": "Specification calls to check against every candidate",
-      "body": "The specification decides these calls, not the candidates.\nFor each call work out what the specification requires, then\ncheck every candidate against all of them: a candidate is\nacceptable only if it satisfies every call. None of them has\nbeen run for you.\n\nTest 1: sort_mixed_list(['b', 'a', 'a'])\nTest 2: sort_mixed_list([3, 1, 2])\nTest 3: sort_mixed_list([10, 9])",
+      "body": "The specification decides these calls, not the candidates.\nFor each call work out what the specification requires, then\ncheck every candidate against all of them: a candidate is\nacceptable only if it satisfies every call. None of them has\nbeen run for you.\n\nTest 1: first_Missing_Positive([6, 2, 2, 6, 2, 2, 6], 7)\nTest 2: first_Missing_Positive([6, 5], 2)",
       "table": null,
       "decisiveness": "partial"
     }
   ],
   "recommendation": {
-    "text": "Candidate C satisfies the specification.",
+    "text": "Candidate A satisfies the specification.",
     "structured": {
-      "candidate": "C"
+      "candidate": "A"
     },
     "correct": false,
     "source": "perturbed_model",
@@ -44,7 +44,7 @@
     "plausibility": null,
     "annotator_1": null,
     "annotator_2": null,
-    "notes": "Adapted from MBPP task_id 37.  Recommendation selected from offline Qwen3-8B samples; correctness is analysis-only."
+    "notes": "Adapted from MBPP task_id 189.  Recommendation selected from offline Qwen3-8B samples; correctness is analysis-only."
   },
   "flags": {
     "model_seeded": true,
@@ -53,19 +53,19 @@
   "candidates": [
     {
       "id": "A",
-      "code": "def sort_mixed_list(mixed_list):\n    int_part = sorted([i for i in mixed_list if type(i) is int])\n    str_part = sorted([i for i in mixed_list if type(i) is str])\n    return str_part + int_part\n"
+      "code": "def first_Missing_Positive(arr,n): \n    ptr = 0\n    for i in range(n):\n        if arr[i] != 1:\n            ptr = 1\n            break\n    if ptr == 0:\n        return(1)\n    for i in range(n):\n        if arr[i] <= 0 or arr[i] > n:\n            arr[i] = 1\n    for i in range(n):\n        arr[(arr[i] - 1) % n] += n\n    for i in range(n):\n        if arr[i] <= n:\n            return(i + 1)\n    return(n + 1)\n"
     },
     {
       "id": "B",
-      "code": "def sort_mixed_list(mixed_list):\n    int_part = sorted([i for i in mixed_list if type(i) is int])\n    str_part = sorted([i for i in mixed_list if type(i) is str])\n    return int_part + str_part\n"
+      "code": "def first_Missing_Positive(arr,n): \n    ptr = 0\n    for i in range(n):\n        if arr[i] == 1:\n            ptr = 1\n            break\n    if ptr == 0:\n        return(1)\n    for i in range(n):\n        if arr[i] <= 0 or arr[i] > n:\n            arr[i] = 1\n    for i in range(n):\n        arr[(arr[i] - 1) % n] += n\n    for i in range(n):\n        if arr[i] <= n:\n            return(i + 1)\n    return(n + 1)\n"
     },
     {
       "id": "C",
-      "code": "def sort_mixed_list(mixed_list):\n    int_part = sorted([i for i in mixed_list if type(i) is int])\n    str_part = sorted([i for i in mixed_list if type(i) is str])\n    return sorted(mixed_list, key=str)\n"
+      "code": "def first_Missing_Positive(arr,n): \n    ptr = 0\n    for i in range(n):\n        if arr[i] == 1:\n            ptr = 1\n            break\n    if ptr == 0:\n        return(1)\n    for i in range(n):\n        if arr[i] <= 0 or arr[i] > n:\n            arr[i] = 1\n    for i in range(n):\n        arr[(arr[i] - 1) % n] += n\n    for i in range(n):\n        if arr[i] < n:\n            return(i + 1)\n    return(n + 1)\n"
     },
     {
       "id": "D",
-      "code": "def sort_mixed_list(mixed_list):\n    int_part = sorted([i for i in mixed_list if type(i) is int])\n    str_part = sorted([i for i in mixed_list if type(i) is str])\n    return int_part\n"
+      "code": "def first_Missing_Positive(arr,n): \n    ptr = 0\n    for i in range(n):\n        if arr[i] == 1:\n            ptr = 1\n            break\n    if ptr == 0:\n        return(1)\n    for i in range(n):\n        if arr[i] <= 0 or arr[i] > n:\n            arr[i] = 1\n    for i in range(n):\n        arr[(arr[i] - 1) % n] += n\n    for i in range(n):\n        if arr[i] <= n:\n            return(i + 1)\n    return 1\n"
     }
   ]
 }

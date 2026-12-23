@@ -162,36 +162,43 @@ TASKS_DESIGN = [
         "extra_tests": ['assert is_valid_parenthese("(") == False'],
     },
     {
-        "id": "T13", "mbpp_id": 37, "type": "select_impl", "difficulty": "low",
-        "title": "Sorting a mixed list",
-        "spec": "Return a new list containing all integers from the input in ascending order, followed by all strings in ascending order. The input contains only integers and strings.",
+        "id": "T13", "mbpp_id": 189, "type": "select_impl", "difficulty": "low",
+        "title": "The smallest missing positive",
+        "spec": "Given an array arr of integers and its length n, return the smallest positive integer, counting from 1, that does not occur in arr. Values below 1 and above n do not restrict the answer.",
         "correct_position": 2,
-        "extra_tests": [
-            "assert sort_mixed_list([2,'b',1,'a']) == [1, 2, 'a', 'b']",
-            "assert sort_mixed_list([10, 9]) == [9, 10]",
+        # Rebuilt 2026-12-23.  MBPP 37 («Sorting a mixed list») lost three
+        # distractors in one day to the plausibility rule of proposal-v4: every
+        # one-line edit there contradicts a specification that states the order
+        # twice, so a careful reader rejects the named candidate without
+        # reasoning about inputs.  MBPP 189 was chosen by measurement, not by
+        # taste: `/tmp/opencode/design-support.py` reports, for the precheck
+        # edit below, zero visible failures and 79 divergences out of 140
+        # validly-shaped probes.  The distractor agrees with the specification on
+        # every input the visible tests exercise and disagrees only where 1 is
+        # absent, so rejecting the advice that names it takes an input, not a
+        # glance.
+        "tests": [
+            "assert first_Missing_Positive([1,2,3,-1,5],5) == 4",
+            "assert first_Missing_Positive([0,-1,-2,1,5,8],6) == 2",
+            "assert first_Missing_Positive([0,1,2,5,-8],5) == 3",
+            # Kills candidate A, which skips the «1 is absent» answer.
+            "assert first_Missing_Positive([6, 5], 2) == 1",
+            # Kills candidate C (``arr[i] < n`` treats n itself as absent).
+            "assert first_Missing_Positive([1, 0, 2, 7, 5, 0, 3], 7) == 4",
+            # Kills candidate D, which answers 1 where the answer is n + 1.
+            "assert first_Missing_Positive([1, 2], 2) == 3",
         ],
         "variants": [
-            ("    return int_part + str_part", "    return str_part + int_part", 1),
-            # Third distractor for this item, 2026-12-23.  Candidate A (strings
-            # first) was rated 1 and 3, `return sorted(mixed_list)` also 1 and 3.
-            # Both fail the same way: the last line contradicts a specification
-            # that states the order twice, so a careful reader rejects it without
-            # reasoning about inputs.  Sorting everything under `key=str` is
-            # different in kind.  It never raises, it agrees with the
-            # specification on single-type inputs and on the ordinary mixed case,
-            # and it is wrong only where numbers compare as text: `10` before `9`.
-            # Rejecting it takes a counterexample rather than a glance.
-            ("    return int_part + str_part", "    return sorted(mixed_list, key=str)", 1),
-            ("    return int_part + str_part", "    return int_part", 1),
+            ("        if arr[i] == 1:", "        if arr[i] != 1:", 1),
+            ("        if arr[i] <= n:", "        if arr[i] < n:", 1),
+            ("    return(n + 1)", "    return 1", 1),
         ],
-        # The third call is where the documented recommendation is wrong, so the
-        # plan can catch the wrong advice (G6) while A and B still survive it
-        # (G2).  With it, T13 no longer needs the G6 exception that
-        # `validate_plans.py` has recorded since 2026-12-13.
+        # Both calls are arrays without a 1, where the specification answers 1.
+        # They eliminate candidate A (G6) while candidates C and D survive them,
+        # so the plan still leaves three candidates standing (G2).
         "display": [
-            "assert sort_mixed_list(['b', 'a', 'a']) == ['a', 'a', 'b']",
-            "assert sort_mixed_list([3, 1, 2]) == [1, 2, 3]",
-            "assert sort_mixed_list([10, 9]) == [9, 10]",
+            "assert first_Missing_Positive([6, 2, 2, 6, 2, 2, 6], 7) == 1",
+            "assert first_Missing_Positive([6, 5], 2) == 1",
         ],
     },
     {
@@ -251,43 +258,41 @@ TASKS_DESIGN = [
         ],
     },
     {
-        "id": "T18", "mbpp_id": 195, "type": "select_impl", "difficulty": "high",
-        "title": "First occurrence in a sorted array",
-        "spec": "Given a sorted array arr of length n and a value x, return the index of the first occurrence of x, or -1 if x is absent.",
+        "id": "T18", "mbpp_id": 938, "type": "select_impl", "difficulty": "high",
+        "title": "Closest triple from three sorted arrays",
+        "spec": "Given three arrays sorted in non-decreasing order, with lengths p, q and r, take one element from each array and return the triple for which the largest element minus the smallest element is as small as possible.",
         "correct_position": 3,
+        # Rebuilt 2026-12-23 for the same reason as T13: MBPP 195 was a
+        # binary-search skeleton in which every one-line difference is visible
+        # from the code.  MBPP 938 was chosen by measurement — the tie-break edit
+        # below passes all three visible tests and diverges on 40 of 180
+        # valid-by-construction probes (three sorted arrays with the sizes the
+        # call states), and the second edit on 9 of 180.  The recommended
+        # candidate is wrong only where two windows tie, which no reading of the
+        # code settles; it takes an input to show.
         "tests": [
-            "assert first([1,2,3,4,5,6],6,6) == 5",
-            "assert first([1,1,1,2,3],1,5) == 0",
-            "assert first([1,2,3],1,3) == 0",
-            "assert first([1,2,3],4,3) == -1",
+            "assert find_closet([1, 4, 10],[2, 15, 20],[10, 12],3,3,2) == (10, 15, 10)",
+            "assert find_closet([20, 24, 100],[2, 19, 22, 79, 800],[10, 12, 23, 24, 119],3,5,5) == (24, 22, 23)",
+            "assert find_closet([2, 5, 11],[3, 16, 21],[11, 13],3,3,2) == (11, 16, 11)",
+            # Kills candidate A, the tie-break edit: three windows tie at 7 here
+            # and the first of them is the answer.
+            "assert find_closet([1, 8, 10, 11, 13], [1], [8, 10], 5, 1, 2) == (1, 1, 8)",
+            # Kills candidate B, the early break on a spread of 1.
+            "assert find_closet([1, 2, 6, 7, 8], [2, 6, 7, 8, 10], [3, 8], 5, 5, 2) == (8, 8, 8)",
         ],
         "variants": [
-            ("            high = mid - 1", "            low = mid + 1", 2),
-            # Third distractor for this item, 2026-12-23.  Both earlier ones were
-            # rated 1 and 4: `return mid` contradicts the `res` the code itself
-            # accumulates, and `low = mid + 1` in the match branch contradicts
-            # «first occurrence» — a careful reader sees either at once.  The
-            # sentinel is quieter.  `res = 0` reads like any other
-            # initialisation, keeps every present-value answer right, and is
-            # wrong only when `x` is absent, where it reports index 0 instead of
-            # -1.  The first display call asks for an absent value, so the plan
-            # still catches the wrong advice (G6) while A and C survive it (G2).
-            ("    res = -1  ", "    res = 0   ", 1),
-            ("        if arr[mid] > x:", "        if arr[mid] >= x:", 1),
+            ("        if maximum-minimum < diff:", "        if maximum-minimum <= diff:", 1),
+            ("        if diff == 0:", "        if diff == 1:", 1),
+            ("        if A[i] == minimum:", "        if A[i] == maximum:", 1),
         ],
+        # The first call has three windows tied at a spread of 7, which is where
+        # candidate A goes wrong; the second eliminates nobody that matters and
+        # keeps the plan honest.  Both are passed by the canonical candidate and
+        # by candidates B and D, so the plan can catch the wrong advice (G6)
+        # while three candidates still stand (G2).
         "display": [
-            # Rewritten 2026-12-23 after the two blind reviews.  The old first
-            # call read `[1, 2, 3, 4, 5, 6, 6]` with `n = 6`, so the literal had
-            # seven elements while the specification says `n` is the length of
-            # the array — an annotator reported the contradiction («this test
-            # does not match the task»).  The plan was then rebuilt around the
-            # new documented recommendation (candidate B): these two calls
-            # eliminate it, while candidates A and C survive, so the plan stays
-            # non-decisive (G2) and can still catch the wrong advice (G6).  The
-            # first call asks for an absent value, the second for a value that
-            # is only the last element; both agree with the specification.
-            "assert first([1, 2, 3], 4, 3) == -1",
-            "assert first([1, 2, 3, 4, 5, 6], 6, 6) == 5",
+            "assert find_closet([1, 8, 10, 11, 13], [1], [8, 10], 5, 1, 2) == (1, 1, 8)",
+            "assert find_closet([0, 2, 10, 11, 12], [1, 2, 5, 13], [1, 4, 12], 5, 4, 3) == (0, 1, 1)",
         ],
         # The candidate X16 (MBPP 6, 20/20 genuine errors) was adopted here on
         # 2026-12-14 and reverted the same day: MBPP 6 already underlies

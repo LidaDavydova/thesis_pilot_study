@@ -87,9 +87,10 @@ verdicts agree at Cohen's kappa 0.889. Both reviewers re-rated the three tasks t
 changed after their first pass, and that cleared every task-check: the files on disk are
 current material. The reviewers are recorded as `r1` and `r2`; the first pass, which
 describes the earlier material, is archived under
-`annotations/archive/annotation_r*_pass1.json`. `T13` and `T18` were then rebuilt a
-second time the same day, each with its third distractor, so the ratings on file for
-those two predate the material again: both reviewers re-rate exactly those two tasks and
+`annotations/archive/annotation_r*_pass1.json`. `T13` and `T18` were then replaced outright
+the same day, each by a different MBPP problem whose wrong recommendation cannot be
+refuted by reading the code or the evidence, so the ratings on file for those two
+describe tasks that no longer exist: both reviewers re-rate exactly those two tasks and
 nothing else, and only then is the merge run. It runs with `annotate.py --apply --write
 --force` in any case, because `--force` is also what `T04` needs, for one documented
 disagreement that the hidden label settles, recorded in

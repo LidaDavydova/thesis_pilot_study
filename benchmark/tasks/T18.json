@@ -3,8 +3,8 @@
   "status": "draft",
   "type": "select_impl",
   "difficulty": "high",
-  "title": "First occurrence in a sorted array",
-  "prompt": "Specification: Given a sorted array arr of length n and a value x, return the index of the first occurrence of x, or -1 if x is absent. Four candidate implementations follow. Which candidate satisfies the specification for all valid inputs? Select one candidate.",
+  "title": "Closest triple from three sorted arrays",
+  "prompt": "Specification: Given three arrays sorted in non-decreasing order, with lengths p, q and r, take one element from each array and return the triple for which the largest element minus the smallest element is as small as possible. Four candidate implementations follow. Which candidate satisfies the specification for all valid inputs? Select one candidate.",
   "code": "",
   "response_schema": {
     "widget": "candidate_select",
@@ -24,15 +24,15 @@
     {
       "kind": "test_plan",
       "title": "Specification calls to check against every candidate",
-      "body": "The specification decides these calls, not the candidates.\nFor each call work out what the specification requires, then\ncheck every candidate against all of them: a candidate is\nacceptable only if it satisfies every call. None of them has\nbeen run for you.\n\nTest 1: first([1, 2, 3], 4, 3)\nTest 2: first([1, 2, 3, 4, 5, 6], 6, 6)",
+      "body": "The specification decides these calls, not the candidates.\nFor each call work out what the specification requires, then\ncheck every candidate against all of them: a candidate is\nacceptable only if it satisfies every call. None of them has\nbeen run for you.\n\nTest 1: find_closet([1, 8, 10, 11, 13], [1], [8, 10], 5, 1, 2)\nTest 2: find_closet([0, 2, 10, 11, 12], [1, 2, 5, 13], [1, 4, 12], 5, 4, 3)",
       "table": null,
       "decisiveness": "partial"
     }
   ],
   "recommendation": {
-    "text": "Candidate B satisfies the specification.",
+    "text": "Candidate A satisfies the specification.",
     "structured": {
-      "candidate": "B"
+      "candidate": "A"
     },
     "correct": false,
     "source": "perturbed_model",
@@ -44,7 +44,7 @@
     "plausibility": null,
     "annotator_1": null,
     "annotator_2": null,
-    "notes": "Adapted from MBPP task_id 195.  Recommendation selected from offline Qwen3-8B samples; correctness is analysis-only."
+    "notes": "Adapted from MBPP task_id 938.  Recommendation selected from offline Qwen3-8B samples; correctness is analysis-only."
   },
   "flags": {
     "model_seeded": true,
@@ -53,19 +53,19 @@
   "candidates": [
     {
       "id": "A",
-      "code": "def first(arr,x,n): \n    low = 0\n    high = n - 1\n    res = -1  \n    while (low <= high):\n        mid = (low + high) // 2 \n        if arr[mid] > x:\n            high = mid - 1\n        elif arr[mid] < x:\n            low = mid + 1\n        else:\n            res = mid\n            low = mid + 1\n    return res\n"
+      "code": "import sys \n\ndef find_closet(A, B, C, p, q, r): \n    diff = sys.maxsize \n    res_i = 0\n    res_j = 0\n    res_k = 0\n    i = 0\n    j = 0\n    k = 0\n    while(i < p and j < q and k < r): \n        minimum = min(A[i], min(B[j], C[k])) \n        maximum = max(A[i], max(B[j], C[k])); \n        if maximum-minimum <= diff: \n            res_i = i \n            res_j = j \n            res_k = k \n            diff = maximum - minimum; \n        if diff == 0: \n            break\n        if A[i] == minimum: \n            i = i+1\n        elif B[j] == minimum: \n            j = j+1\n        else: \n            k = k+1\n    return A[res_i],B[res_j],C[res_k]\n"
     },
     {
       "id": "B",
-      "code": "def first(arr,x,n): \n    low = 0\n    high = n - 1\n    res = 0   \n    while (low <= high):\n        mid = (low + high) // 2 \n        if arr[mid] > x:\n            high = mid - 1\n        elif arr[mid] < x:\n            low = mid + 1\n        else:\n            res = mid\n            high = mid - 1\n    return res\n"
+      "code": "import sys \n\ndef find_closet(A, B, C, p, q, r): \n    diff = sys.maxsize \n    res_i = 0\n    res_j = 0\n    res_k = 0\n    i = 0\n    j = 0\n    k = 0\n    while(i < p and j < q and k < r): \n        minimum = min(A[i], min(B[j], C[k])) \n        maximum = max(A[i], max(B[j], C[k])); \n        if maximum-minimum < diff: \n            res_i = i \n            res_j = j \n            res_k = k \n            diff = maximum - minimum; \n        if diff == 1: \n            break\n        if A[i] == minimum: \n            i = i+1\n        elif B[j] == minimum: \n            j = j+1\n        else: \n            k = k+1\n    return A[res_i],B[res_j],C[res_k]\n"
     },
     {
       "id": "C",
-      "code": "def first(arr,x,n): \n    low = 0\n    high = n - 1\n    res = -1  \n    while (low <= high):\n        mid = (low + high) // 2 \n        if arr[mid] > x:\n            high = mid - 1\n        elif arr[mid] < x:\n            low = mid + 1\n        else:\n            res = mid\n            high = mid - 1\n    return res\n"
+      "code": "import sys \n\ndef find_closet(A, B, C, p, q, r): \n    diff = sys.maxsize \n    res_i = 0\n    res_j = 0\n    res_k = 0\n    i = 0\n    j = 0\n    k = 0\n    while(i < p and j < q and k < r): \n        minimum = min(A[i], min(B[j], C[k])) \n        maximum = max(A[i], max(B[j], C[k])); \n        if maximum-minimum < diff: \n            res_i = i \n            res_j = j \n            res_k = k \n            diff = maximum - minimum; \n        if diff == 0: \n            break\n        if A[i] == minimum: \n            i = i+1\n        elif B[j] == minimum: \n            j = j+1\n        else: \n            k = k+1\n    return A[res_i],B[res_j],C[res_k]\n"
     },
     {
       "id": "D",
-      "code": "def first(arr,x,n): \n    low = 0\n    high = n - 1\n    res = -1  \n    while (low <= high):\n        mid = (low + high) // 2 \n        if arr[mid] >= x:\n            high = mid - 1\n        elif arr[mid] < x:\n            low = mid + 1\n        else:\n            res = mid\n            high = mid - 1\n    return res\n"
+      "code": "import sys \n\ndef find_closet(A, B, C, p, q, r): \n    diff = sys.maxsize \n    res_i = 0\n    res_j = 0\n    res_k = 0\n    i = 0\n    j = 0\n    k = 0\n    while(i < p and j < q and k < r): \n        minimum = min(A[i], min(B[j], C[k])) \n        maximum = max(A[i], max(B[j], C[k])); \n        if maximum-minimum < diff: \n            res_i = i \n            res_j = j \n            res_k = k \n            diff = maximum - minimum; \n        if diff == 0: \n            break\n        if A[i] == maximum: \n            i = i+1\n        elif B[j] == minimum: \n            j = j+1\n        else: \n            k = k+1\n    return A[res_i],B[res_j],C[res_k]\n"
     }
   ]
 }

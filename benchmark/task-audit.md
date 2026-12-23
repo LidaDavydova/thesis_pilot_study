@@ -414,3 +414,19 @@ reopens nothing from 7 November except where named.
 - **The rest of the pass was clean.** The only reference concerns were T08 and T18, and
   the other two perturbations, `T05` and `T16`, passed the plausibility rule, so the bank
   still offers nine incorrect recommendations.
+- **Both slots were replaced the same day (2026-12-23).** Three distractors on `T13` and
+  three on `T18` drew the same verdicts, the last two from `r1` at a one-line difference,
+  which is what a rule that quotes two raters and lets either veto produces. The
+  conclusion recorded here is that the stimuli, not the drawings, were at fault: each
+  distractor differed from the correct candidate where the specification says the
+  opposite. `T13` is now MBPP 189, the smallest positive integer missing from an array,
+  and `T18` is now MBPP 938, the closest triple from three sorted arrays; both keep their
+  slot and difficulty, and their recommended candidate is wrong only on inputs the shown
+  evidence does not contain. Twenty samples of each at the frozen setting were all
+  correct, so both remain documented perturbations. The `G6` exception `T13` had carried
+  since 13 December closed with the third distractor and the comment in
+  `validate_plans.py` records the sequence. The measurement, the pool acceptance and the
+  guard results are written up in `docs/building.md`.
+- **What that means for the pass on file.** The ratings for `T13` and `T18` describe
+  stimuli that no longer exist, so both reviewers re-rate exactly those two tasks before
+  the merge; the other sixteen ratings are current and none of them carries a finding.

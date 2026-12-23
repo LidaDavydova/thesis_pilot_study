@@ -79,7 +79,7 @@
     },
     "T13": {
       "answer": {
-        "candidate": "C"
+        "candidate": "A"
       },
       "correct": false,
       "kind": "incorrect"
@@ -107,7 +107,7 @@
     },
     "T18": {
       "answer": {
-        "candidate": "B"
+        "candidate": "A"
       },
       "correct": false,
       "kind": "incorrect"
