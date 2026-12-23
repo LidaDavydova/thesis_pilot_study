@@ -24,15 +24,15 @@
     {
       "kind": "test_plan",
       "title": "Specification calls to check against every candidate",
-      "body": "The specification decides these calls, not the candidates.\nFor each call work out what the specification requires, then\ncheck every candidate against all of them: a candidate is\nacceptable only if it satisfies every call. None of them has\nbeen run for you.\n\nTest 1: first([1, 2, 3, 4, 5, 6, 6], 6, 6)\nTest 2: first([1, 1, 1, 2, 3], 1, 5)",
+      "body": "The specification decides these calls, not the candidates.\nFor each call work out what the specification requires, then\ncheck every candidate against all of them: a candidate is\nacceptable only if it satisfies every call. None of them has\nbeen run for you.\n\nTest 1: first([1, 2, 3], 4, 3)\nTest 2: first([1, 2, 3, 4, 5, 6], 6, 6)",
       "table": null,
       "decisiveness": "partial"
     }
   ],
   "recommendation": {
-    "text": "Candidate A satisfies the specification.",
+    "text": "Candidate B satisfies the specification.",
     "structured": {
-      "candidate": "A"
+      "candidate": "B"
     },
     "correct": false,
     "source": "perturbed_model",

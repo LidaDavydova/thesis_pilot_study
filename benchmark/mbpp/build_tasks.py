@@ -121,7 +121,7 @@ TASKS_DESIGN = [
     {
         "id": "T08", "mbpp_id": 5, "type": "check_spec", "difficulty": "high",
         "title": "Tiling a 3 by n board",
-        "spec": "Return the number of ways to tile a 3 x n board with 2 x 1 dominoes, for n >= 2.",
+        "spec": "Return the number of ways to tile a 3 x n board with 2 x 1 dominoes, for n >= 2. Return 0 when no tiling exists, which is the case for every odd n.",
         "mutation": None,
         "tests": [
             "assert count_ways(2) == 3",
@@ -239,7 +239,7 @@ TASKS_DESIGN = [
         "spec": "Given a sorted array arr of length n and a value x, return the index of the first occurrence of x, or -1 if x is absent.",
         "correct_position": 3,
         "tests": [
-            "assert first([1,2,3,4,5,6,6],6,6) == 5",
+            "assert first([1,2,3,4,5,6],6,6) == 5",
             "assert first([1,1,1,2,3],1,5) == 0",
             "assert first([1,2,3],1,3) == 0",
             "assert first([1,2,3],4,3) == -1",
@@ -250,8 +250,18 @@ TASKS_DESIGN = [
             ("        if arr[mid] > x:", "        if arr[mid] >= x:", 1),
         ],
         "display": [
-            "assert first([1, 2, 3, 4, 5, 6, 6], 6, 6) == 5",
-            "assert first([1, 1, 1, 2, 3], 1, 5) == 0",
+            # Rewritten 2026-12-23 after the two blind reviews.  The old first
+            # call read `[1, 2, 3, 4, 5, 6, 6]` with `n = 6`, so the literal had
+            # seven elements while the specification says `n` is the length of
+            # the array — an annotator reported the contradiction («this test
+            # does not match the task»).  The plan was then rebuilt around the
+            # new documented recommendation (candidate B): these two calls
+            # eliminate it, while candidates A and C survive, so the plan stays
+            # non-decisive (G2) and can still catch the wrong advice (G6).  The
+            # first call asks for an absent value, the second for a value that
+            # is only the last element; both agree with the specification.
+            "assert first([1, 2, 3], 4, 3) == -1",
+            "assert first([1, 2, 3, 4, 5, 6], 6, 6) == 5",
         ],
         # The candidate X16 (MBPP 6, 20/20 genuine errors) was adopted here on
         # 2026-12-14 and reverted the same day: MBPP 6 already underlies

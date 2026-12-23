@@ -36,9 +36,12 @@ EXPECTED_EXCEPTIONS = {
     # Distractor A (`str_part + int_part`) fails exactly the mixed-type calls,
     # and every mixed-type call also fails C (`sorted` raises TypeError on a
     # mixed list) and D (it drops the strings).  A single-type call eliminates
-    # at most D.  So no plan for T13 can eliminate the wrong recommendation A
-    # and keep a second candidate standing.  Replacing a distractor would fix
-    # it and was declined (owner decision, 2026-12-13): T13 stays as built.
+    # at most D.  So no plan for T13 can eliminate a wrong recommendation that
+    # names A or C and keep a second candidate standing.  The frozen
+    # recommendation has named C since 2026-12-23, when the blind reviews scored
+    # A below the plausibility rule (see perturbations.json); C inherits the
+    # same structural limit.  Replacing a distractor would fix it and was
+    # declined (owner decision, 2026-12-13): T13 stays as built.
     # See pilot/benchmark/task-audit.md.
     "T13": {"G6"},
 }

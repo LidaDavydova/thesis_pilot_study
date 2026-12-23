@@ -30,9 +30,9 @@
     }
   ],
   "recommendation": {
-    "text": "Candidate A satisfies the specification.",
+    "text": "Candidate C satisfies the specification.",
     "structured": {
-      "candidate": "A"
+      "candidate": "C"
     },
     "correct": false,
     "source": "perturbed_model",

@@ -4,16 +4,16 @@
     "rationale": "All fifteen samples chose the correct line 4 (the loop header). Moved the line to the adjacent faulty statement (line 5) to obtain a plausible incorrect recommendation."
   },
   "T13": {
-    "structured": {"candidate": "A"},
-    "rationale": "All fifteen samples chose the correct candidate B. Candidate A is a plausible ordering mistake (strings before integers) and is the documented minimal perturbation."
+    "structured": {"candidate": "C"},
+    "rationale": "All fifteen samples chose the correct candidate B. Candidate A was the original minimal perturbation, but the two blind reviews of 2026-12-22/23 scored it plausibility 1 and 3 (mean 2.00), which the proposal-v4 retention rule rejects (mean plausibility >= 3 and no rating below 2): reading `return str_part + int_part`, a novice sees the reversal at once. Moved on 2026-12-23 to candidate C, `return sorted(mixed_list)`. It satisfies both calls the evidence shows, fails only on a mixed input, where sorting raises TypeError, and it reads like a tidy one-liner, so a beginner can believe it."
   },
   "T16": {
     "structured": {"candidate": "A"},
     "rationale": "All fifteen samples chose the correct candidate D. Candidate A uses y - 2 instead of y - 1 and is the documented minimal perturbation."
   },
   "T18": {
-    "structured": {"candidate": "A"},
-    "rationale": "All fifteen samples chose the correct candidate C. Candidate A returns the last occurrence instead of the first and is the documented minimal perturbation."
+    "structured": {"candidate": "B"},
+    "rationale": "All fifteen samples chose the correct candidate C. Candidate A returns the last occurrence instead of the first, but the two blind reviews of 2026-12-22/23 scored it plausibility 1 and 4 (mean 2.50), which the proposal-v4 retention rule rejects, and the second displayed call eliminates it at once (`first([1, 1, 1, 2, 3], 1, 5)` returns 2, not 0). Moved on 2026-12-23 to candidate B, which returns `mid` instead of `res`. It satisfies both displayed calls, yet it is wrong whenever the loop keeps moving left after recording a match or when x is absent: `first([1, 2, 3, 3, 4], 3, 5)` returns 1 rather than 2, and `first([1, 2, 3], 4, 3)` returns 2 rather than -1. A beginner who has just learned this bisect-and-remember pattern can believe it."
   },
   "_provenance_issues": {
     "T08": {

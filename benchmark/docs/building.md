@@ -98,6 +98,28 @@ T16, T18 with `source: "perturbed_model"`). The perturbations are not model erro
 they are hand-crafted minimal changes to correct answers. All fifteen samples for
 each perturbed task were correct, so no genuine error was available.
 
+**Plausibility-driven swap (2026-12-23):** the two blind reviews of the bank
+(`annotation.md`) scored two of these perturbations below the retention rule they
+apply — an incorrect recommendation is kept only if its mean plausibility is at least
+3 and neither rating is below 2. `T13`'s *Candidate A* scored 1 and 3, `T18`'s
+*Candidate A* scored 1 and 4, so both were rejected: a beginner sees those two
+mistakes at once, which is not the item the study needs to measure. Each perturbation
+moved to another distractor **of the same task**, so the task ids, the answer keys and
+the nine-correct / nine-incorrect balance did not change.
+
+| Task | Old perturbation | New perturbation | Why the new one can be believed |
+| --- | --- | --- | --- |
+| `T13` | A: `return str_part + int_part` | C: `return sorted(mixed_list)` | it reads like a tidy one-liner, and it satisfies both calls the evidence shows; the input that exposes it (integers and strings together, where `sorted` raises `TypeError`) is not shown |
+| `T18` | A: `low = mid + 1`, so the last occurrence | B: `return mid`, so the last midpoint examined | it satisfies both calls of the rebuilt plan and is wrong only when the loop keeps moving left after a match, or when `x` is absent |
+
+The numbers behind both rows are in the rationales of `mbpp/perturbations.json`. `T18`
+was rebuilt in the same pass: its first call read `first([1, 2, 3, 4, 5, 6, 6], 6, 6)`,
+seven elements against a stated length of six, which an annotator reported («this test
+does not match the task»), and the new recommendation must stay catchable by the
+evidence (guard G6 in `validate_plans.py`). The plan now shows
+`first([1, 2, 3], 4, 3)` and `first([1, 2, 3, 4, 5, 6], 6, 6)`, which eliminate
+candidates B and D and leave A and C standing — non-decisive, as guard G2 requires.
+
 **T08 provenance issue:** The raw prompt archived in `recommendations_raw.jsonl`
 for T08 contains code without `2 * B[i - 1]` (a non-compliant implementation), but
 the current `tasks/T08.json` has code with `2 * B[i - 1]` (compliant). The model's

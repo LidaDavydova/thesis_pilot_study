@@ -317,3 +317,51 @@ the ones named here are affected by what changed since.
   `recommendation.structured` is what the model returned.
 - The §6 fix list still applies, now to all 18 tasks, except the T13 evidence
   row: closed 2026-12-13, its residual `G6` failure is an accepted exception.
+
+## 8. Addendum: the two blind reviews of 2026-12-22/23
+
+Dated note on the first two-annotator pass over the bank, in the manner of §7. It
+reopens nothing from 7 November except where named.
+
+- **The pass happened.** Two annotators, pseudonymous `r1` and `r2`, each
+  completed all 18 tasks in `mbpp/annotator_app.py`. Their state files,
+  `mbpp/annotations/annotation_r1.json` and `annotation_r2.json`, are committed
+  in `f437133`. `annotate.py --apply --dry-run` reports Cohen's kappa of 0.889 between
+  the two verdicts. The merge is **not** applied: four findings block it, and this note
+  is where each is settled.
+- **T04 — annotator error, label kept.** `r2` called the recommendation correct;
+  the hidden label says incorrect. The specification asks for the maximum, over
+  substrings, of (zeros − ones). Line 5 adds `1` when the character is `'1'` and `-1`
+  otherwise, so the sign is inverted, and the faulty statement begins at line 5 — which
+  is what `canonical` records and what `r1` wrote in a note («The bug is on line 5, not
+  line 6.»). The label stands. The merge will need `--force`, and this bullet is the
+  documented note the tool asks for.
+- **T08 — the prompt was ambiguous; fixed.** `r2` answered `task_clear: no` and
+  asked why `count_ways(3)` returns 0. The specification never said what happens when
+  no tiling exists, which is every odd `n`. `build_tasks.py` now says so: "Return 0 when
+  no tiling exists, which is the case for every odd n." The implementation, the
+  `compliant: true` key and the COMPLIANT recommendation are unchanged.
+- **T13 and T18 — the wrong recommendations were not plausible; replaced.** Both are
+  model-seeded perturbations and both failed the retention rule recorded in
+  `docs/annotation.md` (mean plausibility at least 3, no rating below 2): T13's
+  *Candidate A* scored 1 and 3, T18's *Candidate A* scored 1 and 4. A beginner sees both
+  mistakes at once, so neither item would have measured anything. The perturbations
+  moved to other distractors of the same tasks — T13 to C, T18 to B. `docs/building.md`
+  explains the choice and `mbpp/perturbations.json` carries the numbers. Task ids,
+  answer keys and the nine-against-nine balance did not move.
+- **T18 — a second, real defect, in the evidence.** `r1` answered `evidence_ok: no`:
+  the first call of the plan was `first([1, 2, 3, 4, 5, 6, 6], 6, 6)`, seven elements
+  against a stated `n = 6`, while the task says `n` is the length of the array. The plan
+  was rebuilt around the new recommendation, which must stay catchable by the evidence
+  (guard G6): it now shows `first([1, 2, 3], 4, 3)` and `first([1, 2, 3, 4, 5, 6], 6, 6)`,
+  which eliminate B and D and leave A and C standing. `validate_plans.py` reports all
+  guards holding, with the known T13 exception.
+- **Three tasks need a second look.** T08, T13 and T18 changed after the reviews, so
+  their ratings are stale in both state files — the entries' `updated` timestamps predate
+  2026-12-23. Both annotators re-rate those three, then `annotate.py --apply --write
+  --force` promotes all 18 to `ready`. No `build_tasks.py --write` may run between the
+  re-rating and the merge: it rebuilds the material, resets `annotations` to `null` and
+  returns every task to `draft`.
+- **The rest of the pass was clean.** The only reference concerns were T08 and T18, and
+  the other two perturbations, `T05` and `T16`, passed the plausibility rule, so the bank
+  still offers nine incorrect recommendations.
