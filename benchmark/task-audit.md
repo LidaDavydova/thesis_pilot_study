@@ -335,9 +335,10 @@ reopens nothing from 7 November except where named.
   the material as it stood before the fixes below and holds both notes quoted here, is
   kept as `mbpp/annotations/archive/annotation_r1_pass1.json` and
   `annotation_r2_pass1.json`; the live files hold the re-rated second pass. Which code
-  belongs to which reviewer is written down outside the repository. The
-  pre-anonymisation copies still sit in earlier commits, so this note deliberately
-  cites no commit hashes.
+  belongs to which reviewer is written down outside the repository. The history was
+  rewritten on the same day, so the working pseudonyms no longer sit in any commit;
+  commit hashes written before 23 December do not resolve, which is why this section
+  quotes none.
 - **T04 — annotator error, label kept.** `r2` called the recommendation correct;
   the hidden label says incorrect. The specification asks for the maximum, over
   substrings, of (zeros − ones). Line 5 adds `1` when the character is `'1'` and `-1`
