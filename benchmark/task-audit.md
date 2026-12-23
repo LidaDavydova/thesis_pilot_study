@@ -444,7 +444,22 @@ reopens nothing from 7 November except where named.
   the smallest minimum-range triple when triples are compared element by element, in every
   single case, and candidate A breaks that rule in exactly the 40 inputs where it differs.
   The task text now states the rule, so the candidate is wrong by the specification rather
-  than by a preference of the author. `T18` is re-rated once more, and it alone; `T13` and
-  the other sixteen ratings are current. Agreement across the pass is Cohen's kappa 0.778,
-  and no plausibility rule is violated anywhere in the bank. The merge will run with
-  `--force` for the two documented disagreements, this one and `T04`.
+  than by a preference of the author. `T18` was re-rated alone on that wording and cleared: `r1` 3 and `r2` 4, both task
+   checks accepted, no disagreement left. That is the pass that merged; the «Merged on
+   23 December» bullet above records it, agreement kappa 0.889 and `--force` needed for
+   `T04` alone.
+
+ - **Annotation UI usability gate waived (2026-12-23).** `docs/checklist.md` asks that the
+   annotator interface pass a usability test before the two blind reviews, under the rule
+   «any unchecked box is a blocking finding»
+   ([`docs/annotation-usability.md`](docs/annotation-usability.md)). The test was not run,
+   and running it now cannot answer the question the line asks, which is whether the
+   interface is workable well enough to collect a review with it. What is on file instead is
+   the review itself: each reviewer completed 18 of 18 tasks, every task check came back
+   `yes`, and the notes concern task content and never the tool. That is observation after
+   the fact rather than the test, so the checklist line stays unticked with a waiver note
+   beside it and this bullet is the record; the owner made the decision. The gate is about
+   the annotation tool alone — it blocks neither the technical dry run nor the pilot. If the
+   interface is used for another review, run the test first: the bank changed after this one
+   (`T13` and `T18` replaced, `T18`'s statement gained the tie rule), so the tool is being
+   shown material it was not shown here.

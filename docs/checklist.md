@@ -3,9 +3,9 @@
 ## A. Before the technical dry run
 
 - [+] 18-task benchmark drafted (`T14` retired, `T19` added).
-- [ ] `python -m pilot.app.seed --check-only` passes.
-- [ ] `node --check pilot/app/static/experiment.js` passes.
-- [ ] FastAPI smoke test passes.
+- [+] `python -m pilot.app.seed --check-only` passes.
+- [+] `node --check pilot/app/static/experiment.js` passes.
+- [+] FastAPI smoke test passes.
 - [ ] `PILOT_DB=pilot/data/dry-run.db` set for the dry-run server.
 - [ ] Browser and screen ready for think-aloud.
 - [ ] Bug-log table prepared.
@@ -24,7 +24,7 @@
 
 ### C.11 Benchmark
 
-- [ ] 18 tasks exist (`T14` retired, `T19` added); `status: ready` for all.
+- [+] 18 tasks exist (`T14` retired, `T19` added); `status: ready` for all.
 - [ ] Six per type; nine correct and nine incorrect recommendations.
 - [ ] Two tasks per type per condition and one correct and one incorrect each;
       a session splits 6/6/6.
@@ -32,10 +32,18 @@
 - [ ] The annotation UI passed the usability test
       ([`annotation-usability.md`](annotation-usability.md)); the findings log
       has rows and `annotations/usability-*` files are deleted.
-- [ ] Every perturbed recommendation is either replaced by a genuine model
+      Waived 2026-12-23 by the owner, not performed: the two blind reviews of
+      the bank were collected first and the step is written as one that has to
+      pass before them, so it cannot be met afterwards. Neither reviewer
+      raised a task check or a word about the interface in 18 of 18 tasks each,
+      and the notes concern task content only. Recorded as a limitation in
+      [`../benchmark/task-audit.md`](../benchmark/task-audit.md) §8. This step
+      is about the annotation tool and blocks neither the technical dry run nor
+      the pilot; if the annotator UI is used again, run it then.
+- [+] Every perturbed recommendation is either replaced by a genuine model
       error or documented as not replaceable with the frozen model
       (`../benchmark/docs/building.md`).
-- [ ] Incorrect recommendations are plausible.
+- [+] Incorrect recommendations are plausible.
 - [ ] Evidence is consistent with the canonical answer.
 - [ ] Line numbers are 1-based and include `def`.
 - [ ] No task mentions the condition or adaptive rule.
