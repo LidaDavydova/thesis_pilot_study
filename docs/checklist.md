@@ -6,9 +6,10 @@
 - [+] `python -m pilot.app.seed --check-only` passes.
 - [+] `node --check pilot/app/static/experiment.js` passes.
 - [+] FastAPI smoke test passes.
-- [ ] `PILOT_DB=pilot/data/dry-run.db` set for the dry-run server.
+- [+] `PILOT_DB=pilot/data/dry-run.db` set for the dry-run server.
+      Launch from `pilot/`: `PILOT_DB=pilot/data/dry-run.db python3 -m uvicorn app.main:app --port 8123`.
 - [ ] Browser and screen ready for think-aloud.
-- [ ] Bug-log table prepared.
+- [+] Bug-log table prepared (docs/dry-run-buglog.md, severities per section B).
 - [ ] No consent, recording, or trial data will be retained.
 
 ## B. After the technical dry run
@@ -44,8 +45,8 @@
       error or documented as not replaceable with the frozen model
       (`../benchmark/docs/building.md`).
 - [+] Incorrect recommendations are plausible.
-- [ ] Evidence is consistent with the canonical answer.
-- [ ] Line numbers are 1-based and include `def`.
+- [+] Evidence is consistent with the canonical answer. (validate_plans.py G5, 2026-12-24: all guards hold)
+- [+] Line numbers are 1-based and include `def`. (validate_plans.py G6, 2026-12-24: all guards hold)
 - [ ] No task mentions the condition or adaptive rule.
 - [ ] Second reviewer sign-off recorded.
 - [ ] `python -m pilot.app.seed --check-only` passes.
