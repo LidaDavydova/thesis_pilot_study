@@ -29,6 +29,7 @@ Use a separate database file so no dry-run record can be mistaken for pilot
 data:
 
 ```bash
+PILOT_DB=pilot/data/dry-run.db python3 -m pilot.app.seed --init-db
 PILOT_DB=pilot/data/dry-run.db uvicorn pilot.app.main:app --port 8001
 ```
 

@@ -158,6 +158,8 @@ pilot/
   docs/                      design & protocol documentation
     protocol.md              formal pilot protocol
     dry-run-plan.md          technical dry-run plan
+    dry-run-buglog.md        dry-run bug log (prepared, run pending)
+    annotation-usability.md  annotation-UI usability protocol (waived)
     benchmark-spec.md        18-task benchmark specification
     prototype-spec.md        application and measurement specification
     session-script.md        participant-facing session script
@@ -169,7 +171,7 @@ pilot/
   benchmark/
     schema.json              task JSON Schema
     design.json              counterbalancing design
-    tasks/T01..T19.json      task files (18 tasks, T14 retired, draft status)
+    tasks/T01..T13,T15..T19  task files (18 tasks, T14 retired, status: ready)
     benchmark-18-plan.md     composition and balance plan
     README.md                task-authoring notes
   app/
@@ -196,11 +198,18 @@ pilot/
 ## Current status
 
 - The FastAPI prototype, participant interface, database, and admin export are
-  implemented and passed an end-to-end smoke test with six sample tasks.
-- The 18-task bank exists (`T01`–`T19`, `T14` retired and replaced by `T19`), adapted
-  from MBPP. The Qwen recommendation freeze is complete; all tasks are still
-  `draft` until the two-annotator review is merged, which is what promotes them
-  to `ready` and lets the participant application serve them.
+  implemented and passed an end-to-end smoke test.
+- The 18-task bank is complete and **`ready`** (`T01`–`T13` and `T15`–`T19`,
+  eighteen in all; `T14` retired and replaced by `T19`), adapted from MBPP.
+  The Qwen recommendation freeze and the two-annotator review are both
+  complete: the two blind reviews (`annotations/annotation_r1.json`,
+  `annotation_r2.json`) were merged with `annotate.py --apply --write`, which
+  promoted every task to `ready`. `build_tasks.py --write` would reset them to
+  `draft` again — see the note above.
+- The technical dry run is prepared but has not been run: the bug log
+  (`docs/dry-run-buglog.md`) is in place and the agent-side pre-run checks in
+  `docs/checklist.md` section A are ticked; the run itself and the go/no-go
+  note are outstanding.
 - The analysis pipeline runs end to end on synthetic data. It has not yet been
   run on real pilot data.
 - Tau, the examination cutoff, and the focus-loss thresholds are provisional
@@ -208,8 +217,12 @@ pilot/
 
 ## What must be decided before data collection
 
-- **Benchmark.** Complete the two-annotator review of the 18-task set, resolve
-  every `draft` task, and run the task-quality checks.
+- **Dry run.** Run the technical dry run with 3–5 colleagues on six sample
+  tasks, triage the bug log, fix blockers and majors, and write the go/no-go
+  note (checklist sections A and B).
+- **Formal pilot gates.** Complete the remaining checklist section C items
+  (balance re-checks on the frozen bank, canonical-answer checks,
+  second-reviewer sign-off, fresh-environment run-up).
 
 ## Timeline
 

@@ -22,9 +22,12 @@ Open <http://localhost:8000>. The welcome screen accepts an optional participant
 code. Leave it blank to receive an anonymous code. Sessions are local to the
 SQLite database and can be resumed from the same browser.
 
-For a dry run that must not touch the research database:
+For a dry run that must not touch the research database, initialize and serve a
+separate database. `seed --init-db` honors `PILOT_DB`, so pass it there too —
+otherwise the schema is created in the research database:
 
 ```bash
+PILOT_DB=pilot/data/dry-run.db python3 -m pilot.app.seed --init-db
 PILOT_DB=pilot/data/dry-run.db uvicorn pilot.app.main:app --port 8001
 ```
 
