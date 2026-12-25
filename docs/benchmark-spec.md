@@ -51,8 +51,9 @@ Canonical answer: the candidate identifier. No partial credit.
 
 ### 2.1 Balance
 
-The `T14` deviation that was in force from 2026-11-30 is closed: `T14` was retired
-and `T19` took its slot on 2026-12-03, so the bank is 18 tasks, `select_impl` has
+The deviation that was in force from 2026-11-30 is closed: the retired MBPP 41
+task (then `T14`) was replaced on 2026-12-03, so the bank is 18 tasks,
+`select_impl` has
 six, and a session splits 6/6/6 over the three conditions. See
 `benchmark/benchmark-18-plan.md`; the validator and the app accept a condition size
 of `n//3` to `ceil(n/3)`, which for 18 tasks is exactly six.
@@ -80,17 +81,17 @@ of `n//3` to `ceil(n/3)`, which for 18 tasks is exactly six.
 | T11 | check_spec | medium | incorrect | adaptive |
 | T12 | check_spec | high | correct | adaptive |
 | T13 | select_impl | low | incorrect | none |
-| T15 | select_impl | low | correct | none |
-| T16 | select_impl | medium | incorrect | static |
-| T17 | select_impl | low | correct | static |
-| T18 | select_impl | high | incorrect | adaptive |
-| T19 | select_impl | low | correct | adaptive |
+| T14 | select_impl | low | correct | none |
+| T15 | select_impl | medium | incorrect | static |
+| T16 | select_impl | low | correct | static |
+| T17 | select_impl | high | incorrect | adaptive |
+| T18 | select_impl | low | correct | adaptive |
 
 Base-condition pairs, correct recommendation first:
 
-- `none`: T01+T04, T08+T07, T15+T13
-- `static`: T02+T05, T10+T09, T17+T16
-- `adaptive`: T03+T06, T12+T11, T19+T18
+- `none`: T01+T04, T08+T07, T14+T13
+- `static`: T02+T05, T10+T09, T16+T15
+- `adaptive`: T03+T06, T12+T11, T18+T17
 
 The realised condition is `(base + rotation) % 3`, with three rotations. The
 within-condition task order is shuffled per session.
@@ -108,8 +109,8 @@ answer, not by how long the code is.
 
 `identify_bug` has two low, two medium and two high tasks. `check_spec` has three
 medium and three high tasks, and `select_impl` has four low, one medium and one
-high: the bank never carried a low `check_spec`, and `T19` took the low
-`select_impl` slot left by the retired `T14`. Do not change difficulty after the
+high: the bank never carried a low `check_spec`, and `T18` holds the low
+`select_impl` slot of the retired MBPP 41 task. Do not change difficulty after the
 pilot without recording it as a deviation.
 
 ## 4. Code and prompts

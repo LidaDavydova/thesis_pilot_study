@@ -12,7 +12,7 @@ Usage::
     python3 pilot/benchmark/mbpp/resample_attempt.py \
         --endpoint http://127.0.0.1:18080/v1/chat/completions \
         --model-path /media/data/models/Qwen3-8B-Q8_0.gguf \
-        --tasks T05,T13,T16,T18 --samples 30 --temperature 1.0
+        --tasks T05,T13,T15,T17 --samples 30 --temperature 1.0
 """
 
 from __future__ import annotations

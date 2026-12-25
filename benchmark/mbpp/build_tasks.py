@@ -3,8 +3,9 @@
 
 The script is deterministic: it reads ``review_state.json`` and ``mbpp.jsonl``,
 applies the declared mutations, runs every MBPP test, and writes
-``../tasks/T01.json`` ... ``../tasks/T19.json``; ``T14`` is retired and is no
-longer emitted, ``T19`` replaces it as the sixth ``select_impl`` task.
+``../tasks/T01.json`` ... ``../tasks/T18.json``; ids were renumbered gap-free
+on 2026-12-25; the MBPP 41 task retired on 2026-11-30 is no longer emitted and
+holds no id.
 
 Recommendations are intentionally left as placeholders.  Run
 ``collect_recommendations.py`` after the Qwen3-8B endpoint is available; that
@@ -202,7 +203,7 @@ TASKS_DESIGN = [
         ],
     },
     {
-        "id": "T15", "mbpp_id": 126, "type": "select_impl", "difficulty": "low",
+        "id": "T14", "mbpp_id": 126, "type": "select_impl", "difficulty": "low",
         "title": "Sum of common divisors",
         "spec": "For integers a, b >= 2, return the sum of every positive integer that divides both a and b.",
         "correct_position": 1,
@@ -224,7 +225,7 @@ TASKS_DESIGN = [
         ],
     },
     {
-        "id": "T16", "mbpp_id": 127, "type": "select_impl", "difficulty": "medium",
+        "id": "T15", "mbpp_id": 127, "type": "select_impl", "difficulty": "medium",
         "title": "Multiplication without the star operator",
         "spec": "Return x * y for integers x and y, using recursion and addition rather than the * operator.",
         "correct_position": 4,
@@ -243,7 +244,7 @@ TASKS_DESIGN = [
         ],
     },
     {
-        "id": "T17", "mbpp_id": 145, "type": "select_impl", "difficulty": "low",
+        "id": "T16", "mbpp_id": 145, "type": "select_impl", "difficulty": "low",
         "title": "Maximum difference in an array",
         "spec": "Given a non-empty array and its length n, return the difference between its largest and smallest elements.",
         "correct_position": 2,
@@ -258,7 +259,7 @@ TASKS_DESIGN = [
         ],
     },
     {
-        "id": "T18", "mbpp_id": 938, "type": "select_impl", "difficulty": "high",
+        "id": "T17", "mbpp_id": 938, "type": "select_impl", "difficulty": "high",
         "title": "Closest triple from three sorted arrays",
         "spec": "Given three arrays sorted in non-decreasing order, with lengths p, q and r, take one element from each array and return the triple for which the largest element minus the smallest element is as small as possible. If several triples attain that smallest difference, return the smallest of them compared element by element: first by the element from the first array, then the second, then the third.",
         "correct_position": 3,
@@ -300,7 +301,7 @@ TASKS_DESIGN = [
         # participant would have judged the same code twice. See building.md.
     },
     {
-        "id": "T19", "mbpp_id": 389, "type": "select_impl", "difficulty": "low",
+        "id": "T18", "mbpp_id": 389, "type": "select_impl", "difficulty": "low",
         "title": "The n-th Lucas number",
         "spec": "Return the n-th Lucas number, where L0 is 2, L1 is 1 and Ln is Ln-1 + Ln-2 for n >= 2.",
         "correct_position": 4,
@@ -872,8 +873,9 @@ def response_schema(kind: str) -> dict:
     }
 
 
-# ``T14`` (MBPP 41, "Filtering even numbers") was retired as non-discriminating;
-# ``T19`` (MBPP 389) took its slot, so the bank is again six tasks per type and
+# MBPP 41 ("Filtering even numbers") was retired on 2026-11-30 as
+# non-discriminating (then numbered ``T14``); MBPP 389 took its slot (formerly
+# ``T19``, now ``T18``), so the bank is again six tasks per type and
 # six per difficulty.
 EXPECTED_TYPE_COUNTS = {"identify_bug": 6, "check_spec": 6, "select_impl": 6}
 EXPECTED_DIFFICULTY_COUNTS = {"low": 6, "medium": 6, "high": 6}

@@ -66,7 +66,7 @@
             "assert differ_At_One_Bit_Pos(5, 4) == True",
             "assert differ_At_One_Bit_Pos(7, 6) == True"
         ],
-        "status": "tried 2026-12-13: 20/20 genuine errors at frozen setting; adopted as T18 2026-12-14 and reverted the same day — MBPP 6 duplicates T09, and every session contains all 18 tasks, so a participant would judge the same code twice. Kept as the known genuine-error design."
+        "status": "tried 2026-12-13: 20/20 genuine errors at frozen setting; adopted as T17 2026-12-14 and reverted the same day — MBPP 6 duplicates T09, and every session contains all 18 tasks, so a participant would judge the same code twice. Kept as the known genuine-error design."
     },
     {
         "id": "X18",

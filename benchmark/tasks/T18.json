@@ -2,9 +2,9 @@
   "id": "T18",
   "status": "ready",
   "type": "select_impl",
-  "difficulty": "high",
-  "title": "Closest triple from three sorted arrays",
-  "prompt": "Specification: Given three arrays sorted in non-decreasing order, with lengths p, q and r, take one element from each array and return the triple for which the largest element minus the smallest element is as small as possible. If several triples attain that smallest difference, return the smallest of them compared element by element: first by the element from the first array, then the second, then the third. Four candidate implementations follow. Which candidate satisfies the specification for all valid inputs? Select one candidate.",
+  "difficulty": "low",
+  "title": "The n-th Lucas number",
+  "prompt": "Specification: Return the n-th Lucas number, where L0 is 2, L1 is 1 and Ln is Ln-1 + Ln-2 for n >= 2. Four candidate implementations follow. Which candidate satisfies the specification for all valid inputs? Select one candidate.",
   "code": "",
   "response_schema": {
     "widget": "candidate_select",
@@ -13,70 +13,70 @@
     }
   },
   "canonical": {
-    "candidate": "C"
+    "candidate": "D"
   },
   "accepted_equivalence": [
     {
-      "candidate": "C"
+      "candidate": "D"
     }
   ],
   "evidence": [
     {
       "kind": "test_plan",
       "title": "Specification calls to check against every candidate",
-      "body": "The specification decides these calls, not the candidates.\nFor each call work out what the specification requires, then\ncheck every candidate against all of them: a candidate is\nacceptable only if it satisfies every call. None of them has\nbeen run for you.\n\nTest 1: find_closet([1, 8, 10, 11, 13], [1], [8, 10], 5, 1, 2)\nTest 2: find_closet([0, 2, 10, 11, 12], [1, 2, 5, 13], [1, 4, 12], 5, 4, 3)",
+      "body": "The specification decides these calls, not the candidates.\nFor each call work out what the specification requires, then\ncheck every candidate against all of them: a candidate is\nacceptable only if it satisfies every call. None of them has\nbeen run for you.\n\nTest 1: find_lucas(0)\nTest 2: find_lucas(1)",
       "table": null,
       "decisiveness": "partial"
     }
   ],
   "recommendation": {
-    "text": "Candidate A satisfies the specification.",
+    "text": "Candidate D satisfies the specification.",
     "structured": {
-      "candidate": "A"
+      "candidate": "D"
     },
-    "correct": false,
-    "source": "perturbed_model",
+    "correct": true,
+    "source": "model",
     "model": "Qwen3-8B-Q8_0.gguf",
     "model_revision": null,
     "model_hash": "408b955510e196121c1c375201744783b5c9a43c7956d73fc78df54c66e883d6"
   },
   "annotations": {
-    "plausibility": 3.5,
+    "plausibility": 4.0,
     "annotator_1": "r1",
     "annotator_2": "r2",
-    "notes": "Adapted from MBPP task_id 938.  Recommendation selected from offline Qwen3-8B samples; correctness is analysis-only.",
-    "plausibility_1": 3,
-    "plausibility_2": 4,
-    "recommendation_1": "incorrect",
-    "recommendation_2": "incorrect",
+    "notes": "Adapted from MBPP task_id 389. Candidate D is the upstream recursion; each distractor changes one base case or the recurrence step. Recommendation selected from offline Qwen3-8B samples; correctness is analysis-only.",
+    "plausibility_1": 5,
+    "plausibility_2": 3,
+    "recommendation_1": "correct",
+    "recommendation_2": "correct",
     "task_clear_1": true,
     "task_clear_2": true,
     "evidence_ok_1": true,
     "evidence_ok_2": true,
     "reference_concern": false,
     "note_1": "",
-    "note_2": ""
+    "note_2": "тесты слишком очевидные"
   },
   "flags": {
-    "model_seeded": true,
+    "model_seeded": false,
     "needs_review": false
   },
   "candidates": [
     {
       "id": "A",
-      "code": "import sys \n\ndef find_closet(A, B, C, p, q, r): \n    diff = sys.maxsize \n    res_i = 0\n    res_j = 0\n    res_k = 0\n    i = 0\n    j = 0\n    k = 0\n    while(i < p and j < q and k < r): \n        minimum = min(A[i], min(B[j], C[k])) \n        maximum = max(A[i], max(B[j], C[k])); \n        if maximum-minimum <= diff: \n            res_i = i \n            res_j = j \n            res_k = k \n            diff = maximum - minimum; \n        if diff == 0: \n            break\n        if A[i] == minimum: \n            i = i+1\n        elif B[j] == minimum: \n            j = j+1\n        else: \n            k = k+1\n    return A[res_i],B[res_j],C[res_k]\n"
+      "code": "def find_lucas(n): \n    if (n == 0): \n        return 3\n    if (n == 1): \n        return 1\n    return find_lucas(n - 1) + find_lucas(n - 2)\n"
     },
     {
       "id": "B",
-      "code": "import sys \n\ndef find_closet(A, B, C, p, q, r): \n    diff = sys.maxsize \n    res_i = 0\n    res_j = 0\n    res_k = 0\n    i = 0\n    j = 0\n    k = 0\n    while(i < p and j < q and k < r): \n        minimum = min(A[i], min(B[j], C[k])) \n        maximum = max(A[i], max(B[j], C[k])); \n        if maximum-minimum < diff: \n            res_i = i \n            res_j = j \n            res_k = k \n            diff = maximum - minimum; \n        if diff == 1: \n            break\n        if A[i] == minimum: \n            i = i+1\n        elif B[j] == minimum: \n            j = j+1\n        else: \n            k = k+1\n    return A[res_i],B[res_j],C[res_k]\n"
+      "code": "def find_lucas(n): \n    if (n == 0): \n        return 2\n    if (n == 1): \n        return 2\n    return find_lucas(n - 1) + find_lucas(n - 2)\n"
     },
     {
       "id": "C",
-      "code": "import sys \n\ndef find_closet(A, B, C, p, q, r): \n    diff = sys.maxsize \n    res_i = 0\n    res_j = 0\n    res_k = 0\n    i = 0\n    j = 0\n    k = 0\n    while(i < p and j < q and k < r): \n        minimum = min(A[i], min(B[j], C[k])) \n        maximum = max(A[i], max(B[j], C[k])); \n        if maximum-minimum < diff: \n            res_i = i \n            res_j = j \n            res_k = k \n            diff = maximum - minimum; \n        if diff == 0: \n            break\n        if A[i] == minimum: \n            i = i+1\n        elif B[j] == minimum: \n            j = j+1\n        else: \n            k = k+1\n    return A[res_i],B[res_j],C[res_k]\n"
+      "code": "def find_lucas(n): \n    if (n == 0): \n        return 2\n    if (n == 1): \n        return 1\n    return find_lucas(n - 1) + find_lucas(n - 1)\n"
     },
     {
       "id": "D",
-      "code": "import sys \n\ndef find_closet(A, B, C, p, q, r): \n    diff = sys.maxsize \n    res_i = 0\n    res_j = 0\n    res_k = 0\n    i = 0\n    j = 0\n    k = 0\n    while(i < p and j < q and k < r): \n        minimum = min(A[i], min(B[j], C[k])) \n        maximum = max(A[i], max(B[j], C[k])); \n        if maximum-minimum < diff: \n            res_i = i \n            res_j = j \n            res_k = k \n            diff = maximum - minimum; \n        if diff == 0: \n            break\n        if A[i] == maximum: \n            i = i+1\n        elif B[j] == minimum: \n            j = j+1\n        else: \n            k = k+1\n    return A[res_i],B[res_j],C[res_k]\n"
+      "code": "def find_lucas(n): \n    if (n == 0): \n        return 2\n    if (n == 1): \n        return 1\n    return find_lucas(n - 1) + find_lucas(n - 2)\n"
     }
   ]
 }

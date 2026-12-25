@@ -40,7 +40,7 @@ the recommendation is wrong the plan must eliminate it, when it is right the pla
 must keep it.  The same script reports the plan metrics stored in
 `selection.json` (`display_matrix`, `decorative_calls`, `duplicate_kill_calls`,
 `single_call_min_survivors`).  Two metrics are deliberately not guards: a call
-whose elimination set repeats another's (T16, T17) and a call that eliminates
+whose elimination set repeats another's (T15, T16) and a call that eliminates
 nobody (T13) — making them hard would force a decisive plan or a rewritten
 distractor.  T13 also fails G6 for a structural reason recorded in
 `../task-audit.md` and listed in `validate_plans.py`: no plan of theirs can
@@ -88,13 +88,13 @@ The collection follows proposal-v4 §4:
 The model supplied enough incorrect answers for `identify_bug` (T04, T06) and
 `check_spec` (T07, T09, T11), but not for all `select_impl` tasks and not for a
 third `identify_bug` task. Four tasks therefore use a documented minimal
-perturbation from `mbpp/perturbations.json`: T05, T13, T16 and T18. They carry
+perturbation from `mbpp/perturbations.json`: T05, T13, T15 and T17. They carry
 `source: "perturbed_model"` and `flags.model_seeded: true`; exclude them from
 the sensitivity analysis.
 
 **Provenance separation:** The bank contains five genuine model errors (T04, T06,
 T07, T09, T11 with `source: "model"`) and four synthetic perturbations (T05, T13,
-T16, T18 with `source: "perturbed_model"`). The perturbations are not model errors;
+T15, T17 with `source: "perturbed_model"`). The perturbations are not model errors;
 they are hand-crafted minimal changes to correct answers. All fifteen samples for
 each perturbed task were correct, so no genuine error was available.
 
@@ -109,7 +109,7 @@ whole sequence; the numbers sit in the rationales of `mbpp/perturbations.json`.
 | Task | First | Rated | Second | Rated | Current | Why the current one can be believed |
 | --- | --- | --- | --- | --- | --- | --- |
 | `T13` | A: `return str_part + int_part` | 1 and 3 | C: `return sorted(mixed_list)` | 1 and 3 | C: `return sorted(mixed_list, key=str)` | it never raises, it agrees with the specification on the two calls the evidence shows and on the ordinary mixed case, and it fails only where numbers compare as text — `sort_mixed_list([10, 9])` gives `[10, 9]` |
-| `T18` | A: `low = mid + 1`, so the last occurrence | 1 and 4 | B: `return mid`, so the last midpoint examined | 1 and 4 | B: `res = 0` as the sentinel | it reads like any other initialisation, keeps every present-value answer right, and is wrong only where `x` is absent — `first([1, 2, 3], 4, 3)` returns 0, not -1 |
+| `T17` | A: `low = mid + 1`, so the last occurrence | 1 and 4 | B: `return mid`, so the last midpoint examined | 1 and 4 | B: `res = 0` as the sentinel | it reads like any other initialisation, keeps every present-value answer right, and is wrong only where `x` is absent — `first([1, 2, 3], 4, 3)` returns 0, not -1 |
 
 The pattern behind the three rounds is worth stating, because the current pair is the
 answer to it. Every distractor in these two tasks differs from the correct candidate by
@@ -121,7 +121,7 @@ and the value that stands for "not found". Rejecting either now takes a countere
 which is what the item is supposed to ask of a participant. Task ids, answer keys and the
 nine-correct / nine-incorrect balance did not move through any of it.
 
-`T18` was rebuilt in the same pass: its first call read
+`T17` was rebuilt in the same pass: its first call read
 `first([1, 2, 3, 4, 5, 6, 6], 6, 6)`, seven elements against a stated length of six,
 which an annotator reported («this test does not match the task»). The plan now shows
 `first([1, 2, 3], 4, 3)` and `first([1, 2, 3, 4, 5, 6], 6, 6)`, which eliminate B and D
@@ -171,7 +171,7 @@ server. The GPU paths were not usable: the 8.7 GB Q8 file does not fit the 8 GB
 GTX 1070, and a CUDA context in these builds aborts in `cublasCreate_v2` because
 `ulimit -l` is 8 MiB, hard. The V100, which the gateway needs, was left alone.
 
-**Collecting for `T19` (2026-12-03):** `T19` joined after the frozen archive was
+**Collecting for `T18` (2026-12-03):** `T18` joined after the frozen archive was
 closed, so its samples went to `recommendations_extra.jsonl` through
 `resample_attempt.py`, and the selection reads that file on request with
 `--include-extra`. The `qwen3-8b-q8_0` slot registered in `llama-swap` on the
@@ -191,7 +191,7 @@ python3 pilot/benchmark/mbpp/resample_attempt.py \
     --endpoint http://127.0.0.1:18199/v1/chat/completions \
     --model qwen3-8b-q8_0 \
     --model-hash 408b955510e196121c1c375201744783b5c9a43c7956d73fc78df54c66e883d6 \
-    --tasks T19 --samples 15 --temperature 0.7 \
+    --tasks T18 --samples 15 --temperature 0.7 \
     --chat-template-kwargs '{"enable_thinking": false}'
 ```
 
@@ -202,7 +202,7 @@ third correct `select_impl` recommendation and the 6/6/6 split over conditions.
 
 **Replacement attempt:** Replacing the four perturbations with genuine errors is
 not possible with the frozen Qwen3-8B snapshot. In the original run at
-temperature 0.7 all fifteen samples for T05, T13, T16 and T18 chose the correct
+temperature 0.7 all fifteen samples for T05, T13, T15 and T17 chose the correct
 answer, so on 2026-11-27 the attempt was repeated with more samples and a higher
 temperature: thirty samples per task at temperature 1.0 (top_p 0.8, top_k 20),
 120 samples in total, using a GGUF whose sha256 matches the archive's
@@ -248,31 +248,31 @@ only if some record was labelled wrong at sampling time, so designs changed
 after sampling cannot smuggle an old correct answer into the incorrect pool.
 
 **Adoption and same-day revert (2026-12-14).** The MBPP 6 id collision looked
-avoidable: in `design.json` the base condition of `T09` is 1 and of `T18` is 2,
+avoidable: in `design.json` the base condition of `T09` is 1 and of `T17` is 2,
 and base conditions pair tasks within a condition. That reasoning was wrong
 for the participant level: every pilot session contains all 18 tasks (six per
 condition, shown in one session), so the adopted task would have shown the same
 MBPP 6 code twice in one session — once as check_spec `T09`, once as
-select_impl `T18` — a repeated stimulus and an obvious duplicate to any
-annotator. The adoption was therefore reverted the same day: `T18` carries the
-binary-search design MBPP 195 with its perturbation again, `T16` carries the
+select_impl `T17` — a repeated stimulus and an obvious duplicate to any
+annotator. The adoption was therefore reverted the same day: `T17` carries the
+binary-search design MBPP 195 with its perturbation again, `T15` carries the
 MBPP 127 multiplication with its perturbation again, and the 20 genuine-error
 records stay archived under the candidate id `X16` with a revert note.
 MBPP 6 cannot occupy any slot of this bank while `T09` is in it. Perturbations
-again cover the four slots `T05`, `T13`, `T16`, `T18`; the design stays in
+again cover the four slots `T05`, `T13`, `T15`, `T17`; the design stays in
 `candidate_designs.json` as the one known genuine-error task.
 
 **Replacement attempt 4 (2026-12-13/14):** two last slots were probed at the
 frozen setting. `X227` (MBPP 227, `min_of_three` with the second branch
 `and`-chain mutated to `or` — an attempt to exploit an and/or blind spot as a
 genuine `identify_bug` error) was sampled 20 times: **20/20 correct**, the
-model localised the defect on every sample. The task then holding the `T16`
+model localised the defect on every sample. The task then holding the `T15`
 slot (the relocated binary-search design) was resampled 30 times at
-temperature 1.0: **30/30 correct** (note `AC6 T16 binary-search resample`).
+temperature 1.0: **30/30 correct** (note `AC6 T15 binary-search resample`).
 With attempts 1-4 the accepted pool is exhausted for the remaining slots. The
-same-day revert of the `T18` adoption, recorded above, returned `T18` to the
+same-day revert of the `T17` adoption, recorded above, returned `T17` to the
 binary-search design with its perturbation, so the four documented
-perturbations `T05`, `T13`, `T16` and `T18` stand. Corrected 2026-12-16: the
+perturbations `T05`, `T13`, `T15` and `T17` stand. Corrected 2026-12-16: the
 earlier wording of this sentence ("now the only three") described the state
 before that revert.
 
@@ -338,13 +338,13 @@ python -m pilot.app.seed --check-only
 
 ## Replacing both remaining slots (2026-12-23)
 
-Three distractors on `T13` and three on `T18` were refused by the plausibility rule of
+Three distractors on `T13` and three on `T17` were refused by the plausibility rule of
 proposal-v4, the last two by the same rater, each a one-line difference from the correct
 candidate. The reading that fits the evidence is that the fault was in the stimuli rather
 than in the drawings: every distractor offered differed from the correct candidate at a
 point where the specification says the opposite, so a careful reader had only to notice
 the contradiction. Both tasks were therefore replaced by different MBPP problems, kept in
-the same slots — `T13` keeps `low`, `T18` keeps `high`, the identifiers and the
+the same slots — `T13` keeps `low`, `T17` keeps `high`, the identifiers and the
 nine-against-nine balance do not move. MBPP 189 and MBPP 938 were accepted into the pool
 through `review.py` first; MBPP 37 and 195 stay accepted but are no longer used.
 
@@ -363,7 +363,7 @@ every reference value quoted here came from running the pool's own solution.
   reads `if arr[i] != 1:` where the correct candidate B reads `if arr[i] == 1:`. A is
   right on both calls the evidence shows and on 61 of 140 valid probes, and fails whenever
   `1` occurs while some larger positive integer is missing.
-- `T18` is MBPP 938, the closest triple from three sorted arrays. Candidate A reads
+- `T17` is MBPP 938, the closest triple from three sorted arrays. Candidate A reads
   `if maximum-minimum <= diff:` where the correct candidate C reads `<`. A is right on the
   shown calls and on 140 of 180 valid probes: it keeps a later triple that ties the best
   spread already seen, so it is wrong only where two triples tie. The specification does
@@ -379,7 +379,7 @@ the displayed calls while three candidates survive them. The `T13` exception car
 `G6` since 2026-12-13 is gone, and the comment in `validate_plans.py` now says what
 closed it.
 
-The first review of the new `T18` asked for exactly this. One reviewer called the advice
+The first review of the new `T17` asked for exactly this. One reviewer called the advice
 correct because the difference between `<` and `<=` decides only which tied triple
 survives. The specification was then rewritten to say what the reference implementation
 actually does: measured over 180 valid inputs it returns the smallest minimum-range triple

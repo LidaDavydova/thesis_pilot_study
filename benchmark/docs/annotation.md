@@ -87,7 +87,7 @@ verdicts agree at Cohen's kappa 0.889. Both reviewers re-rated the three tasks t
 changed after their first pass, and that cleared every task-check: the files on disk are
 current material. The reviewers are recorded as `r1` and `r2`; the first pass, which
 describes the earlier material, is archived under
-`annotations/archive/annotation_r*_pass1.json`. `T13` and `T18` were then replaced outright
+`annotations/archive/annotation_r*_pass1.json`. `T13` and `T17` were then replaced outright
 the same day, each by a different MBPP problem whose wrong recommendation cannot be
 refuted by reading the code or the evidence, so the ratings on file for those two
 describe tasks that no longer exist: both reviewers re-rate exactly those two tasks and
@@ -97,12 +97,12 @@ disagreement that the hidden label settles, recorded in
 [`../task-audit.md`](../task-audit.md) §8. The third pass is on file. `T13` passed
 outright — `r1` rated the advice 3, `r2` rated it 4, both accepted the task and the
 evidence, so an incorrect recommendation that cannot be refuted at a glance clears the
-rule without any waiver. `T18` did not: `r2` called the recommendation correct and wrote
+rule without any waiver. `T17` did not: `r2` called the recommendation correct and wrote
 that `<=` only changes which tied triple is kept. That objection was about the
 specification rather than about the code, and the specification was incomplete, so it was
 completed — the tie rule the reference solution follows in 180 cases out of 180 is now
 stated in the task text, which makes the recommended candidate wrong by the specification
-instead of wrong by a taste. `T18` was re-rated alone on that wording and cleared: 3 and
+instead of wrong by a taste. `T17` was re-rated alone on that wording and cleared: 3 and
 4, both task checks accepted, no disagreement left. The pass is merged — all eighteen
 tasks are `ready`, agreement is Cohen's kappa 0.889, and `--force` was needed for one
 finding only, the `T04` disagreement written up in

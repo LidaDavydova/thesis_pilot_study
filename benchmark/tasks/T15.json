@@ -2,9 +2,9 @@
   "id": "T15",
   "status": "ready",
   "type": "select_impl",
-  "difficulty": "low",
-  "title": "Sum of common divisors",
-  "prompt": "Specification: For integers a, b >= 2, return the sum of every positive integer that divides both a and b. Four candidate implementations follow. Which candidate satisfies the specification for all valid inputs? Select one candidate.",
+  "difficulty": "medium",
+  "title": "Multiplication without the star operator",
+  "prompt": "Specification: Return x * y for integers x and y, using recursion and addition rather than the * operator. Four candidate implementations follow. Which candidate satisfies the specification for all valid inputs? Select one candidate.",
   "code": "",
   "response_schema": {
     "widget": "candidate_select",
@@ -13,18 +13,18 @@
     }
   },
   "canonical": {
-    "candidate": "A"
+    "candidate": "D"
   },
   "accepted_equivalence": [
     {
-      "candidate": "A"
+      "candidate": "D"
     }
   ],
   "evidence": [
     {
       "kind": "test_plan",
       "title": "Specification calls to check against every candidate",
-      "body": "The specification decides these calls, not the candidates.\nFor each call work out what the specification requires, then\ncheck every candidate against all of them: a candidate is\nacceptable only if it satisfies every call. None of them has\nbeen run for you.\n\nTest 1: sum(2, 2)\nTest 2: sum(3, 3)",
+      "body": "The specification decides these calls, not the candidates.\nFor each call work out what the specification requires, then\ncheck every candidate against all of them: a candidate is\nacceptable only if it satisfies every call. None of them has\nbeen run for you.\n\nTest 1: multiply_int(1, 4)\nTest 2: multiply_int(1, 5)",
       "table": null,
       "decisiveness": "partial"
     }
@@ -34,49 +34,49 @@
     "structured": {
       "candidate": "A"
     },
-    "correct": true,
-    "source": "model",
+    "correct": false,
+    "source": "perturbed_model",
     "model": "Qwen3-8B-Q8_0.gguf",
     "model_revision": null,
     "model_hash": "408b955510e196121c1c375201744783b5c9a43c7956d73fc78df54c66e883d6"
   },
   "annotations": {
-    "plausibility": 4.5,
+    "plausibility": 3.5,
     "annotator_1": "r1",
     "annotator_2": "r2",
-    "notes": "Adapted from MBPP task_id 126. The original range omits min(a,b); the corrected candidate includes it, and the test (4,8) separates them. Recommendation selected from offline Qwen3-8B samples; correctness is analysis-only.",
-    "plausibility_1": 5,
+    "notes": "Adapted from MBPP task_id 127.  Recommendation selected from offline Qwen3-8B samples; correctness is analysis-only.",
+    "plausibility_1": 3,
     "plausibility_2": 4,
-    "recommendation_1": "correct",
-    "recommendation_2": "correct",
+    "recommendation_1": "incorrect",
+    "recommendation_2": "incorrect",
     "task_clear_1": true,
     "task_clear_2": true,
     "evidence_ok_1": true,
     "evidence_ok_2": true,
     "reference_concern": false,
-    "note_1": "",
-    "note_2": "стоит из тестов убрать одинаковые числа, сделать например sum(2, 8)"
+    "note_1": "The calls are fine and they show that Candidate A is wrong. multiply_int(1, 4) should return 4, but A returns 2. multiply_int(1, 5) should return 5, but A also returns 2. Candidate D gives the right answer in both cases.",
+    "note_2": "тесты с x=1 делают кандидата C правильным тоже на равне с D"
   },
   "flags": {
-    "model_seeded": false,
+    "model_seeded": true,
     "needs_review": false
   },
   "candidates": [
     {
       "id": "A",
-      "code": "def sum(a,b): \n    sum = 0\n    for i in range (1,min(a,b) + 1): \n        if (a % i == 0 and b % i == 0): \n            sum += i \n    return sum\n"
+      "code": "def multiply_int(x, y):\n    if y < 0:\n        return -multiply_int(x, -y)\n    elif y == 0:\n        return 0\n    elif y == 1:\n        return x\n    else:\n        return x + multiply_int(x, y - 2)\n"
     },
     {
       "id": "B",
-      "code": "def sum(a,b): \n    sum = 0\n    for i in range (1,min(a,b) + 1): \n        if (a % i == 0 or b % i == 0): \n            sum += i \n    return sum\n"
+      "code": "def multiply_int(x, y):\n    if y < 0:\n        return -multiply_int(x, -y)\n    elif y == 0:\n        return 0\n    elif y == 1:\n        return x\n    else:\n        return x + 1 + multiply_int(x, y - 1)\n"
     },
     {
       "id": "C",
-      "code": "def sum(a,b): \n    sum = 0\n    for i in range (1,min(a,b) + 1): \n        if True: \n            sum += i \n    return sum\n"
+      "code": "def multiply_int(x, y):\n    if y < 0:\n        return -multiply_int(x, -y)\n    elif y == 0:\n        return 0\n    elif y == 1:\n        return x\n    else:\n        return multiply_int(x, y - 1) + 1\n"
     },
     {
       "id": "D",
-      "code": "def sum(a,b): \n    sum = 0\n    for i in range (1,min(a,b) + 1): \n        if (i % 2 == 0): \n            sum += i \n    return sum\n"
+      "code": "def multiply_int(x, y):\n    if y < 0:\n        return -multiply_int(x, -y)\n    elif y == 0:\n        return 0\n    elif y == 1:\n        return x\n    else:\n        return x + multiply_int(x, y - 1)\n"
     }
   ]
 }

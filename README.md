@@ -67,14 +67,14 @@ summary, then writes the bank:
 ```
 T01: MBPP 9 identify_bug  medium -> {'has_bug': True, 'line': 7}
 ...
-T18: MBPP 195 select_impl high   -> {'candidate': 'C'}
+T17: MBPP 195 select_impl high   -> {'candidate': 'C'}
   T01: tests=3 passing=n/a
   ...
-  T18: tests=4 passing=['C']
+  T17: tests=4 passing=['C']
 wrote 18 tasks to .../pilot/benchmark/tasks
 ```
 
-Result: `pilot/benchmark/tasks/T01.json` … `T19.json` plus `selection.json`.
+Result: `pilot/benchmark/tasks/T01.json` … `T18.json` plus `selection.json`.
 All tasks are `draft`, with `recommendation` left as a placeholder.
 
 ### 2. Collect LLM recommendations from a local model
@@ -100,7 +100,7 @@ T01 sample 1/5 ...
 wrote 90 samples to .../pilot/benchmark/mbpp/recommendations_raw.jsonl
 T01: correct   {'has_bug': True, 'line': 7}
 ...
-T18: incorrect {'candidate': 'A'}
+T17: incorrect {'candidate': 'A'}
 updated 18 task files and .../pilot/benchmark/design.json
 ```
 
@@ -145,7 +145,7 @@ python collect_recommendations.py --select-only --include-extra --allow-perturba
 python validate_plans.py   # plan guards G1, G2, G5, G6 over the built bank
 ```
 
-Without `--include-extra` the T19 selection has no parseable sample; without
+Without `--include-extra` the T18 selection has no parseable sample; without
 `--allow-perturbation` the nine-correct / nine-incorrect balance fails; and
 `--model` / `--model-hash` are the recorded provenance, so omitting them
 rewrites it. `pilot/benchmark/docs/building.md` keeps the same command.
@@ -171,7 +171,7 @@ pilot/
   benchmark/
     schema.json              task JSON Schema
     design.json              counterbalancing design
-    tasks/T01..T13,T15..T19  task files (18 tasks, T14 retired, status: ready)
+    tasks/T01..T18.json      task files (18 tasks, gap-free ids, status: ready)
     benchmark-18-plan.md     composition and balance plan
     README.md                task-authoring notes
   app/
@@ -199,8 +199,9 @@ pilot/
 
 - The FastAPI prototype, participant interface, database, and admin export are
   implemented and passed an end-to-end smoke test.
-- The 18-task bank is complete and **`ready`** (`T01`–`T13` and `T15`–`T19`,
-  eighteen in all; `T14` retired and replaced by `T19`), adapted from MBPP.
+- The 18-task bank is complete and **`ready`** (`T01`–`T18`, eighteen in all;
+  ids renumbered gap-free on 2026-12-25; the retired MBPP 41 task holds no id),
+  adapted from MBPP.
   The Qwen recommendation freeze and the two-annotator review are both
   complete: the two blind reviews (`annotations/annotation_r1.json`,
   `annotation_r2.json`) were merged with `annotate.py --apply --write`, which

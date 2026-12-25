@@ -182,13 +182,13 @@ No aggregate "effort score" is formed. The measures are reported separately.
 
 ### 5.1 Benchmark
 
-- 18 tasks: six `identify_bug`, six `check_spec`, six `select_impl`. `T14` was
-  retired and `T19` took its slot, see `benchmark/benchmark-18-plan.md`.
+- 18 tasks: six `identify_bug`, six `check_spec`, six `select_impl`. The retired
+  MBPP 41 task was replaced by the current `T18`, see `benchmark/benchmark-18-plan.md`.
 - Nine correct and nine incorrect recommendations; three of each per type.
 - The task-file schema has no `family` field, so family is not a design variable
   yet. `../benchmark/task-audit.md` §5 proposes a six-family × three-type Latin
-  square; it is a proposal, and as written it is stale — its `F4` cell named `T14`
-  and `T19` is a new family (Lucas numbers). See the addendum in that file.
+  square; it is a proposal, and as written it is stale — its `F4` cell named the
+  retired MBPP 41 task and `T18` is a new family (Lucas numbers). See the addendum in that file.
 - Difficulty: six low, six medium, six high; descriptive only, never a policy
   input.
 - Two practice trials, not analysed.
@@ -197,8 +197,8 @@ No aggregate "effort score" is formed. The measures are reported separately.
 
 Each participant completes all 18 tasks, in blocks of six. `design.json` fixes a
 base condition per task so that each condition holds one correct and one incorrect
-recommendation of every type (`none`: T01+T04, T08+T07, T15+T13; `static`: T02+T05,
-T10+T09, T17+T16; `adaptive`: T03+T06, T12+T11, T19+T18). Across
+recommendation of every type (`none`: T01+T04, T08+T07, T14+T13; `static`: T02+T05,
+T10+T09, T16+T15; `adaptive`: T03+T06, T12+T11, T18+T17). Across
 three rotations, every task appears exactly once in every condition. Condition
 order is counterbalanced with six sequences (three rotations × two orderings);
 task order within a block is randomised per participant from the session ID.

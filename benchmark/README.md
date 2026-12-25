@@ -1,8 +1,9 @@
 # Pilot benchmark
 
 This directory holds the fixed task bank used by the experimental prototype.
-The bank contains 18 tasks (`T01`–`T13` and `T15`–`T19`, eighteen in all; `T14`
-was retired and replaced by `T19`), six per task type and six per difficulty
+The bank contains 18 tasks (`T01`–`T18`, eighteen in all; ids renumbered
+gap-free on 2026-12-25; the MBPP 41 task retired on 2026-11-30 holds no id),
+six per task type and six per difficulty
 level. Each task is adapted from an accepted task in the MBPP review set, with a
 documented one-line mutation where the task needs a bug or a non-compliant
 implementation. The Qwen recommendation freeze is complete (fourteen model
@@ -59,7 +60,7 @@ Run the rebuild only **before** an annotation round starts, and never with
 ```
 schema.json                  JSON schema for one task
 design.json                  base task-to-condition assignment and rotation settings
-tasks/T01..T13, T15..T19    one file per task (eighteen, `T14` retired)
+tasks/T01..T18.json         one file per task (eighteen, gap-free ids)
 docs/                        detailed documentation (annotation, building, schema)
 benchmark-18-plan.md         composition, balance, and condition assignment
 task-audit.md                task audit and condition assignment

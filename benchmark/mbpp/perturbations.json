@@ -12,13 +12,13 @@
     },
     "rationale": "The slot was rebuilt on 2026-12-23 as MBPP 189, the smallest missing positive integer. Twenty samples at the frozen setting answered correctly twenty times out of twenty, so the incorrect recommendation is documented here rather than genuine. It names candidate A, which differs from the correct candidate only in the guard `if arr[i] == 1:` -> `if arr[i] != 1:`. That candidate agrees with the specification on every call the evidence shows and disagrees on 79 of 140 valid inputs: it is wrong whenever 1 does occur and some larger positive integer is missing. Rejecting it needs a constructed input, not a reading of the code. Three earlier distractors on the previous stimulus were rejected by the plausibility rule of proposal-v4, each drawing a rating of 1 from the same rater, because each contradicted the specification text on its face."
   },
-  "T16": {
+  "T15": {
     "structured": {
       "candidate": "A"
     },
     "rationale": "All fifteen samples chose the correct candidate D. Candidate A uses y - 2 instead of y - 1 and is the documented minimal perturbation."
   },
-  "T18": {
+  "T17": {
     "structured": {
       "candidate": "A"
     },

@@ -2,7 +2,8 @@
 
 ## A. Before the technical dry run
 
-- [+] 18-task benchmark drafted (`T14` retired, `T19` added).
+- [+] 18-task benchmark drafted (retired MBPP 41 slot replaced; ids renumbered
+      gap-free to `T01`–`T18` on 2026-12-25).
 - [+] `python -m pilot.app.seed --check-only` passes.
 - [+] `node --check pilot/app/static/experiment.js` passes.
 - [+] FastAPI smoke test passes.
@@ -25,7 +26,7 @@
 
 ### C.11 Benchmark
 
-- [+] 18 tasks exist (`T14` retired, `T19` added); `status: ready` for all.
+- [+] 18 tasks exist (`T01`–`T18`); `status: ready` for all.
 - [ ] Six per type; nine correct and nine incorrect recommendations.
 - [ ] Two tasks per type per condition and one correct and one incorrect each;
       a session splits 6/6/6.

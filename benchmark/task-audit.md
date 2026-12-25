@@ -5,7 +5,7 @@
 > accepted MBPP review set; see `README.md` and `benchmark-18-plan.md`.
 
 **Date:** 7 November 2026  
-**Scope:** `pilot/benchmark/tasks/T01.json`–`T18.json`, `design.json`,
+**Scope:** `pilot/benchmark/tasks/T01.json`–`T17.json`, `design.json`,
 `benchmark-spec.md`, `benchmark-18-plan.md`, and the Qwen3-8B collection report.  
 **Verdict:** the task content is mostly sound, but the bank is **not ready for the
 formal pilot**. Four issues are blocking; the largest is a design confound, not a
@@ -73,13 +73,13 @@ problem families**, each repeated across task types:
 
 | Family | Core problem | Tasks |
 |---|---|---|
-| F1 | `count_pairs(xs, m, b)`: sum divisible by `m`, at least one `> b` | T01, T05, T16 |
+| F1 | `count_pairs(xs, m, b)`: sum divisible by `m`, at least one `> b` | T01, T05, T15 |
 | F2 | `best_pair(xs, k)`: maximum sum at distance `>= k` | T03, T04, T11 |
-| F3 | `count_pairs(xs)`: product divisible by 26 | T02, T09, T15 |
+| F3 | `count_pairs(xs)`: product divisible by 26 | T02, T09, T14 |
 | F4 | `count_pairs(xs)`: product ends with exactly two zeros | T06, T14 |
-| F5 | `solve(pairs)`: choose one per pair, sum not divisible by 3 | T07, T12, T17 |
+| F5 | `solve(pairs)`: choose one per pair, sum not divisible by 3 | T07, T12, T16 |
 | F6 | `count_subarrays(xs, k)`: contiguous sum divisible by `k` | T08 |
-| F7 | `solve(triples, k)`: choose one per triple, sum not divisible by `k` | T10, T18 |
+| F7 | `solve(triples, k)`: choose one per triple, sum not divisible by `k` | T10, T17 |
 
 Consequences:
 
@@ -88,9 +88,9 @@ Consequences:
    model treats them as independent even though they share content and answer.
 2. **Within a participant, some families sit entirely in one condition.** In the
    base assignment:
-   - F5 (T07, T12, T17) is **entirely static**;
-   - F7 (T10, T18) is **entirely adaptive**;
-   - F2 (T03, T04) and F3 (T02, T15) each have **two tasks in `none`**.
+   - F5 (T07, T12, T16) is **entirely static**;
+   - F7 (T10, T17) is **entirely adaptive**;
+   - F2 (T03, T04) and F3 (T02, T14) each have **two tasks in `none`**.
    Rotations move whole families together, so this is not repaired by rotation
    within a participant. Across participants it averages out, but with about ten
    participants per rotation the condition contrast is partly a family contrast.
@@ -109,8 +109,8 @@ confounded with condition, and condition contrasts are estimated within family.
 
 ### M1. Four of nine incorrect recommendations are artificial
 
-`T05`, `T13`, `T16` and `T18` are `source: "perturbed_model"` (ids corrected
-2026-12-16; the earlier list predated the `T16` and `T18` relocations); all
+`T05`, `T13`, `T15` and `T17` are `source: "perturbed_model"` (ids corrected
+2026-12-16; the earlier list predated the `T15` and `T17` relocations); all
 three `select_impl` incorrect recommendations are perturbations, plus one
 `identify_bug`. The proposal permits this, but the
 sensitivity analysis that excludes them leaves **14 tasks and only 5 incorrect
@@ -132,8 +132,8 @@ perturbed items, and record the exact prompt and generation parameters.
 | Task | `benchmark-spec.md` | Task file / `design.json` |
 |---|---|---|
 | T06 | high | medium |
-| T16 | medium | low |
-| T18 | low | high |
+| T15 | medium | low |
+| T17 | low | high |
 
 It also lists T09 as adaptive and T11 as `none`, while `design.json` puts T09
 in adaptive and T11 in `none` (this part agrees), but the whole table must be
@@ -163,7 +163,7 @@ deliberate mix, not an accident.
 > consulting the specification. The builder rejects a plan that decides the
 > answer, eliminates nobody, or states a value, and `validate_plans.py` also
 > checks that a wrong recommendation is eliminated. Participants still face two
-> consistent candidates (T15-T19) and `decisiveness: partial` is accurate.
+> consistent candidates (T14-T18) and `decisiveness: partial` is accurate.
 > **Accepted exception, T13 (owner decision, 2026-12-13):** its distractors
 > cannot host non-decisive evidence — A (`str + int`) fails exactly the
 > mixed-type calls, and every mixed-type call also fails C (`sorted` raises
@@ -190,7 +190,7 @@ the raw output alongside it.
   "exactly two". The title is metadata, but it should match the spec.
 - **T03 evidence** row 2 (`[5, 1, 4], k=2`) is passed by both A and B, so it does
   not discriminate; row 1 does. Add one more discriminating row if space allows.
-- **T18 evidence** row 2 (`[(10, 6, 5)], k=5`) is passed by both A and B; row 1
+- **T17 evidence** row 2 (`[(10, 6, 5)], k=5`) is passed by both A and B; row 1
   discriminates. Same note.
 - **T13 recommendation text** says the specification "allows an element to be
   paired with itself", while the prompt says `i < j` (distinct elements). This is
@@ -217,12 +217,12 @@ square (`none / static / adaptive`):
 
 | Family | `none` | `static` | `adaptive` |
 |---|---|---|---|
-| F1 `count_pairs(m,b)` | T01 I (correct) | T05 C (incorrect) | T16 S (correct) |
+| F1 `count_pairs(m,b)` | T01 I (correct) | T05 C (incorrect) | T15 S (correct) |
 | F2 `best_pair` | T04 I (incorrect) | T03 S (correct) | T11 C (correct) |
-| F3 product ÷ 26 | T02 C (incorrect) | T09 I (incorrect) | T15 S (incorrect) |
+| F3 product ÷ 26 | T02 C (incorrect) | T09 I (incorrect) | T14 S (incorrect) |
 | F4 two trailing zeros | T06 S (correct) | T14 C (correct) | T08 I (incorrect) |
-| F5 pairs not ÷ 3 | T12 C (correct) | T17 S (incorrect) | T07 I (correct) |
-| F6 triples not ÷ k | T18 S (incorrect) | T10 I (correct) | T13 C (incorrect) |
+| F5 pairs not ÷ 3 | T12 C (correct) | T16 S (incorrect) | T07 I (correct) |
+| F6 triples not ÷ k | T17 S (incorrect) | T10 I (correct) | T13 C (incorrect) |
 
 Check of the resulting design:
 
@@ -258,7 +258,7 @@ pragmatic choice for this thesis.
 | Major | Fill `model_hash` / `model_revision` / raw output for all items | | [ ] |
 | Major | Regenerate `benchmark-spec.md` tables from JSON | | [ ] |
 | Major | Define and re-score `decisiveness`; report distribution | | [ ] |
-| Minor | Fix T14 title; strengthen T03/T18 evidence rows | | [ ] |
+| Minor | Fix T14 title; strengthen T03/T17 evidence rows | | [ ] |
 | Minor | Document that recommendation `text` is a researcher rendering | | [ ] |
 
 After these changes, rerun:
@@ -278,21 +278,21 @@ is complete, and the design file reproduces the balance table.
 Dated note, not a re-audit. The findings above keep their 7 November verdict; only
 the ones named here are affected by what changed since.
 
-- **Bank size.** `T14` was retired on 2026-11-30 as non-discriminating, which left
-  17 tasks with an unpaired `select_impl` cell. `T19` (MBPP 389, "The n-th Lucas
+- **Bank size.** The MBPP 41 task (then numbered `T14`) was retired on 2026-11-30 as non-discriminating, which left
+  17 tasks with an unpaired `select_impl` cell. `T18` (MBPP 389, "The n-th Lucas
   number", `select_impl`, low, correct recommendation chosen from fifteen samples of
   the frozen Qwen3-8B snapshot, archived in `mbpp/recommendations_extra.jsonl`) was
   added on 2026-12-03. The bank is 18 again: six tasks per type, six per difficulty,
   nine correct against nine incorrect recommendations.
-- **§5 as written cannot be adopted.** Its `F4` `static` cell named `T14`, and `T19`
+- **§5 as written cannot be adopted.** Its `F4` `static` cell named `T14`, and `T18`
   is a new family with no typed siblings, so no six-family × three-type square
   exists over the current bank without retyping tasks. `design.json` never
   implemented §5: it pairs one correct and one incorrect recommendation per type in
-  each condition (`none`: T01+T04, T08+T07, T15+T13; `static`: T02+T05, T10+T09,
-  T17+T16; `adaptive`: T03+T06, T12+T11, T19+T18). Whether family is still
+  each condition (`none`: T01+T04, T08+T07, T14+T13; `static`: T02+T05, T10+T09,
+  T16+T15; `adaptive`: T03+T06, T12+T11, T18+T17). Whether family is still
   confounded with condition (§2, B4) was not re-checked here, and cannot be until the
   task files carry a `family` field.
-- **§2 B1 stands.** All 18 tasks are `draft` with `flags.needs_review: true`; `T19`
+- **§2 B1 stands.** All 18 tasks are `draft` with `flags.needs_review: true`; `T18`
   enters the same two-annotator check as the rest.
 - **§3 M2 is closed** for what this audit asked for. Every recommendation records
   `model` and `model_hash`, and the raw model outputs are archived in
@@ -305,11 +305,11 @@ the ones named here are affected by what changed since.
   untouched. Treat M2 as closed only from that date.
   `model_revision` stays null: the snapshot is pinned by digest, not by a revision.
 - **§3 M1 stands.** Four incorrect recommendations are still model-seeded —
-  `T05`, `T13`, `T16`, `T18` — and documented in `mbpp/perturbations.json`.
+  `T05`, `T13`, `T15`, `T17` — and documented in `mbpp/perturbations.json`.
   Replacement attempts 1-4 produced no admissible genuine error: the only
   tasks where the frozen snapshot genuinely errs either admit no verification
   plan or duplicate a bank id (`docs/building.md`); a 2026-12-14 adoption of
-  the MBPP 6 task as `T18` was reverted the same day because every session
+  the MBPP 6 task as `T17` was reverted the same day because every session
   contains all 18 tasks and `T09` already uses that id.
   `mbpp/candidate_designs.json` records the tried harder-task candidates.
 - **§3 M5 stands.** `recommendation.text` is still a researcher rendering of the
@@ -351,15 +351,15 @@ reopens nothing from 7 November except where named.
   no tiling exists, which is every odd `n`. `build_tasks.py` now says so: "Return 0 when
   no tiling exists, which is the case for every odd n." The implementation, the
   `compliant: true` key and the COMPLIANT recommendation are unchanged.
-- **T13 and T18 — the wrong recommendations were not plausible; replaced.** Both are
+- **T13 and T17 — the wrong recommendations were not plausible; replaced.** Both are
   model-seeded perturbations and both failed the retention rule recorded in
   `docs/annotation.md` (mean plausibility at least 3, no rating below 2): T13's
-  *Candidate A* scored 1 and 3, T18's *Candidate A* scored 1 and 4. A beginner sees both
+  *Candidate A* scored 1 and 3, T17's *Candidate A* scored 1 and 4. A beginner sees both
   mistakes at once, so neither item would have measured anything. The perturbations
-  moved to other distractors of the same tasks — T13 to C, T18 to B. `docs/building.md`
+  moved to other distractors of the same tasks — T13 to C, T17 to B. `docs/building.md`
   explains the choice and `mbpp/perturbations.json` carries the numbers. Task ids,
   answer keys and the nine-against-nine balance did not move.
-- **T18 — a second, real defect, in the evidence.** `r1` answered `evidence_ok: no`:
+- **T17 — a second, real defect, in the evidence.** `r1` answered `evidence_ok: no`:
   the first call of the plan was `first([1, 2, 3, 4, 5, 6, 6], 6, 6)`, seven elements
   against a stated `n = 6`, while the task says `n` is the length of the array. The plan
   was rebuilt around the new recommendation, which must stay catchable by the evidence
@@ -368,37 +368,37 @@ reopens nothing from 7 November except where named.
   guards holding; the exception recorded for T13 closed the same day, see below.
 - **The re-rate happened on 23 December**, over exactly the three changed tasks.
   It cleared every reference concern: `r2` now answers `task_clear: yes` and
-  `evidence_ok: yes` on T08, and `r1` answers `evidence_ok: yes` on T18. Re-saving
+  `evidence_ok: yes` on T08, and `r1` answers `evidence_ok: yes` on T17. Re-saving
   empties the free-text note, so the notes that quoted the old material survive only
   in the archived first pass. What the re-rate did **not** clear is plausibility:
-  `r1` again rated both new distractors 1, so T13 sits at mean 2.00 and T18 at 2.50,
+  `r1` again rated both new distractors 1, so T13 sits at mean 2.00 and T17 at 2.50,
   each with a rating below 2, and both still fail the retention rule.
 - **How the two raters differ.** `r1` uses the whole scale (1 to 5, median 3), `r2`
   never went below 3 (median 4). Every incorrect recommendation that passes does so at
   mean exactly 3.0 or above, and the only two 1s in the whole set are the two
-  one-token distractors of T13 and T18. This is a property of the retention rule, not
+  one-token distractors of T13 and T17. This is a property of the retention rule, not
   of those two items, and it is still open: see the pending decision below.
 - **Third distractor for both (2026-12-23).** The owner chose a redesign over a waiver,
   so each of the two items was rebuilt a second time on the same day, keeping the task,
   the answer key and the nine-against-nine balance. `T13`'s recommendation now names
-  `return sorted(mixed_list, key=str)` and `T18`'s now names the sentinel `res = 0` in
+  `return sorted(mixed_list, key=str)` and `T17`'s now names the sentinel `res = 0` in
   place of `res = -1`. Both were chosen for one reason: the error is no longer in the
   line that the specification contradicts directly, but in a detail the specification
   never names, so rejecting it takes a counterexample rather than a glance. Both were
   established by execution before they were written down — `sort_mixed_list([10, 9])`
   returns `[10, 9]` where the specification says `[9, 10]`, and `first([1, 2, 3], 4, 3)`
-  returns 0 where the specification says -1, while every present-value answer of `T18`
+  returns 0 where the specification says -1, while every present-value answer of `T17`
   stays right. The evidence plan of `T13` gained `sort_mixed_list([10, 9])`, which
   eliminates that candidate while A and B survive it, so the exception that
   `validate_plans.py` had recorded for `T13` since 13 December closed and
-  `EXPECTED_EXCEPTIONS` is now empty; the plan of `T18` is unchanged and still catches
+  `EXPECTED_EXCEPTIONS` is now empty; the plan of `T17` is unchanged and still catches
   its recommendation. `build_tasks.py` still reports exactly one candidate passing the
   scoring suite in each task, `B` and `C`.
 - **What the two swaps showed, recorded as a limitation.** The retention rule quotes
   two raters, and as written it gives either of them a veto: with one rating of 1 an
   item cannot pass at any mean. Rated singly, `r2` passes all nine incorrect
   recommendations and `r1` blocks six of them. Four distractors across the two items
-  produced one verdict each time, 1 and 3 for `T13` and 1 and 4 for `T18`, which is what
+  produced one verdict each time, 1 and 3 for `T13` and 1 and 4 for `T17`, which is what
   a veto predicts rather than what four independent judgments about four different
   mistakes would give. The pilot will add the direct measurement, the per-item rate at
   which participants accept an incorrect recommendation. If the current pair also draws
@@ -410,33 +410,33 @@ reopens nothing from 7 November except where named.
   `python -m pilot.app.seed --check-only` reports the benchmark structurally valid, six
   tasks per session condition with three correct and three incorrect recommendations in
   each. Sixteen tasks carry no finding. `T13` passed on its replacement stimulus (3 and
-  4), and `T18` passed once the tie rule was written into its specification (3 and 4, no
+  4), and `T17` passed once the tie rule was written into its specification (3 and 4, no
   disagreement left). `--force` was needed for one finding only, the `T04` disagreement
   documented above, and agreement for the merged pass is Cohen's kappa 0.889.
-- **The rest of the pass was clean.** The only reference concerns were T08 and T18, and
-  the other two perturbations, `T05` and `T16`, passed the plausibility rule, so the bank
+- **The rest of the pass was clean.** The only reference concerns were T08 and T17, and
+  the other two perturbations, `T05` and `T15`, passed the plausibility rule, so the bank
   still offers nine incorrect recommendations.
 - **Both slots were replaced the same day (2026-12-23).** Three distractors on `T13` and
-  three on `T18` drew the same verdicts, the last two from `r1` at a one-line difference,
+  three on `T17` drew the same verdicts, the last two from `r1` at a one-line difference,
   which is what a rule that quotes two raters and lets either veto produces. The
   conclusion recorded here is that the stimuli, not the drawings, were at fault: each
   distractor differed from the correct candidate where the specification says the
   opposite. `T13` is now MBPP 189, the smallest positive integer missing from an array,
-  and `T18` is now MBPP 938, the closest triple from three sorted arrays; both keep their
+  and `T17` is now MBPP 938, the closest triple from three sorted arrays; both keep their
   slot and difficulty, and their recommended candidate is wrong only on inputs the shown
   evidence does not contain. Twenty samples of each at the frozen setting were all
   correct, so both remain documented perturbations. The `G6` exception `T13` had carried
   since 13 December closed with the third distractor and the comment in
   `validate_plans.py` records the sequence. The measurement, the pool acceptance and the
   guard results are written up in `docs/building.md`.
-- **What that means for the pass on file.** The ratings for `T13` and `T18` describe
+- **What that means for the pass on file.** The ratings for `T13` and `T17` describe
   stimuli that no longer exist, so both reviewers re-rate exactly those two tasks before
   the merge; the other sixteen ratings are current and none of them carries a finding.
 - **The third pass, and the one disagreement it left (2026-12-23).** Both reviewers
   re-rated the two replaced tasks. `T13` cleared the plausibility rule without any waiver:
   `r1` rated the recommendation 3 and `r2` rated it 4, and both accepted the task and the
   evidence — an incorrect recommendation that cannot be refuted at a glance passes the rule
-  as written. `T18` produced a second label disagreement: `r2` called the recommendation
+  as written. `T17` produced a second label disagreement: `r2` called the recommendation
   correct, writing that «the use of `<=` instead of `<` only changes which optimal triple is
   retained when multiple triples have the same range. It does not affect correctness.» That
   objection is about the specification, not about the code, and the specification was silent
@@ -444,7 +444,7 @@ reopens nothing from 7 November except where named.
   the smallest minimum-range triple when triples are compared element by element, in every
   single case, and candidate A breaks that rule in exactly the 40 inputs where it differs.
   The task text now states the rule, so the candidate is wrong by the specification rather
-  than by a preference of the author. `T18` was re-rated alone on that wording and cleared: `r1` 3 and `r2` 4, both task
+  than by a preference of the author. `T17` was re-rated alone on that wording and cleared: `r1` 3 and `r2` 4, both task
    checks accepted, no disagreement left. That is the pass that merged; the «Merged on
    23 December» bullet above records it, agreement kappa 0.889 and `--force` needed for
    `T04` alone.
@@ -461,5 +461,5 @@ reopens nothing from 7 November except where named.
    beside it and this bullet is the record; the owner made the decision. The gate is about
    the annotation tool alone — it blocks neither the technical dry run nor the pilot. If the
    interface is used for another review, run the test first: the bank changed after this one
-   (`T13` and `T18` replaced, `T18`'s statement gained the tie rule), so the tool is being
+   (`T13` and `T17` replaced, `T17`'s statement gained the tie rule), so the tool is being
    shown material it was not shown here.

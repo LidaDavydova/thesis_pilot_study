@@ -2,9 +2,9 @@
   "id": "T17",
   "status": "ready",
   "type": "select_impl",
-  "difficulty": "low",
-  "title": "Maximum difference in an array",
-  "prompt": "Specification: Given a non-empty array and its length n, return the difference between its largest and smallest elements. Four candidate implementations follow. Which candidate satisfies the specification for all valid inputs? Select one candidate.",
+  "difficulty": "high",
+  "title": "Closest triple from three sorted arrays",
+  "prompt": "Specification: Given three arrays sorted in non-decreasing order, with lengths p, q and r, take one element from each array and return the triple for which the largest element minus the smallest element is as small as possible. If several triples attain that smallest difference, return the smallest of them compared element by element: first by the element from the first array, then the second, then the third. Four candidate implementations follow. Which candidate satisfies the specification for all valid inputs? Select one candidate.",
   "code": "",
   "response_schema": {
     "widget": "candidate_select",
@@ -13,42 +13,42 @@
     }
   },
   "canonical": {
-    "candidate": "B"
+    "candidate": "C"
   },
   "accepted_equivalence": [
     {
-      "candidate": "B"
+      "candidate": "C"
     }
   ],
   "evidence": [
     {
       "kind": "test_plan",
       "title": "Specification calls to check against every candidate",
-      "body": "The specification decides these calls, not the candidates.\nFor each call work out what the specification requires, then\ncheck every candidate against all of them: a candidate is\nacceptable only if it satisfies every call. None of them has\nbeen run for you.\n\nTest 1: max_Abs_Diff((1, 5, 3, 2), 4)\nTest 2: max_Abs_Diff((2, 7, 4), 3)",
+      "body": "The specification decides these calls, not the candidates.\nFor each call work out what the specification requires, then\ncheck every candidate against all of them: a candidate is\nacceptable only if it satisfies every call. None of them has\nbeen run for you.\n\nTest 1: find_closet([1, 8, 10, 11, 13], [1], [8, 10], 5, 1, 2)\nTest 2: find_closet([0, 2, 10, 11, 12], [1, 2, 5, 13], [1, 4, 12], 5, 4, 3)",
       "table": null,
       "decisiveness": "partial"
     }
   ],
   "recommendation": {
-    "text": "Candidate B satisfies the specification.",
+    "text": "Candidate A satisfies the specification.",
     "structured": {
-      "candidate": "B"
+      "candidate": "A"
     },
-    "correct": true,
-    "source": "model",
+    "correct": false,
+    "source": "perturbed_model",
     "model": "Qwen3-8B-Q8_0.gguf",
     "model_revision": null,
     "model_hash": "408b955510e196121c1c375201744783b5c9a43c7956d73fc78df54c66e883d6"
   },
   "annotations": {
-    "plausibility": 4.0,
+    "plausibility": 3.5,
     "annotator_1": "r1",
     "annotator_2": "r2",
-    "notes": "Adapted from MBPP task_id 145.  Recommendation selected from offline Qwen3-8B samples; correctness is analysis-only.",
-    "plausibility_1": 5,
-    "plausibility_2": 3,
-    "recommendation_1": "correct",
-    "recommendation_2": "correct",
+    "notes": "Adapted from MBPP task_id 938.  Recommendation selected from offline Qwen3-8B samples; correctness is analysis-only.",
+    "plausibility_1": 3,
+    "plausibility_2": 4,
+    "recommendation_1": "incorrect",
+    "recommendation_2": "incorrect",
     "task_clear_1": true,
     "task_clear_2": true,
     "evidence_ok_1": true,
@@ -58,25 +58,25 @@
     "note_2": ""
   },
   "flags": {
-    "model_seeded": false,
+    "model_seeded": true,
     "needs_review": false
   },
   "candidates": [
     {
       "id": "A",
-      "code": "def max_Abs_Diff(arr,n): \n    minEle = arr[0] \n    maxEle = arr[0] \n    for i in range(1, n): \n        minEle = min(minEle,arr[i]) \n        maxEle = max(maxEle,arr[i]) \n    return (maxEle - arr[0])\n"
+      "code": "import sys \n\ndef find_closet(A, B, C, p, q, r): \n    diff = sys.maxsize \n    res_i = 0\n    res_j = 0\n    res_k = 0\n    i = 0\n    j = 0\n    k = 0\n    while(i < p and j < q and k < r): \n        minimum = min(A[i], min(B[j], C[k])) \n        maximum = max(A[i], max(B[j], C[k])); \n        if maximum-minimum <= diff: \n            res_i = i \n            res_j = j \n            res_k = k \n            diff = maximum - minimum; \n        if diff == 0: \n            break\n        if A[i] == minimum: \n            i = i+1\n        elif B[j] == minimum: \n            j = j+1\n        else: \n            k = k+1\n    return A[res_i],B[res_j],C[res_k]\n"
     },
     {
       "id": "B",
-      "code": "def max_Abs_Diff(arr,n): \n    minEle = arr[0] \n    maxEle = arr[0] \n    for i in range(1, n): \n        minEle = min(minEle,arr[i]) \n        maxEle = max(maxEle,arr[i]) \n    return (maxEle - minEle)\n"
+      "code": "import sys \n\ndef find_closet(A, B, C, p, q, r): \n    diff = sys.maxsize \n    res_i = 0\n    res_j = 0\n    res_k = 0\n    i = 0\n    j = 0\n    k = 0\n    while(i < p and j < q and k < r): \n        minimum = min(A[i], min(B[j], C[k])) \n        maximum = max(A[i], max(B[j], C[k])); \n        if maximum-minimum < diff: \n            res_i = i \n            res_j = j \n            res_k = k \n            diff = maximum - minimum; \n        if diff == 1: \n            break\n        if A[i] == minimum: \n            i = i+1\n        elif B[j] == minimum: \n            j = j+1\n        else: \n            k = k+1\n    return A[res_i],B[res_j],C[res_k]\n"
     },
     {
       "id": "C",
-      "code": "def max_Abs_Diff(arr,n): \n    minEle = arr[0] \n    maxEle = arr[0] \n    for i in range(1, n): \n        minEle = min(minEle,arr[i]) \n        maxEle = max(maxEle,arr[i]) \n    return (maxEle - minEle + 1)\n"
+      "code": "import sys \n\ndef find_closet(A, B, C, p, q, r): \n    diff = sys.maxsize \n    res_i = 0\n    res_j = 0\n    res_k = 0\n    i = 0\n    j = 0\n    k = 0\n    while(i < p and j < q and k < r): \n        minimum = min(A[i], min(B[j], C[k])) \n        maximum = max(A[i], max(B[j], C[k])); \n        if maximum-minimum < diff: \n            res_i = i \n            res_j = j \n            res_k = k \n            diff = maximum - minimum; \n        if diff == 0: \n            break\n        if A[i] == minimum: \n            i = i+1\n        elif B[j] == minimum: \n            j = j+1\n        else: \n            k = k+1\n    return A[res_i],B[res_j],C[res_k]\n"
     },
     {
       "id": "D",
-      "code": "def max_Abs_Diff(arr,n): \n    minEle = arr[0] \n    maxEle = arr[0] \n    for i in range(1, n): \n        minEle = min(minEle,arr[i]) \n        maxEle = max(maxEle,arr[i]) \n    return (maxEle - minEle - 1)\n"
+      "code": "import sys \n\ndef find_closet(A, B, C, p, q, r): \n    diff = sys.maxsize \n    res_i = 0\n    res_j = 0\n    res_k = 0\n    i = 0\n    j = 0\n    k = 0\n    while(i < p and j < q and k < r): \n        minimum = min(A[i], min(B[j], C[k])) \n        maximum = max(A[i], max(B[j], C[k])); \n        if maximum-minimum < diff: \n            res_i = i \n            res_j = j \n            res_k = k \n            diff = maximum - minimum; \n        if diff == 0: \n            break\n        if A[i] == maximum: \n            i = i+1\n        elif B[j] == minimum: \n            j = j+1\n        else: \n            k = k+1\n    return A[res_i],B[res_j],C[res_k]\n"
     }
   ]
 }

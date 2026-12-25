@@ -819,7 +819,7 @@
       "single_call_min_survivors": 3
     },
     {
-      "id": "T15",
+      "id": "T14",
       "mbpp_id": 126,
       "type": "select_impl",
       "difficulty": "low",
@@ -871,7 +871,7 @@
       "single_call_min_survivors": 2
     },
     {
-      "id": "T16",
+      "id": "T15",
       "mbpp_id": 127,
       "type": "select_impl",
       "difficulty": "medium",
@@ -922,7 +922,7 @@
       "single_call_min_survivors": 2
     },
     {
-      "id": "T17",
+      "id": "T16",
       "mbpp_id": 145,
       "type": "select_impl",
       "difficulty": "low",
@@ -973,7 +973,7 @@
       "single_call_min_survivors": 2
     },
     {
-      "id": "T18",
+      "id": "T17",
       "mbpp_id": 938,
       "type": "select_impl",
       "difficulty": "high",
@@ -1027,7 +1027,7 @@
       "single_call_min_survivors": 3
     },
     {
-      "id": "T19",
+      "id": "T18",
       "mbpp_id": 389,
       "type": "select_impl",
       "difficulty": "low",

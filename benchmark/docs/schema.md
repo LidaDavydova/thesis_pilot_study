@@ -1,6 +1,6 @@
 # Task schema, scoring and design
 
-A task is one file in `tasks/` — `T01`-`T13` and `T15`-`T19`, eighteen in all —
+A task is one file in `tasks/` — `T01`-`T18`, eighteen in all —
 validated against `schema.json`. This page describes the response spaces, how
 answers are scored as correct, the evidence artifacts, and how conditions are
 balanced. For how the files are produced see [`building.md`](building.md); for
