@@ -31,8 +31,9 @@ PILOT_DB=pilot/data/dry-run.db python3 -m pilot.app.seed --init-db
 PILOT_DB=pilot/data/dry-run.db uvicorn pilot.app.main:app --port 8001
 ```
 
-The dry-run checkbox in the welcome screen only changes the wording and the
-completion message; it does not delete records. Use a separate database file for
+The dry-run checkbox runs the session on the six-task subset documented in
+`pilot/docs/dry-run-plan.md` §3.2 and changes the wording and the completion
+message; it does not delete records. Use a separate database file for
 any technical dry run.
 
 ## Researcher dashboard

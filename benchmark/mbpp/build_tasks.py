@@ -136,7 +136,11 @@ TASKS_DESIGN = [
     {
         "id": "T09", "mbpp_id": 6, "type": "check_spec", "difficulty": "medium",
         "title": "Numbers differing in one bit",
-        "spec": "Return True if and only if two non-negative integers differ in exactly one bit position.",
+        # Clarified 2026-12-27 after review: equal inputs return the integer 0,
+        # so the specification states that a bool return is not required.
+        "spec": "Return a truthy value if two non-negative integers differ in "
+                "exactly one bit position and a falsey value otherwise; the "
+                "returned value need not be of type bool.",
         "mutation": None,
         "why": "Original implementation satisfies the specification.",
     },
@@ -227,7 +231,12 @@ TASKS_DESIGN = [
     {
         "id": "T15", "mbpp_id": 127, "type": "select_impl", "difficulty": "medium",
         "title": "Multiplication without the star operator",
-        "spec": "Return x * y for integers x and y, using recursion and addition rather than the * operator.",
+        # Bounded 2026-12-27 after review: every candidate recurses per unit of
+        # y, so the specification keeps the inputs inside what recursion under
+        # CPython's default limit can serve.
+        "spec": "Return x * y for integers x and y, using recursion and addition "
+                "rather than the * operator. Valid inputs satisfy |x| ≤ 100 and "
+                "|y| ≤ 500.",
         "correct_position": 4,
         "variants": [
             ("        return x + multiply_int(x, y - 1)", "        return x + multiply_int(x, y - 2)", 1),

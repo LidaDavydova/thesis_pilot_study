@@ -4,7 +4,7 @@
   "type": "select_impl",
   "difficulty": "medium",
   "title": "Multiplication without the star operator",
-  "prompt": "Specification: Return x * y for integers x and y, using recursion and addition rather than the * operator. Four candidate implementations follow. Which candidate satisfies the specification for all valid inputs? Select one candidate.",
+  "prompt": "Specification: Return x * y for integers x and y, using recursion and addition rather than the * operator. Valid inputs satisfy |x| ≤ 100 and |y| ≤ 500. Four candidate implementations follow. Which candidate satisfies the specification for all valid inputs? Select one candidate.",
   "code": "",
   "response_schema": {
     "widget": "candidate_select",

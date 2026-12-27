@@ -207,6 +207,12 @@ pilot/
   `annotation_r2.json`) were merged with `annotate.py --apply --write`, which
   promoted every task to `ready`. `build_tasks.py --write` would reset them to
   `draft` again — see the note above.
+- The specifications of `T09` and `T15` were clarified on 2026-12-27 after
+  external review (truthy/falsey return is allowed; multiplication inputs are
+  bounded below the recursion limit). Canonical answers are unchanged and the
+  balance guards hold, but their frozen recommendations were generated from
+  the earlier wording: re-collect both from the new prompt before the formal
+  pilot and confirm the nine-correct / nine-incorrect split survives.
 - The technical dry run is prepared but has not been run: the bug log
   (`docs/dry-run-buglog.md`) is in place and the agent-side pre-run checks in
   `docs/checklist.md` section A are ticked; the run itself and the go/no-go
@@ -218,9 +224,9 @@ pilot/
 
 ## What must be decided before data collection
 
-- **Dry run.** Run the technical dry run with 3–5 colleagues on six sample
-  tasks, triage the bug log, fix blockers and majors, and write the go/no-go
-  note (checklist sections A and B).
+- **Dry run.** Run the technical dry run with 3–5 colleagues on the six-task
+  dry-run subset, triage the bug log, fix blockers and majors, and write the
+  go/no-go note (checklist sections A and B).
 - **Formal pilot gates.** Complete the remaining checklist section C items
   (balance re-checks on the frozen bank, canonical-answer checks,
   second-reviewer sign-off, fresh-environment run-up).

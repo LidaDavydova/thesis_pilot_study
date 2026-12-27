@@ -162,6 +162,8 @@ def create_session(payload: SessionCreate) -> dict[str, Any]:
     design = benchmark.load_design()
 
     mode = payload.mode
+    if mode == "dry_run":
+        tasks = [task for task in tasks if task["id"] in config.DRY_RUN_TASK_IDS]
     participant_code = (payload.participant_code or "").strip()
     if not participant_code:
         prefix = {"pilot": "P", "dry_run": "DRY", "demo": "DEMO"}.get(mode, "S")

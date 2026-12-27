@@ -30,6 +30,14 @@ FOCUS_SINGLE_MS = int(os.getenv("PILOT_FOCUS_SINGLE_MS", "30000"))
 
 ADMIN_TOKEN = os.getenv("PILOT_ADMIN_TOKEN", "dev-token")
 
+# The six tasks served in dry-run mode (pilot/docs/dry-run-plan.md, §3.2):
+# two per response format, two from each counterbalancing base group — so
+# every condition holds exactly two of them in every rotation — and three
+# correct and three incorrect recommendations.
+DRY_RUN_TASK_IDS = frozenset(
+    os.getenv("PILOT_DRY_RUN_TASKS", "T01,T06,T08,T09,T15,T18").split(",")
+)
+
 CONDITIONS = ("none", "static", "adaptive")
 CONDITION_LABELS = {
     "none": "No verification",

@@ -66,19 +66,29 @@ do not put it in the application.
 
 ### 3.2 Tasks
 
-Use the six sample tasks `T01`–`T06` in the `static` condition. The aim is
-coverage, not balance:
+Dry-run mode serves a fixed six-task subset; ticking the dry-run box is all
+it takes. The subset is set in `pilot/app/config.py` (`DRY_RUN_TASK_IDS`,
+overridable with `PILOT_DRY_RUN_TASKS`) and chosen for coverage:
 
-- `T01` identify_bug, low, correct recommendation;
-- `T02` check_spec, medium, incorrect recommendation;
-- `T03` select_impl, medium, correct recommendation;
-- `T04` identify_bug, medium, incorrect recommendation;
-- `T05` check_spec, low, incorrect recommendation;
-- `T06` select_impl, high, correct recommendation.
+- `T01` identify_bug, medium, correct recommendation;
+- `T06` identify_bug, low, incorrect recommendation;
+- `T08` check_spec, high, correct recommendation;
+- `T09` check_spec, medium, incorrect recommendation;
+- `T15` select_impl, medium, incorrect recommendation;
+- `T18` select_impl, low, correct recommendation.
 
-If the interface supports it, run at least one task in `none` and one in
-`adaptive` to check the disabled-evidence wording. Do not tell the participant
-which condition is which.
+Two tasks of each response format, three correct and three incorrect
+recommendations, and two tasks from each counterbalancing base group — so
+every session holds exactly two tasks in each of `none`, `static` and
+`adaptive` in every rotation, and all three interfaces, including the
+disabled-evidence wording, are exercised without special setup. `T09` and
+`T15` carry the specifications revised after the December review, so the dry
+run reads them with fresh eyes. Do not tell the participant which condition
+is which.
+
+These six tasks are for finding interface bugs only. The formal calibration
+pilot and the main experiment serve the whole 18-task bank, and τ and the
+related thresholds are calibrated there, not in the dry run.
 
 ### 3.3 Observation prompts
 

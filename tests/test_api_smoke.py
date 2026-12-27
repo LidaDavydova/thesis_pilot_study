@@ -124,6 +124,48 @@ def main() -> None:
     assert client.get("/api/admin/summary", headers=headers).status_code == 200
     assert client.get("/api/admin/sessions", headers=headers).status_code == 200
     assert client.get("/api/admin/export").status_code == 401
+
+    # The technical dry run serves only the six-task subset configured in
+    # pilot/app/config.py, two tasks per condition block (dry-run-plan §3.2).
+    dry = client.post("/api/session", json={"mode": "dry_run"})
+    assert dry.status_code == 200, dry.text
+    dry_body = dry.json()
+    assert dry_body["total_trials"] == len(config.DRY_RUN_TASK_IDS)
+    dry_task_ids = set()
+    dry_blocks = []
+    dry_sid = dry_body["session_id"]
+    for index in range(dry_body["total_trials"]):
+        trial = client.get(f"/api/session/{dry_sid}/trial/{index}")
+        assert trial.status_code == 200, trial.text
+        view = trial.json()
+        assert view["task"]["id"] in config.DRY_RUN_TASK_IDS
+        dry_task_ids.add(view["task"]["id"])
+        dry_blocks.append(view["block_index"])
+        answer = ANSWERS[view["task"]["type"]]
+        assert client.post(
+            f"/api/session/{dry_sid}/trial/{index}/initial", json={"answer": answer}
+        ).status_code == 200
+        assert client.post(
+            f"/api/session/{dry_sid}/trial/{index}/confidence",
+            json={"confidence": 35},
+        ).status_code == 200
+        assert client.post(
+            f"/api/session/{dry_sid}/trial/{index}/final",
+            json={
+                "answer": answer,
+                "evidence_active_ms": 4000,
+                "focus_lost_ms": 0,
+                "max_blur_ms": 0,
+                "interaction_count": 1,
+            },
+        ).status_code == 200
+    assert dry_task_ids == set(config.DRY_RUN_TASK_IDS)
+    assert sorted(dry_blocks) == [0, 0, 1, 1, 2, 2]
+    assert client.post(
+        f"/api/session/{dry_sid}/complete",
+        json={"questionnaire": {"clarity": 4}},
+    ).status_code == 200
+
     print("API smoke test passed")
 
 
